@@ -133,27 +133,27 @@ def match_terms(text: str, terms: list[str]) -> list[str]:
 
 
 REFERENCE_OR_DIRECTORY_PATTERNS = [
-    r"\\bawesome[- ](?:list|collection|plugins|prompts|skills)\\b",
-    r"\\bcurated (?:list|collection|directory) of\\b",
-    r"\\b(?:a|the) list of (?:free |open[- ]source |public |awesome )?(?:tools|resources|projects|apis|repositories|repos|services|websites)\\b",
-    r"\\bcollection of (?:projects|tools|resources|repos|repositories|apis)\\b",
-    r"\\bpublic apis\\b",
-    r"\\bdeveloper setups?, gear, software and configs\\b",
-    r"\\bworkflows? catalog\\b",
-    r"\\bresource directory\\b",
-    r"\\bperiodic table of code\\b",
+    r"\bawesome[- ](?:list|collection|plugins|prompts|skills)\b",
+    r"\bcurated (?:list|collection|directory) of\b",
+    r"\b(?:a|the) list of (?:free |open[- ]source |public |awesome )?(?:tools|resources|projects|apis|repositories|repos|services|websites)\b",
+    r"\bcollection of (?:projects|tools|resources|repos|repositories|apis)\b",
+    r"\bpublic apis\b",
+    r"\bdeveloper setups?, gear, software and configs\b",
+    r"\bworkflows? catalog\b",
+    r"\bresource directory\b",
+    r"\bperiodic table of code\b",
 ]
 OPPORTUNITY_DIRECTORY_PATTERNS = [
-    r"\\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:internships|interview questions|job listings|job postings|online assessments)\\b",
-    r"\\b(?:summer|fall|spring|winter)[ -]20\\d{2}[ -]internships\\b",
-    r"\\binterview questions and problems\\b",
+    r"\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:internships|interview questions|job listings|job postings|online assessments)\b",
+    r"\b(?:summer|fall|spring|winter)[ -]20\d{2}[ -]internships\b",
+    r"\binterview questions and problems\b",
 ]
 SECURITY_RESEARCH_PATTERNS = [
-    r"\\bpoc auto collect\\b",
-    r"\\bproof[- ]of[- ]concept (?:exploit|exploits|collection|repository)\\b",
-    r"\\breproduce (?:known )?(?:defi )?hacked incidents\\b",
-    r"\\b(?:exploit|vulnerability) poc collection\\b",
-    r"\\bsecurity research (?:collection|archive|lab)\\b",
+    r"\bpoc auto collect\b",
+    r"\bproof[- ]of[- ]concept (?:exploit|exploits|collection|repository)\b",
+    r"\breproduce (?:known )?(?:defi )?hacked incidents\b",
+    r"\b(?:exploit|vulnerability) poc collection\b",
+    r"\bsecurity research (?:collection|archive|lab)\b",
 ]
 EXCLUDED_REFERENCE_TYPES = {
     "REFERENCE_OR_RESOURCE_DIRECTORY",
