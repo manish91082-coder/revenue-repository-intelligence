@@ -1,0 +1,376 @@
+{
+  "seed_type": "public_github_research_leads_not_verified_not_canonical_catalog_records",
+  "created_at": "2026-12-16",
+  "note": "Forty-one public repositories have GitHub REST metadata and default-branch README evidence in connector-assisted research. These remain preliminary research leads, not verified revenue earners. The scheduled scanner must rediscover and normalize them before final canonical ingestion, and must SHA-256 the README bodies. Do not set actual_revenue_verified=true without independent settlement evidence.",
+  "repositories": [
+    {
+      "full_name": "FujiwaraChoki/MoneyPrinterV2",
+      "url": "https://github.com/FujiwaraChoki/MoneyPrinterV2",
+      "lead_category": "content_automation;affiliate_referral;lead_generation_sales",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "harry0703/MoneyPrinterTurbo",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "lead_category": "content_automation",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "eracle/OpenOutreach",
+      "url": "https://github.com/eracle/OpenOutreach",
+      "lead_category": "lead_generation_sales;affiliate_referral",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "TryGhost/Ghost",
+      "url": "https://github.com/TryGhost/Ghost",
+      "lead_category": "creator_membership;content_monetization",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "woocommerce/woocommerce",
+      "url": "https://github.com/woocommerce/woocommerce",
+      "lead_category": "ecommerce_marketplace;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "medusajs/medusa",
+      "url": "https://github.com/medusajs/medusa",
+      "lead_category": "ecommerce_marketplace;payment_infrastructure;business_automation",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "saleor/saleor",
+      "url": "https://github.com/saleor/saleor",
+      "lead_category": "ecommerce_marketplace;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "openshiporg/openship",
+      "url": "https://github.com/openshiporg/openship",
+      "lead_category": "ecommerce_marketplace;business_automation;print_on_demand",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "lead_category": "ai_agents_automation;business_automation",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "mautic/mautic",
+      "url": "https://github.com/mautic/mautic",
+      "lead_category": "marketing_automation;lead_generation_sales",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "knadh/listmonk",
+      "url": "https://github.com/knadh/listmonk",
+      "lead_category": "marketing_automation;creator_membership",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "polarsource/polar",
+      "url": "https://github.com/polarsource/polar",
+      "lead_category": "saas_billing;usage_based_billing;payment_infrastructure;digital_products",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "meteroid-oss/meteroid",
+      "url": "https://github.com/meteroid-oss/meteroid",
+      "lead_category": "saas_billing;usage_based_billing;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "recurso-dev/recurso",
+      "url": "https://github.com/recurso-dev/recurso",
+      "lead_category": "saas_billing;usage_based_billing;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "takeslice/takeslice-selfhosted",
+      "url": "https://github.com/takeslice/takeslice-selfhosted",
+      "lead_category": "affiliate_referral;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "freqtrade/freqtrade",
+      "url": "https://github.com/freqtrade/freqtrade",
+      "lead_category": "trading_quant",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "hummingbot/hummingbot",
+      "url": "https://github.com/hummingbot/hummingbot",
+      "lead_category": "trading_quant;defi_finance",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "Drakkar-Software/OctoBot",
+      "url": "https://github.com/Drakkar-Software/OctoBot",
+      "lead_category": "trading_quant",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "getlago/lago",
+      "url": "https://github.com/getlago/lago",
+      "lead_category": "saas_billing;usage_based_billing;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "flexprice/flexprice",
+      "url": "https://github.com/flexprice/flexprice",
+      "lead_category": "saas_billing;usage_based_billing;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "frappe/erpnext",
+      "url": "https://github.com/frappe/erpnext",
+      "lead_category": "business_automation;lead_generation_sales",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "invoiceninja/invoiceninja",
+      "url": "https://github.com/invoiceninja/invoiceninja",
+      "lead_category": "payment_infrastructure;saas_billing",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "akaunting/akaunting",
+      "url": "https://github.com/akaunting/akaunting",
+      "lead_category": "business_automation;lead_generation_sales;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "chatwoot/chatwoot",
+      "url": "https://github.com/chatwoot/chatwoot",
+      "lead_category": "ai_agents_automation",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "twentyhq/twenty",
+      "url": "https://github.com/twentyhq/twenty",
+      "lead_category": "lead_generation_sales",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "plausible/analytics",
+      "url": "https://github.com/plausible/analytics",
+      "lead_category": "defi_finance",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "umami-software/umami",
+      "url": "https://github.com/umami-software/umami",
+      "lead_category": "",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "formbricks/formbricks",
+      "url": "https://github.com/formbricks/formbricks",
+      "lead_category": "",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "bagisto/bagisto",
+      "url": "https://github.com/bagisto/bagisto",
+      "lead_category": "affiliate_referral;business_automation;ecommerce_marketplace",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "openpromoter/openpromoter",
+      "url": "https://github.com/openpromoter/openpromoter",
+      "lead_category": "affiliate_referral;payment_infrastructure;saas_billing",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "lead_category": "ai_agents_automation;api_developer_monetization;data_services",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "pretix/pretix",
+      "url": "https://github.com/pretix/pretix",
+      "lead_category": "booking_on_demand;ecommerce_marketplace;payment_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "algora-io/algora",
+      "url": "https://github.com/algora-io/algora",
+      "lead_category": "bounty_rewards;freelance_services",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "opencollective/opencollective-frontend",
+      "url": "https://github.com/opencollective/opencollective-frontend",
+      "lead_category": "bounty_rewards;donations_fundraising;open_source_funding",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "lead_category": "ai_agents_automation;api_developer_monetization;data_services",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "coollabsio/coolify",
+      "url": "https://github.com/coollabsio/coolify",
+      "lead_category": "donations_fundraising;hosting_infrastructure;open_source_funding",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "calcom/cal.diy",
+      "url": "https://github.com/calcom/cal.diy",
+      "lead_category": "booking_on_demand",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "apify/crawlee",
+      "url": "https://github.com/apify/crawlee",
+      "lead_category": "data_services",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "caprover/caprover",
+      "url": "https://github.com/caprover/caprover",
+      "lead_category": "hosting_infrastructure",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "openedx/openedx-platform",
+      "url": "https://github.com/openedx/openedx-platform",
+      "lead_category": "education_training",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "moodle/moodle",
+      "url": "https://github.com/moodle/moodle",
+      "lead_category": "education_training",
+      "observed_date": "2026-12-16",
+      "metadata_checked": true,
+      "readme_fetched": true,
+      "actual_revenue_verified": false
+    }
+  ]
+}

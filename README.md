@@ -1,1 +1,239 @@
-# revenue-repository-intelligence
+# GitHub Revenue Repository Intelligence (GRRI)
+
+**Automated discovery, classification and evidence-led cataloguing of public GitHub repositories that can generate revenue or materially enable revenue generation.**
+
+Repository owner target: `manish91082-coder`  
+Project slug: `revenue-repository-intelligence`  
+Project status: **The public target repository now exists on GitHub (`main`, initial commit `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`). The 41-record research catalogue and scanner package are locally validated and queued for first publication; hosted Actions execution remains pending until the full source tree is committed. TinyFish is not used.**  
+Current checkpoint: `GRRI-BOOTSTRAP-003`  
+Last updated: 2026-12-16
+
+> This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
+
+## 1. Mission
+
+Build a continuously updated, searchable, category-wise intelligence registry of public GitHub repositories that:
+
+1. directly collect or facilitate money (commerce, billing, subscriptions, checkout, donations, affiliate commissions, marketplaces, creator memberships, etc.);
+2. acquire customers or demand (lead generation, sales outreach, CRM, marketing, content distribution, audience growth);
+3. deliver products or fulfil orders (e-commerce operations, supplier routing, print-on-demand, digital delivery, logistics);
+4. provide revenue-enabling infrastructure (AI agents, workflow automation, API monetisation, data services, developer tools, hosting);
+5. execute financial activity (algorithmic trading, market making, arbitrage, DeFi), with risk and realised-profit evidence clearly distinguished.
+
+The long-term objective is to identify reusable, maintained, legally usable and technically credible components for an autonomous revenue system such as Mission AI / Nexus Autonomous Cloud Work Engine. The registry itself is a research and decision-support system. It does not operate a business, send outreach, trade, or move money.
+
+## 2. What this system will and will not claim
+
+### It will
+
+- Search public GitHub repository metadata using a curated set of revenue-related search families.
+- Deduplicate candidates by GitHub repository ID and canonical `owner/name`.
+- Inspect public README files as untrusted text; it never executes discovered repository code.
+- Capture repository metadata, topics, license, language, activity, stars, forks, README evidence excerpts, categories, capabilities, dependencies and audit flags.
+- Assign a transparent, rule-based relevance score and confidence level.
+- Maintain JSONL, CSV, category Markdown, run summaries and machine-readable state.
+- Run daily in GitHub Actions and support manual dispatch with adjustable scan depth.
+- Preserve scan history/checkpoints and avoid silently promoting claims to verified revenue.
+
+### It will not
+
+- Claim to scan every public GitHub repository exhaustively. GitHub Search is query-driven, has result caps, and cannot guarantee discovery of repositories whose name, description, topics or indexed content do not match the search families.
+- Treat stars, forks, downloads, trading volume, a demo, a README statement, an invoice, a created order or an initiated payment as proof of realised revenue or profit.
+- Run code, Docker images, installation scripts, Actions workflows, binaries or notebooks from discovered repositories.
+- Automatically contact prospects, publish content, open stores, execute trades, buy services, pay invoices, create accounts or move funds.
+- Bypass repository licensing, platform policies, privacy law, anti-spam rules, financial controls or human approvals.
+- Use an external LLM/API key by default. Initial classification is deterministic and free of paid model dependencies.
+
+## 3. Current bootstrap status
+
+| Item | Status | Notes |
+|---|---|---|
+| GitHub target account | Identified | `manish91082-coder` |
+| Repository name | Selected | `revenue-repository-intelligence` |
+| Public visibility | Required | Repository must be public |
+| Local project scaffold | Prepared | See repository tree and downloadable bootstrap bundle |
+| Scanner implementation | Implemented and locally validated | Python standard library only |
+| Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
+| GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
+| Tests | PASS | 20 unit tests passed locally; workflow YAML and JSON configs parsed successfully |
+| Local dry-run | PASS | Export generation verified; zero network queries by design; catalogue remains 41 |
+| GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
+| Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; current remote tree contains the initial README only. |
+| Source/catalogue publication | **IN PROGRESS** | Complete source tree is packaged; first publish commit is the immediate next step. |
+| Hosted first scan | Pending | The full source tree and workflow must be committed; then dispatch the scan with `pages_per_query=1` and `readme_limit=500`. |
+| First GitHub Actions execution | Not yet observed | No claim of hosted execution is made until run logs and generated outputs are inspected. |
+| Local research catalog | **Populated: 41 records** | Connector-assisted metadata + README evidence; independent earnings remain unverified |
+
+## 4. Fast execution model
+
+### Discovery pipeline
+
+```text
+GitHub Actions (daily / manual)
+        |
+        v
+Load search taxonomy + prior catalog
+        |
+        v
+GitHub Search REST API (multiple query families / sort orders)
+        |
+        v
+Normalize + deduplicate by repository ID and full_name
+        |
+        +--> metadata-only classification for all discovered candidates
+        |
+        v
+Prioritize README analysis backlog (bounded batch per run)
+        |
+        v
+Fetch README as plain text (never execute repository code)
+        |
+        v
+Rule-based category + capability + evidence classification
+        |
+        v
+Merge/upsert into canonical JSONL catalog
+        |
+        +--> CSV export
+        +--> category-wise Markdown index
+        +--> latest summary + dated report
+        +--> state/checkpoint
+        |
+        v
+GitHub Actions commits changed data to default branch
+        |
+        v
+Public catalog available from GitHub
+```
+
+### Speed and quota controls
+
+- One authenticated GitHub Search request can return up to 100 repositories per page.
+- The workflow defaults to one page per query and uses a controlled request interval; a manual run can increase pages.
+- Two sort passes (`updated` and `stars`) broaden discovery without asking for every page of every search.
+- README analysis is bounded per run and unfinished README work is kept in a backlog. This prevents a single run from becoming unbounded.
+- README downloads use a small thread pool because they are raw public text downloads, while Search requests are throttled separately.
+- HTTP 403/429 responses respect `Retry-After` and `X-RateLimit-Reset`; retries use exponential backoff and stop rather than hammering GitHub.
+- The `GITHUB_TOKEN` is supplied by GitHub Actions. No personal access token or external secret is required for the default public scan.
+- Defaults are configurable in `config/settings.json` and workflow inputs.
+
+See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONOMY.md), [Verification policy](docs/VERIFICATION_POLICY.md), [Architecture](docs/ARCHITECTURE.md), [Rules](docs/PROJECT_RULES.md), and [Continuity](docs/PROJECT_CONTINUITY.md).
+
+## 5. Repository layout
+
+```text
+.
+├── .github/workflows/revenue-repository-scan.yml
+├── config/
+│   ├── search_queries.json
+│   └── settings.json
+├── data/
+│   ├── catalog/
+│   │   ├── repositories.jsonl       # canonical deduplicated record store
+│   │   ├── repositories.csv         # spreadsheet export
+│   │   └── CATALOG_BY_CATEGORY.md   # human-readable directory
+│   ├── reports/
+│   │   ├── latest_summary.json
+│   │   ├── initial-discovery-evidence-2026-12-16.json
+│   │   └── YYYY-MM-DD-summary.md
+│   └── state/scan_state.json        # checkpoint and execution counters
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── CLASSIFICATION_TAXONOMY.md
+│   ├── DATA_DICTIONARY.md
+│   ├── EXECUTION_PLAN.md
+│   ├── INITIAL_DISCOVERY_EVIDENCE.md
+│   ├── ECONOMIC_PATHWAY_ASSESSMENT.md
+│   ├── OPERATIONS.md
+│   ├── PROJECT_CONTINUITY.md
+│   ├── PROJECT_RULES.md
+│   ├── STATUS.md
+│   └── VERIFICATION_POLICY.md
+├── seed/initial_candidates.json    # leads from initial human research; not verified records
+├── src/scanner.py
+├── tests/test_scanner.py
+├── CONTRIBUTING.md
+├── LICENSE
+├── SECURITY.md
+└── README.md
+```
+
+## 6. Data storage decisions
+
+| Format | Location | Purpose | Why |
+|---|---|---|---|
+| JSONL | `data/catalog/repositories.jsonl` | Canonical master catalog, one repository per line | Append/merge friendly, diffable and suitable for large datasets |
+| CSV | `data/catalog/repositories.csv` | Excel / Google Sheets review | Easy filtering, pivoting and manual triage |
+| Markdown | `data/catalog/CATALOG_BY_CATEGORY.md` | Human-readable public index | Browsable on GitHub without a database |
+| JSON | `data/reports/latest_summary.json` | Latest scan metrics | Machine-readable dashboard input |
+| Markdown | `data/reports/YYYY-MM-DD-summary.md` | Dated run report | Audit trail and progress history |
+| JSON | `data/state/scan_state.json` | Last successful run, counters, backlog | Restart and continuity checkpoint |
+| JSON | `seed/initial_candidates.json` | Starting leads | Explicitly separated from discovered/verified records |
+
+A database is intentionally not required for the first phase. Git is the durable, free, versioned store. If the registry grows beyond the practical limits of Git-based files, a database/object-store layer can be added in a separate, evidence-backed phase without breaking the JSONL schema.
+
+## 7. How to run
+
+### Local (Python 3.11+; no third-party packages)
+
+```bash
+python src/scanner.py --dry-run --max-pages-per-query 1
+python -m unittest discover -s tests -v
+```
+
+To actually query GitHub locally, set `GITHUB_TOKEN` to a token with public read access. The hosted workflow uses the built-in token automatically.
+
+### GitHub Actions
+
+1. Create a **public** repository named `revenue-repository-intelligence` under `manish91082-coder`, or use the authenticated GitHub CLI helper in Codespaces. The connected zero-cost GitHub tool currently has no repository-create endpoint. `scripts/create_public_repository.sh` creates the repository when absent, or publishes into it only when it is genuinely empty. It fails closed for non-empty repositories.
+2. Upload/commit this project tree to the default branch.
+3. In **Settings → Actions → General**, ensure Actions are enabled and workflow permissions permit the workflow's declared `contents: write` permission.
+4. Open **Actions → Revenue Repository Intelligence Scan → Run workflow** for the first scan. Scheduled execution is daily at 02:20 UTC (07:50 IST).
+5. Review the run summary, commit and `data/catalog/` outputs.
+
+The workflow commits generated catalog files only when they change. Manual inputs: `pages_per_query` (1–10) and `readme_limit` (0–1500). Start with defaults; increase gradually after observing API quota and runtime.
+
+## 8. Evidence status and decision discipline
+
+Every record has `actual_revenue_verified`. It defaults to `false`. The automated scanner cannot set it to `true` based only on repository docs. It records evidence as one of:
+
+- `CAPABILITY_DOCUMENTED`: code/docs indicate a revenue-related capability.
+- `COMMERCIAL_PRODUCT_SIGNAL`: repository presents a commercial service or operational product.
+- `SELF_REPORTED_REVENUE_CLAIM`: repository asserts revenue/earnings/GMV/profit; this remains self-reported.
+- `INDEPENDENT_REVENUE_EVIDENCE`: reserved for a human-reviewed, independent primary source that directly supports realised revenue.
+- `INSUFFICIENT_EVIDENCE`: signals are too weak or ambiguous.
+
+Do not confuse gross merchandise value, payment volume, order value, subscribers, downloads, trading volume, MRR screenshots, testimonials or projected revenue with independently verified net profit. See [Verification policy](docs/VERIFICATION_POLICY.md).
+
+## 9. Quality principles
+
+- Evidence first, claims second.
+- Discover broadly, classify conservatively.
+- Never execute discovered code.
+- Preserve source URLs and timestamps.
+- Keep raw claims distinct from independently verified facts.
+- Deduplicate by immutable GitHub repository ID and canonical full name.
+- Keep licensing and maintenance visible before recommending reuse.
+- Public repository only; never include secrets, access tokens, personal data or private repo content.
+- No automated business actions in this discovery project.
+
+## 10. Project references
+
+- [GitHub Search REST API](https://docs.github.com/en/rest/search/search)
+- [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+- [GitHub Actions workflow syntax](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions)
+- [GitHub Actions scheduled workflows](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule)
+- [GITHUB_TOKEN authentication](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication)
+
+---
+
+**Current operational truth:** the public GitHub repository exists and its `main` branch is confirmed. The complete source tree and catalogue are locally validated but have not yet been published to that remote. The hosted scanner is not live until a successful Actions run and generated scan outputs are inspected and recorded in `docs/PROJECT_CONTINUITY.md` and `docs/STATUS.md`.
+
+### Search coverage note
+
+The default search plan runs the metadata search in `name,description,topics` using `updated` and `stars` ordering, plus a separate `in:readme` search for each category family. With the current 29 query families, this is **116 search requests** at one page each: two metadata sorts, one README query and one fork-inclusive README query per family. Each page can return up to 100 results, giving up to 11,600 raw result slots before duplicates. At the configured 2.2-second pacing this takes roughly 4.3 minutes for search requests alone, excluding README analysis and Actions startup. GitHub's repository search supports `in:readme`; see the [official repository search qualifiers](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories#search-by-repository-name-description-or-the-contents-of-the-readme-file). Forks are included as separate candidates in the dedicated `fork:true` README pass. Search API has its own rate limit, so do not remove pacing. [GitHub Search API rate limit](https://docs.github.com/en/rest/search/search).
+
+
+## Initial live discovery snapshot (2026-12-16)
+
+A connector-assisted discovery snapshot executed 58 broad and category-gap queries, then fetched public GitHub REST metadata and default-branch README/README.rst for 41 selected public repositories across 26 revenue-related categories. See [`docs/INITIAL_DISCOVERY_EVIDENCE.md`](docs/INITIAL_DISCOVERY_EVIDENCE.md) and [`data/reports/initial-discovery-evidence-2026-12-16.json`](data/reports/initial-discovery-evidence-2026-12-16.json). These records are a bounded research sample, not the first hosted automated scan. All 41 candidates currently have `actual_revenue_verified=false` and `net_profit_verified=false`; no customer settlement or net-profit evidence was independently audited. The imported README excerpts have been reviewed, but all 41 imported records still require a first-hosted-run raw-byte SHA-256 capture.

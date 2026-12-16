@@ -1,0 +1,75 @@
+# Decision Log
+
+| Date | Decision | Reason | Status |
+|---|---|---|---|
+| 2026-12-16 | Create standalone public repo `revenue-repository-intelligence` | Keep repository intelligence independent and reusable by Mission AI/Nexus | Target selected; remote creation blocked |
+| 2026-12-16 | Use GitHub Actions for scheduled scanning | GitHub-native, no local laptop dependency | Workflow prepared |
+| 2026-12-16 | Use 29 search families with metadata and `in:readme` searches | Improve recall beyond repository names/descriptions | Configured |
+| 2026-12-16 | Store canonical data in JSONL, export CSV/Markdown/JSON | Versioned, auditable, spreadsheet-friendly and Git-native | Implemented |
+| 2026-12-16 | Bounded README analysis backlog | Keep daily runtime and external requests bounded | Implemented |
+| 2026-12-16 | Deterministic classification first | No paid API or hidden model scoring; explainable rules | Implemented |
+| 2026-12-16 | No automated verified-revenue flag | README claims are not independent financial proof | Implemented |
+| 2026-12-16 | Never execute discovered repository code | Prevent supply-chain and prompt-injection risks | Implemented and documented |
+
+## 2026-12-16 — No TinyFish; GitHub-native bootstrap fallback
+
+- Owner explicitly instructed that TinyFish must not be used.
+- The connected zero-cost GitHub connector was inspected; it has no create-repository operation.
+- Existing public repositories with other project scopes will not be repurposed.
+- Added a GitHub CLI bootstrap helper for an authenticated GitHub Codespace. It checks the user identity and fails closed if the target repo already exists.
+
+## 2026-12-16 — Zero-cost GitHub connector fallback and live discovery snapshot
+
+- TinyFish excluded as requested; no TinyFish calls are required by GRRI.
+- Existing owner repositories must not be repurposed to imitate creation of a new standalone repository.
+- The connected GitHub integration supports repository search and writes to existing repositories but exposes no create-repository action; local runtime also has no GitHub CLI/auth/network route.
+- Ran a connector-assisted discovery sample in two batches: 38 total broad/category-gap queries; fetched REST metadata and default-branch README/README.rst for 31 selected repositories. All 31 are ingested into the preliminary canonical catalogue; this is separate from the first hosted automated scan.
+- Kept actual revenue and net-profit verification false for every candidate; trading volume and README claims are not profit proof.
+- Expanded maximum GitHub Actions job timeout from 40 to 120 minutes so a high-page manual run does not conflict with the configured 2.2-second pacing.
+
+
+## 2026-12-16 — Discovery sample expanded and local package checkpointed
+
+- Expanded the discovery sample from 20 to 31 distinct public repositories after 18 targeted category-gap searches.
+- Added bounty/freelance, course platform, scheduling, self-hosted PaaS, data extraction, event ticketing and open-source funding examples.
+- Kept revenue-capability evidence separate from independently verified settlement and net-profit evidence. All 31 records remain unverified for actual revenue and net profit.
+- Updated the README, research snapshot, canonical continuity and machine-readable next-action queue to checkpoint `GRRI-RESEARCH-004`.
+- The initial research READMEs were inspected through the connected GitHub integration; the hosted scanner must refetch and SHA-256 the full bodies before treating them as hashed README analysis.
+- Local dry-run status remains `DRY_RUN`; no network search or hosted execution is claimed.
+
+
+## 2026-12-16 — README integrity accounting tightened
+
+- A connector-reviewed README excerpt is not counted as a scanner-verified README body.
+- The scanner now accepts only a full 64-character lowercase SHA-256 digest as evidence that the exact README bytes were fetched and hashed.
+- Reports distinguish connector research reviews, SHA-256 verified README bodies and pending README backlog.
+- Added regression coverage; 12/12 local tests pass. Latest local dry-run `20261216T123256Z` remains `DRY_RUN` with zero network queries and 31 catalog records.
+- Advanced continuity checkpoint to `GRRI-RESEARCH-005`.
+
+
+## 2026-12-16 — GRRI-RESEARCH-006 — third category-gap expansion
+
+- Executed 20 additional category-gap searches, taking the connector-assisted research total to 58 queries.
+- Added ten public repositories with individually checked metadata and README evidence: ERPNext, Invoice Ninja, Akaunting, Chatwoot, Twenty, Plausible, Umami, Formbricks, Bagisto and OpenPromoter. The canonical catalogue now contains 41 unique records.
+- Expanded category signals to include accounting/bookkeeping, customer support/helpdesk, web/product analytics, revenue attribution and customer-feedback surveys.
+- Tightened short-token matching so the acronym `defi` cannot match the ordinary word `define`; added regression coverage.
+- Expanded unit tests to 17; all pass. Local dry-run `20261216T134511Z` rebuilt all exports with zero network queries.
+- All 41 actual revenue and net-profit flags remain false. All 41 connector-reviewed README records remain in the first-hosted-run SHA-256 backlog.
+- The owner created the dedicated public target repository. It is public on main with admin/push access; the initial remote commit contains only README.md. Continue by publishing a fast-forward child commit; do not touch other repositories.
+
+
+## 2026-12-16 — GRRI-RESEARCH-007 — raw README integrity correction
+
+- A code audit found the earlier scanner computed SHA-256 over decoded README text, which was not a byte-for-byte digest of the downloaded response.
+- Updated README fetching to stream the complete raw HTTP response through SHA-256 while retaining only a bounded decoded prefix for text classification. The catalogue now records `readme_size_bytes` as the full response size.
+- Added a regression test with UTF-8 content and a deliberately truncated analysis prefix; the expected digest is computed over the full raw response.
+- Added a catalogue invariant test: 41 unique leads, no automatic revenue/net-profit verification and all connector-imported README records pending raw-byte hashing.
+- Added a follow-up persistence regression ensuring the full raw digest and byte count are stored with the analysed revision. 20/20 local tests pass. The remote target remains uncreated and the hosted workflow remains unexecuted.
+
+
+## 2026-12-16 — Public repository created
+
+- Confirmed `manish91082-coder/revenue-repository-intelligence` exists, is public, and uses `main` as its default branch.
+- Verified repository ID `1499401743`, admin/push permissions, and initial commit `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`.
+- The initial commit contains only a placeholder `README.md`; no Actions runs exist yet.
+- Next publication must preserve this initial commit and add the complete source tree as a fast-forward child.

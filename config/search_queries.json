@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated repository-search queries. Search is discovery, not exhaustive enumeration of all public GitHub repositories.",
+  "queries": [
+    {
+      "category": "affiliate_referral",
+      "query": "affiliate marketing automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "affiliate commission referral",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "affiliate_referral",
+      "query": "affiliate program referral tracking software",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "affiliate program referral",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "lead_generation_sales",
+      "query": "AI lead generation sales outreach",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "AI lead generation",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "lead_generation_sales",
+      "query": "sales CRM prospecting automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "sales CRM prospecting",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "ecommerce_marketplace",
+      "query": "open source ecommerce marketplace platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "ecommerce marketplace store",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "ecommerce_marketplace",
+      "query": "order fulfillment dropshipping automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "order fulfillment dropshipping",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "print_on_demand",
+      "query": "print on demand automation integration",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "print on demand",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "digital_products",
+      "query": "digital products checkout delivery platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "digital product checkout",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "saas_billing",
+      "query": "SaaS subscription billing open source",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "SaaS subscription billing",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "usage_based_billing",
+      "query": "usage based billing metering payments",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "usage based billing",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "payment_infrastructure",
+      "query": "payment gateway checkout invoicing open source",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "payment checkout invoice",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "creator_membership",
+      "query": "paid membership subscription newsletter platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "paid membership newsletter",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "content_monetization",
+      "query": "content monetization creator automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "content monetization",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "content_automation",
+      "query": "YouTube video content automation publishing",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "video automation publishing",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "marketing_automation",
+      "query": "marketing automation email campaign open source",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "marketing automation email",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "ai_agents_automation",
+      "query": "AI agent business workflow automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "AI agent workflow",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "api_developer_monetization",
+      "query": "API monetization developer platform billing",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "API monetization billing",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "data_services",
+      "query": "data as a service scraping enrichment platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "data enrichment scraping",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "trading_quant",
+      "query": "algorithmic crypto trading bot strategy",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "algorithmic crypto trading",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "trading_quant",
+      "query": "market making arbitrage trading automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "market making arbitrage",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "defi_finance",
+      "query": "DeFi yield vault arbitrage protocol automation",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "DeFi yield farming",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "donations_fundraising",
+      "query": "donation fundraising crowdfunding platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "donation crowdfunding",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "booking_on_demand",
+      "query": "booking appointment marketplace reservation payments",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "booking appointment reservation",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "education_training",
+      "query": "online course learning membership payment platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "online course platform",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "hosting_infrastructure",
+      "query": "hosting infrastructure cloud platform billing",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "cloud hosting billing",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "business_automation",
+      "query": "business automation workflow open source revenue",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "business workflow automation",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "freelance_services",
+      "query": "freelance gig service marketplace platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "fork_sorts": [
+        "updated"
+      ],
+      "readme_query": "freelance gig marketplace"
+    },
+    {
+      "category": "open_source_funding",
+      "query": "open source sponsorship funding GitHub Sponsors",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "fork_sorts": [
+        "updated"
+      ],
+      "readme_query": "open source sponsorship funding"
+    },
+    {
+      "category": "bounty_rewards",
+      "query": "bug bounty security rewards bounty platform",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "fork_sorts": [
+        "updated"
+      ],
+      "readme_query": "bug bounty security rewards"
+    }
+  ]
+}

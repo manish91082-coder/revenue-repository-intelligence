@@ -1,0 +1,34 @@
+{
+  "checkpoint": "GRRI-RESEARCH-007",
+  "observed_date": "2026-12-16",
+  "queries_executed": 58,
+  "repositories_metadata_verified": 41,
+  "readmes_fetched_and_inspected": 41,
+  "canonical_catalog_records": 41,
+  "actual_revenue_verified": 0,
+  "net_profit_verified": 0,
+  "research_batches": [
+    {
+      "name": "GRRI-INITIAL-20-2026-12-16",
+      "queries": 20,
+      "repositories_metadata_verified": 20,
+      "readmes_fetched_and_inspected": 20
+    },
+    {
+      "name": "GRRI-SUPPLEMENTAL-11-2026-12-16",
+      "category_gap_queries": 18,
+      "repositories_metadata_verified": 11,
+      "readmes_fetched_and_inspected": 11
+    },
+    {
+      "name": "GRRI-SUPPLEMENTAL-10-2026-12-16",
+      "category_gap_queries": 20,
+      "repositories_metadata_verified": 10,
+      "readmes_fetched_and_inspected": 10
+    }
+  ],
+  "method": "GitHub public repository search + public REST repository metadata + current default-branch README.md or README.rst review using the connected GitHub integration. A third category-gap round expanded ERP/accounting, CRM/support, analytics, survey research, multi-vendor commerce and affiliate tooling; ten additional repositories were verified and added.",
+  "execution_boundary": "Bounded connector-assisted research sample only. This was not a hosted GitHub Actions scan and is not an exhaustive GitHub crawl.",
+  "readme_integrity_boundary": "Connector-assisted research reviewed the README content for all 41 selected repositories. The hosted scanner now streams the complete raw README response through SHA-256 while retaining only a bounded decoded prefix for classification; all imported records remain pending that byte-level verification.",
+  "verification_boundary": "All 41 records remain capability/relevance leads only. No independently verified realised revenue or net profit evidence was established."
+}

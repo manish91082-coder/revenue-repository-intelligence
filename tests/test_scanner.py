@@ -1,0 +1,187 @@
+import hashlib
+import io
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+import scanner
+
+
+class ClassifierTests(unittest.TestCase):
+    def test_affiliate_automation_detected(self):
+        result = scanner.classify_text("Affiliate program with referral links, commission tracking and automated payouts")
+        self.assertIn("affiliate_referral", result["categories"])
+        self.assertGreaterEqual(result["revenue_relevance_score"], 18)
+        self.assertEqual(result["revenue_relevance"], "DIRECT_MONETIZATION")
+
+    def test_trading_not_claimed_as_verified_profit(self):
+        result = scanner.classify_text("Algorithmic crypto trading bot with backtesting and arbitrage strategies")
+        self.assertIn("trading_quant", result["categories"])
+        self.assertEqual(result["revenue_relevance"], "SPECULATIVE_FINANCIAL_ACTIVITY")
+
+    def test_payment_and_subscription_detected(self):
+        result = scanner.classify_text("SaaS subscription billing, checkout, invoices and recurring payments")
+        self.assertIn("saas_billing", result["categories"])
+        self.assertIn("payment_infrastructure", result["categories"])
+
+    def test_generic_automation_not_overstated(self):
+        result = scanner.classify_text("A simple file watcher and desktop automation utility")
+        self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
+        self.assertEqual(result["classification_confidence"], "INSUFFICIENT_SIGNAL")
+
+    def test_claim_words_are_not_independent_proof(self):
+        result = scanner.classify_text("This bot generated revenue and profit for customers through affiliate sales")
+        self.assertTrue(result["revenue_claims_detected"])
+
+    def test_sponsorship_and_bounty_categories_detected(self):
+        result = scanner.classify_text("GitHub Sponsors funding and bug bounty security rewards for open source maintainers")
+        self.assertIn("open_source_funding", result["categories"])
+        self.assertIn("bounty_rewards", result["categories"])
+        self.assertEqual(result["revenue_relevance"], "DIRECT_MONETIZATION")
+
+    def test_erp_accounting_and_invoicing_path_detected(self):
+        result = scanner.classify_text("ERP software with accounting, invoicing, CRM and order management")
+        self.assertIn("business_automation", result["categories"])
+        self.assertIn("payment_infrastructure", result["categories"])
+        self.assertEqual(result["revenue_relevance"], "DIRECT_MONETIZATION")
+
+    def test_customer_support_is_revenue_enabling_not_direct_income(self):
+        result = scanner.classify_text("Customer support platform with live chat, helpdesk and an AI agent")
+        self.assertIn("business_automation", result["categories"])
+        self.assertEqual(result["revenue_relevance"], "REVENUE_ENABLING_INFRASTRUCTURE")
+
+    def test_analytics_and_revenue_attribution_detected(self):
+        result = scanner.classify_text("Privacy-first web analytics with conversion tracking and revenue attribution")
+        self.assertIn("marketing_automation", result["categories"])
+        self.assertEqual(result["revenue_relevance"], "CUSTOMER_ACQUISITION_AND_CONVERSION")
+
+    def test_customer_feedback_surveys_are_demand_research(self):
+        result = scanner.classify_text("Customer feedback survey platform for customer research and conversion optimisation")
+        self.assertIn("marketing_automation", result["categories"])
+        self.assertIn("customer feedback", result["category_match_terms"]["marketing_automation"])
+        self.assertIn("survey platform", result["category_match_terms"]["marketing_automation"])
+
+    def test_short_acronym_does_not_match_inside_another_word(self):
+        result = scanner.classify_text("Define key goals and track conversions with privacy-first web analytics")
+        self.assertNotIn("defi_finance", result["categories"])
+        self.assertIn("marketing_automation", result["categories"])
+
+
+class PersistenceTests(unittest.TestCase):
+    def test_merge_preserves_first_discovered_and_never_verifies_revenue(self):
+        old = {
+            "repository_id": "1", "full_name": "a/b", "first_discovered_at": "2026-01-01T00:00:00Z",
+            "actual_revenue_verified": False, "search_discovery_queries": ["affiliate"],
+            "pushed_at": "2026-01-02T00:00:00Z", "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "abc", "evidence_status": "CAPABILITY_DOCUMENTED",
+            "categories": ["affiliate_referral"], "revenue_relevance_score": 50
+        }
+        new = {
+            "repository_id": "1", "full_name": "a/b", "first_discovered_at": "2026-02-01T00:00:00Z",
+            "actual_revenue_verified": True, "search_discovery_queries": ["subscription"],
+            "pushed_at": "2026-01-02T00:00:00Z", "readme_status": "NOT_ATTEMPTED",
+            "readme_sha256": None, "evidence_status": "CAPABILITY_DOCUMENTED_METADATA_ONLY",
+            "categories": ["saas_billing"], "revenue_relevance_score": 30
+        }
+        merged = scanner.merge_record(old, new)
+        self.assertEqual(merged["first_discovered_at"], old["first_discovered_at"])
+        self.assertFalse(merged["actual_revenue_verified"])
+        self.assertEqual(merged["readme_status"], "FETCHED_AND_ANALYZED")
+        self.assertEqual(merged["readme_sha256"], "abc")
+        self.assertIn("saas_billing", merged["categories"])
+
+    def test_pushed_revision_change_resets_readme_analysis(self):
+        old = {"full_name": "a/b", "pushed_at": "2026-01-01T00:00:00Z", "readme_status": "FETCHED_AND_ANALYZED", "readme_sha256": "abc", "actual_revenue_verified": False}
+        new = {"full_name": "a/b", "pushed_at": "2026-02-01T00:00:00Z", "readme_status": "NOT_ATTEMPTED", "actual_revenue_verified": False}
+        merged = scanner.merge_record(old, new)
+        self.assertEqual(merged["readme_status"], "NOT_ATTEMPTED")
+        self.assertIsNone(merged["readme_sha256"])
+
+    def test_seed_is_separated_from_catalog(self):
+        seed = json.loads((ROOT / "seed/initial_candidates.json").read_text(encoding="utf-8"))
+        self.assertIn("not_verified", seed["seed_type"])
+        self.assertEqual(len(seed["repositories"]), 41)
+        self.assertEqual(len({row["full_name"].lower() for row in seed["repositories"]}), 41)
+        self.assertTrue(all(row.get("actual_revenue_verified") is False for row in seed["repositories"]))
+
+    def test_research_catalog_contains_unique_unverified_records_pending_hashes(self):
+        path = ROOT / "data/catalog/repositories.jsonl"
+        records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        names = [row["full_name"].lower() for row in records]
+        self.assertEqual(len(records), 41)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
+        self.assertTrue(all(row.get("net_profit_verified") is False for row in records))
+        self.assertTrue(all(row.get("readme_sha256") is None for row in records))
+        self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in records))
+
+    def test_imported_readme_without_sha256_is_refetched(self):
+        row = {
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": None,
+            "pushed_at": "2026-12-16T00:00:00Z",
+            "analyzed_pushed_at": "2026-12-16T00:00:00Z",
+        }
+        self.assertTrue(scanner.needs_readme_analysis(row))
+        row["readme_sha256"] = "a" * 64
+        self.assertFalse(scanner.needs_readme_analysis(row))
+
+    def test_readme_sha256_must_be_a_full_hex_digest(self):
+        for bad_digest in (None, "abc", "g" * 64, "a" * 63):
+            self.assertFalse(scanner.has_valid_readme_sha256({"readme_sha256": bad_digest}))
+        self.assertTrue(scanner.has_valid_readme_sha256({"readme_sha256": "a" * 64}))
+
+    def test_readme_hash_covers_complete_raw_bytes_not_truncated_decoded_text(self):
+        raw_body = ("README café 🌱 " * 12).encode("utf-8")
+
+        class ContextResponse(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                self.close()
+                return False
+
+        with patch.dict(scanner.CONFIG, {"readme_max_characters": 8}):
+            with patch("scanner.urllib.request.urlopen", return_value=ContextResponse(raw_body)):
+                text, url, filename, digest, size_bytes = scanner.fetch_raw_readme("example/project", "main")
+
+        self.assertEqual(filename, "README.md")
+        self.assertIn("raw.githubusercontent.com/example/project/main/README.md", url)
+        self.assertEqual(len(text), 8)
+        self.assertEqual(digest, hashlib.sha256(raw_body).hexdigest())
+        self.assertEqual(size_bytes, len(raw_body))
+
+    def test_readme_analysis_persists_full_raw_digest_and_size(self):
+        raw_body = b"# billing and subscription payments"
+        digest = hashlib.sha256(raw_body).hexdigest()
+        record = {
+            "full_name": "example/billing",
+            "description": "SaaS subscription billing",
+            "topics": ["payments"],
+            "default_branch": "main",
+            "pushed_at": "2026-12-16T00:00:00Z",
+            "categories": [],
+            "revenue_capabilities": [],
+            "actual_revenue_verified": False,
+        }
+        with patch("scanner.fetch_raw_readme", return_value=(raw_body.decode(), "https://raw.example/README.md", "README.md", digest, len(raw_body))):
+            result = scanner.analyze_readme(record)
+        self.assertEqual(result["readme_sha256"], digest)
+        self.assertEqual(result["readme_size_bytes"], len(raw_body))
+        self.assertEqual(result["readme_status"], "FETCHED_AND_ANALYZED")
+        self.assertEqual(result["analyzed_pushed_at"], record["pushed_at"])
+
+    def test_search_plan_covers_metadata_readme_and_forks(self):
+        config = json.loads((ROOT / "config/search_queries.json").read_text(encoding="utf-8"))
+        combinations = sum(len(row["metadata_sorts"]) + len(row["readme_sorts"]) + len(row["fork_sorts"]) for row in config["queries"])
+        self.assertEqual(len(config["queries"]), 29)
+        self.assertEqual(combinations, 116)
+
+
+if __name__ == "__main__":
+    unittest.main()

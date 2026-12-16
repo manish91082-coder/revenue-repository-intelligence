@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "github_api_base": "https://api.github.com",
+  "github_api_version": "2022-11-28",
+  "user_agent": "github-revenue-repository-intelligence/1.0 (+public-repository-research)",
+  "default_pages_per_query": 1,
+  "max_pages_per_query": 10,
+  "default_readme_limit": 500,
+  "max_readme_limit": 1500,
+  "search_request_interval_seconds": 2.2,
+  "search_max_retries": 4,
+  "readme_workers": 12,
+  "readme_max_characters": 120000,
+  "evidence_excerpt_max_characters": 320,
+  "minimum_revenue_relevance_score": 18,
+  "catalog_include_low_confidence": true,
+  "category_index_max_repositories": 50,
+  "user_agent_respect_api_rate_limits": true,
+  "scan_public_repositories_only": true
+}
