@@ -33,6 +33,39 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
         self.assertEqual(result["classification_confidence"], "INSUFFICIENT_SIGNAL")
 
+    def test_resource_directory_is_not_ranked_as_a_revenue_product(self):
+        text = "A list of free self-hosted services and web applications with ecommerce, payment, billing, subscriptions and affiliate integrations."
+        base = scanner.classify_text(text)
+        result = scanner.apply_repository_type(base, text, "awesome-selfhosted/awesome-selfhosted")
+        self.assertEqual(result["repository_type"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertLess(result["revenue_relevance_score"], scanner.CONFIG["minimum_revenue_relevance_score"])
+        self.assertEqual(result["business_model_candidates"], [])
+
+    def test_public_api_reference_list_is_excluded_from_product_shortlist(self):
+        text = "A collaborative list of public APIs for developers, including payment gateways and trading APIs."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "marcelscruz/public-apis")
+        self.assertEqual(result["repository_type"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+    def test_internship_and_interview_directory_is_not_a_revenue_product(self):
+        text = "A daily updated list of tech company internships, interview questions and online assessments."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "vanshb03/Summer2027-Internships")
+        self.assertEqual(result["repository_type"], "OPPORTUNITY_DIRECTORY")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+    def test_security_poc_collection_is_not_direct_monetization(self):
+        text = "Reproduce DeFi hacked incidents using Foundry. A security research collection of exploit proof-of-concepts."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "SunWeb3Sec/DeFiHackLabs")
+        self.assertEqual(result["repository_type"], "SECURITY_RESEARCH_COLLECTION")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+    def test_genuine_ecommerce_software_is_not_excluded(self):
+        text = "Open source multi-vendor ecommerce platform with payment checkout, seller commissions and payouts."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "bagisto/bagisto")
+        self.assertEqual(result["repository_type"], "SOFTWARE_OR_INFRASTRUCTURE_PROJECT")
+        self.assertEqual(result["revenue_relevance"], "DIRECT_MONETIZATION")
+
     def test_claim_words_are_not_independent_proof(self):
         result = scanner.classify_text("This bot generated revenue and profit for customers through affiliate sales")
         self.assertTrue(result["revenue_claims_detected"])
