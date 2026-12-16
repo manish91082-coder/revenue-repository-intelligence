@@ -87,7 +87,7 @@ CSV_FIELDS = [
     "repository_id", "full_name", "url", "description", "primary_language", "license_spdx",
     "license_name", "license_review", "stars", "forks", "open_issues", "created_at", "updated_at",
     "pushed_at", "default_branch", "archived", "disabled", "is_fork", "parent_full_name", "topics", "categories", "category_labels",
-    "revenue_relevance", "revenue_relevance_score", "classification_confidence", "automation_level",
+    "repository_type", "repository_type_reason", "revenue_relevance", "revenue_relevance_score", "classification_confidence", "automation_level",
     "revenue_capabilities", "business_model_candidates", "evidence_status", "actual_revenue_verified", "net_profit_verified",
     "revenue_capability_summary", "research_evidence_note", "research_caveat", "actual_revenue_verified_reason",
     "revenue_claims_detected", "readme_status", "readme_url", "readme_sha256", "readme_size_bytes", "readme_analyzed_at",
@@ -130,6 +130,66 @@ def match_terms(text: str, terms: list[str]) -> list[str]:
         elif needle in lowered:
             found.append(term)
     return found
+
+
+REFERENCE_OR_DIRECTORY_PATTERNS = [
+    r"\\bawesome[- ](?:list|collection|plugins|prompts|skills)\\b",
+    r"\\bcurated (?:list|collection|directory) of\\b",
+    r"\\b(?:a|the) list of (?:free |open[- ]source |public |awesome )?(?:tools|resources|projects|apis|repositories|repos|services|websites)\\b",
+    r"\\bcollection of (?:projects|tools|resources|repos|repositories|apis)\\b",
+    r"\\bpublic apis\\b",
+    r"\\bdeveloper setups?, gear, software and configs\\b",
+    r"\\bworkflows? catalog\\b",
+    r"\\bresource directory\\b",
+    r"\\bperiodic table of code\\b",
+]
+OPPORTUNITY_DIRECTORY_PATTERNS = [
+    r"\\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:internships|interview questions|job listings|job postings|online assessments)\\b",
+    r"\\b(?:summer|fall|spring|winter)[ -]20\\d{2}[ -]internships\\b",
+    r"\\binterview questions and problems\\b",
+]
+SECURITY_RESEARCH_PATTERNS = [
+    r"\\bpoc auto collect\\b",
+    r"\\bproof[- ]of[- ]concept (?:exploit|exploits|collection|repository)\\b",
+    r"\\breproduce (?:known )?(?:defi )?hacked incidents\\b",
+    r"\\b(?:exploit|vulnerability) poc collection\\b",
+    r"\\bsecurity research (?:collection|archive|lab)\\b",
+]
+EXCLUDED_REFERENCE_TYPES = {
+    "REFERENCE_OR_RESOURCE_DIRECTORY",
+    "OPPORTUNITY_DIRECTORY",
+    "SECURITY_RESEARCH_COLLECTION",
+}
+
+
+def classify_repository_type(text: str, full_name: str = "") -> tuple[str, str | None]:
+    """Identify repository collections that are useful references, not commercial software products."""
+    lowered = text.lower()
+    slug = (full_name.rsplit("/", 1)[-1] if full_name else "").lower().replace("_", "-")
+    if any(re.search(pattern, lowered) for pattern in SECURITY_RESEARCH_PATTERNS):
+        return "SECURITY_RESEARCH_COLLECTION", "Repository primarily collects exploit/incident reproduction material, not a revenue product."
+    if any(re.search(pattern, lowered) for pattern in OPPORTUNITY_DIRECTORY_PATTERNS):
+        return "OPPORTUNITY_DIRECTORY", "Repository primarily indexes jobs, internships or interview opportunities."
+    if slug == "awesome" or slug.startswith("awesome-") or slug in {
+        "free-for-dev", "public-apis", "awesome-uses", "dev-resources",
+        "founders-kit", "n8nworkflows.xyz"
+    } or any(re.search(pattern, lowered) for pattern in REFERENCE_OR_DIRECTORY_PATTERNS):
+        return "REFERENCE_OR_RESOURCE_DIRECTORY", "Repository primarily curates or indexes third-party resources, tools, projects or workflows."
+    return "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", None
+
+
+def apply_repository_type(classification: dict[str, Any], text: str, full_name: str = "") -> dict[str, Any]:
+    """Apply a repository-type gate after keyword classification to prevent index/list false positives."""
+    result = dict(classification)
+    repo_type, reason = classify_repository_type(text, full_name)
+    result["repository_type"] = repo_type
+    result["repository_type_reason"] = reason
+    if repo_type in EXCLUDED_REFERENCE_TYPES:
+        result["revenue_relevance"] = "REFERENCE_OR_RESOURCE_DIRECTORY"
+        result["revenue_relevance_score"] = min(int(result.get("revenue_relevance_score") or 0), int(CONFIG["minimum_revenue_relevance_score"]) - 1)
+        result["classification_confidence"] = "TYPE_FILTERED_REFERENCE_COLLECTION"
+        result["business_model_candidates"] = []
+    return result
 
 
 def classify_text(text: str) -> dict[str, Any]:
@@ -262,7 +322,7 @@ def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = 
     # GitHub Search results can contain null license names and malformed topic entries.
     # Keep only actual strings so a single incomplete repository cannot abort a query.
     base_text = " ".join(part.strip() for part in text_parts if isinstance(part, str) and part.strip())
-    classification = classify_text(base_text)
+    classification = apply_repository_type(classify_text(base_text), base_text, full_name)
     repo_id = str(item.get("id") or "")
     return {
         "schema_version": "1.0",
@@ -288,7 +348,11 @@ def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = 
         "parent_full_name": (item.get("parent") or {}).get("full_name") if isinstance(item.get("parent"), dict) else None,
         "topics": normalise_topics(item.get("topics")),
         **classification,
-        "evidence_status": "CAPABILITY_DOCUMENTED_METADATA_ONLY",
+        "evidence_status": (
+            "REFERENCE_CONTENT_ONLY"
+            if classification.get("repository_type") in EXCLUDED_REFERENCE_TYPES
+            else "CAPABILITY_DOCUMENTED_METADATA_ONLY"
+        ),
         "actual_revenue_verified": False,
         "net_profit_verified": False,
         "readme_status": "NOT_ATTEMPTED",
@@ -325,6 +389,11 @@ def merge_record(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
 
     # Classification is additive: a metadata-only search result must not erase a better README analysis.
     if same_pushed_revision:
+        # Preserve a stronger README-derived type exclusion when fresh metadata alone is ambiguous.
+        if old.get("repository_type") in EXCLUDED_REFERENCE_TYPES:
+            for field in ("repository_type", "repository_type_reason", "revenue_relevance",
+                          "revenue_relevance_score", "classification_confidence", "business_model_candidates"):
+                merged[field] = old.get(field)
         old_score = int(old.get("revenue_relevance_score") or 0)
         new_score = int(new.get("revenue_relevance_score") or 0)
         merged["categories"] = sorted(set(old.get("categories", [])) | set(new.get("categories", [])))
@@ -535,7 +604,7 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
         record.get("full_name") or "", record.get("description") or "",
         " ".join(normalise_topics(record.get("topics"))), text
     ])
-    classification = classify_text(combined)
+    classification = apply_repository_type(classify_text(combined), combined, record.get("full_name", ""))
     # Preserve existing categories if README provides fewer terms than metadata.
     all_categories = sorted(set(record.get("categories", [])) | set(classification["categories"]))
     all_labels = [CATEGORY_RULES[k]["label"] for k in all_categories if k in CATEGORY_RULES]
@@ -546,16 +615,25 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
         **record.get("category_match_terms", {}),
         **classification.get("category_match_terms", {})
     }
-    merged_classification["revenue_relevance_score"] = max(record.get("revenue_relevance_score", 0), classification.get("revenue_relevance_score", 0))
+    if classification.get("repository_type") in EXCLUDED_REFERENCE_TYPES:
+        merged_classification["revenue_relevance_score"] = classification.get("revenue_relevance_score", 0)
+        merged_classification["revenue_relevance"] = "REFERENCE_OR_RESOURCE_DIRECTORY"
+        merged_classification["classification_confidence"] = "TYPE_FILTERED_REFERENCE_COLLECTION"
+        merged_classification["business_model_candidates"] = []
+    else:
+        merged_classification["revenue_relevance_score"] = max(record.get("revenue_relevance_score", 0), classification.get("revenue_relevance_score", 0))
+        merged_classification["business_model_candidates"] = sorted(set(record.get("business_model_candidates", [])) | set(classification.get("business_model_candidates", [])))
     merged_classification["revenue_capabilities"] = sorted(set(record.get("revenue_capabilities", [])) | set(classification.get("revenue_capabilities", [])))[:50]
-    merged_classification["business_model_candidates"] = sorted(set(record.get("business_model_candidates", [])) | set(classification.get("business_model_candidates", [])))
     merged_classification["revenue_claims_detected"] = sorted(set(record.get("revenue_claims_detected", [])) | set(classification.get("revenue_claims_detected", [])))
     for key, value in merged_classification.items():
         result[key] = value
 
     claim_terms = match_terms(text, REVENUE_CLAIM_TERMS)
+    # Directory entries can mention MRR/profit/payment terms for unrelated third parties.
+    if result.get("repository_type") in EXCLUDED_REFERENCE_TYPES:
+        result["evidence_status"] = "REFERENCE_CONTENT_ONLY"
     # Claims in a README remain self-reported and never count as independently verified revenue.
-    if claim_terms:
+    elif claim_terms:
         result["evidence_status"] = "SELF_REPORTED_REVENUE_CLAIM"
     elif any(term in text.lower() for term in ("payment", "checkout", "subscription", "affiliate", "commission", "orders", "billing")):
         result["evidence_status"] = "CAPABILITY_DOCUMENTED"
@@ -666,6 +744,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "net_profit_verified_records": sum(1 for r in rows if r.get("net_profit_verified") is True),
         "evidence_status_counts": _count_by(rows, "evidence_status"),
         "relevance_counts": _count_by(rows, "revenue_relevance"),
+        "repository_type_counts": _count_by(rows, "repository_type"),
         "category_counts": categories_count,
         "top_candidates": [
             {"full_name": r.get("full_name"), "url": r.get("url"), "score": r.get("revenue_relevance_score"), "categories": r.get("categories"), "evidence_status": r.get("evidence_status"), "actual_revenue_verified": r.get("actual_revenue_verified")}
