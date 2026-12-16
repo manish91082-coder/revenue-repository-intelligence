@@ -241,14 +241,27 @@ def license_review(license_obj: Any) -> str:
     return "LICENSE_TERMS_REQUIRE_HUMAN_REVIEW"
 
 
+def normalise_topics(value: Any) -> list[str]:
+    """Return a stable string-only topic list from imperfect GitHub API data."""
+    if not isinstance(value, (list, tuple, set)):
+        return []
+    return sorted({topic.strip() for topic in value if isinstance(topic, str) and topic.strip()})
+
+
 def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = "metadata") -> dict[str, Any]:
     full_name = item.get("full_name") or ""
     license_obj = item.get("license") or {}
-    base_text = " ".join([
-        full_name, item.get("name") or "", item.get("description") or "",
-        " ".join(item.get("topics") or []),
-        (license_obj.get("name") if isinstance(license_obj, dict) else str(license_obj or ""))
-    ])
+    license_name = license_obj.get("name") if isinstance(license_obj, dict) else str(license_obj or "")
+    text_parts = [
+        full_name,
+        item.get("name"),
+        item.get("description"),
+        " ".join(normalise_topics(item.get("topics"))),
+        license_name,
+    ]
+    # GitHub Search results can contain null license names and malformed topic entries.
+    # Keep only actual strings so a single incomplete repository cannot abort a query.
+    base_text = " ".join(part.strip() for part in text_parts if isinstance(part, str) and part.strip())
     classification = classify_text(base_text)
     repo_id = str(item.get("id") or "")
     return {
@@ -273,7 +286,7 @@ def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = 
         "visibility": item.get("visibility") or "public",
         "is_fork": bool(item.get("fork")),
         "parent_full_name": (item.get("parent") or {}).get("full_name") if isinstance(item.get("parent"), dict) else None,
-        "topics": sorted(set(item.get("topics") or [])),
+        "topics": normalise_topics(item.get("topics")),
         **classification,
         "evidence_status": "CAPABILITY_DOCUMENTED_METADATA_ONLY",
         "actual_revenue_verified": False,
@@ -514,7 +527,7 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
 
     combined = "\n".join([
         record.get("full_name") or "", record.get("description") or "",
-        " ".join(record.get("topics") or []), text
+        " ".join(normalise_topics(record.get("topics"))), text
     ])
     classification = classify_text(combined)
     # Preserve existing categories if README provides fewer terms than metadata.
