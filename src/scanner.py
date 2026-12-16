@@ -290,6 +290,7 @@ def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = 
         **classification,
         "evidence_status": "CAPABILITY_DOCUMENTED_METADATA_ONLY",
         "actual_revenue_verified": False,
+        "net_profit_verified": False,
         "readme_status": "NOT_ATTEMPTED",
         "readme_url": None,
         "readme_sha256": None,
@@ -351,6 +352,7 @@ def merge_record(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
         merged["evidence_status"] = "CAPABILITY_DOCUMENTED_METADATA_ONLY"
     # Never let the automated classifier convert a candidate into revenue-verified status.
     merged["actual_revenue_verified"] = bool(old.get("actual_revenue_verified", False))
+    merged["net_profit_verified"] = bool(old.get("net_profit_verified", False))
     merged["human_verification_record"] = old.get("human_verification_record")
     return merged
 
