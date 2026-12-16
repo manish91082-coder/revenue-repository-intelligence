@@ -16,7 +16,7 @@ on:
         description: "Maximum README files to inspect in this run"
         required: true
         type: choice
-        default: "500"
+        default: "1500"
         options: ["100", "300", "500", "1000", "1500"]
   push:
     branches: [main]
@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           PAGES="${{ inputs.pages_per_query || '1' }}"
-          README_LIMIT="${{ inputs.readme_limit || '500' }}"
+          README_LIMIT="${{ inputs.readme_limit || '1500' }}"
           python -m py_compile src/scanner.py
           python src/scanner.py --max-pages-per-query "$PAGES" --readme-limit "$README_LIMIT"
 
