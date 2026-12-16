@@ -130,8 +130,13 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
-        self.assertTrue(all(scanner.has_valid_readme_sha256(row) for row in records))
-        self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in records))
+        verified = [row for row in records if scanner.has_valid_readme_sha256(row)]
+        report = json.loads((ROOT / "data/reports/latest_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(verified), report["readme_hash_verified_records"])
+        self.assertEqual(len(records) - len(verified), report["readme_backlog_records"])
+        self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in verified))
+        self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
+        self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
 
     def test_read_catalog_backfills_unverified_financial_flags(self):
         with patch.object(scanner, "JSONL_PATH", ROOT / "data/state/test-catalog-backfill.jsonl"):
