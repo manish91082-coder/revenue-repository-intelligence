@@ -489,6 +489,10 @@ def read_catalog() -> dict[str, dict[str, Any]]:
                 continue
             try:
                 row = json.loads(line)
+                # Backfill explicit conservative verification fields for records created
+                # before the schema carried net-profit status.
+                row.setdefault("actual_revenue_verified", False)
+                row.setdefault("net_profit_verified", False)
                 key = str(row.get("repository_id") or row.get("full_name", "")).lower()
                 if key:
                     records[key] = row
