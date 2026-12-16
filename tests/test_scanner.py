@@ -132,8 +132,11 @@ class PersistenceTests(unittest.TestCase):
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]
         report = json.loads((ROOT / "data/reports/latest_summary.json").read_text(encoding="utf-8"))
+        unavailable = [row for row in records if row.get("readme_status") == "NOT_FOUND_OR_UNAVAILABLE"]
+        pending = [row for row in records if scanner.needs_readme_analysis(row)]
         self.assertEqual(len(verified), report["readme_hash_verified_records"])
-        self.assertEqual(len(records) - len(verified), report["readme_backlog_records"])
+        self.assertEqual(len(pending), report["readme_backlog_records"])
+        self.assertEqual(len(verified) + len(unavailable) + len(pending), len(records))
         self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in verified))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
