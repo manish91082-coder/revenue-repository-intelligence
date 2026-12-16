@@ -1,97 +1,791 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T13:50:34Z",
+  "generated_at": "2026-12-16T15:18:48Z",
   "project": "GitHub Revenue Repository Intelligence",
   "scan_stats": {
-    "scan_id": "20261216T135034Z",
-    "scan_started_at": "2026-12-16T13:50:34Z",
-    "status": "DRY_RUN",
-    "queries_attempted": 0,
-    "search_results_received": 0,
-    "unique_repositories_seen": 0,
-    "readmes_analyzed_this_run": 0,
-    "search_errors": []
+    "scan_id": "20261216T151848Z",
+    "scan_started_at": "2026-12-16T15:18:48Z",
+    "status": "PARTIAL_SUCCESS",
+    "queries_attempted": 116,
+    "search_results_received": 7195,
+    "unique_repositories_seen": 103,
+    "readmes_analyzed_this_run": 140,
+    "search_errors": [
+      {
+        "query": "affiliate marketing automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "affiliate marketing automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "affiliate commission referral in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "affiliate commission referral in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "affiliate program referral in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "affiliate program referral in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI lead generation sales outreach",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI lead generation sales outreach",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI lead generation in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI lead generation in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "sales CRM prospecting automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "sales CRM prospecting automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "sales CRM prospecting in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "sales CRM prospecting in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "open source ecommerce marketplace platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "open source ecommerce marketplace platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "ecommerce marketplace store in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "ecommerce marketplace store in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "order fulfillment dropshipping automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "order fulfillment dropshipping automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "order fulfillment dropshipping in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "order fulfillment dropshipping in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "print on demand automation integration",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "print on demand automation integration",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "print on demand in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "print on demand in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "digital products checkout delivery platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "digital products checkout delivery platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "digital product checkout in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "digital product checkout in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "SaaS subscription billing open source",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "SaaS subscription billing open source",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "SaaS subscription billing in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "SaaS subscription billing in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "usage based billing metering payments",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "usage based billing metering payments",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "usage based billing in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "usage based billing in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "payment checkout invoice in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "payment checkout invoice in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "paid membership subscription newsletter platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "paid membership subscription newsletter platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "paid membership newsletter in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "paid membership newsletter in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "content monetization creator automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "content monetization creator automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "content monetization in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "content monetization in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "YouTube video content automation publishing",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "YouTube video content automation publishing",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "video automation publishing in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "video automation publishing in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "marketing automation email campaign open source",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "marketing automation email campaign open source",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "marketing automation email in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "marketing automation email in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI agent business workflow automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI agent business workflow automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI agent workflow in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "AI agent workflow in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "API monetization developer platform billing",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "API monetization developer platform billing",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "API monetization billing in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "API monetization billing in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "data as a service scraping enrichment platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "data as a service scraping enrichment platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "data enrichment scraping in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "data enrichment scraping in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "algorithmic crypto trading bot strategy",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "algorithmic crypto trading bot strategy",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "algorithmic crypto trading in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "algorithmic crypto trading in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "market making arbitrage trading automation",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "market making arbitrage trading automation",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "market making arbitrage in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "market making arbitrage in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "DeFi yield farming in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "DeFi yield farming in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "donation fundraising crowdfunding platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "donation fundraising crowdfunding platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "donation crowdfunding in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "donation crowdfunding in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "booking appointment reservation in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "booking appointment reservation in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "online course learning membership payment platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "online course learning membership payment platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "online course platform in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "online course platform in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "hosting infrastructure cloud platform billing",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "hosting infrastructure cloud platform billing",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "cloud hosting billing in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "cloud hosting billing in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "business workflow automation in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "business workflow automation in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "freelance gig service marketplace platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "freelance gig service marketplace platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "freelance gig marketplace in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "freelance gig marketplace in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "open source sponsorship funding in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "open source sponsorship funding in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "bug bounty security rewards bounty platform",
+        "sort": "updated",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "bug bounty security rewards bounty platform",
+        "sort": "stars",
+        "scope": "name_description_topics",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "bug bounty security rewards in:readme",
+        "sort": "updated",
+        "scope": "readme",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      },
+      {
+        "query": "bug bounty security rewards in:readme fork:true",
+        "sort": "updated",
+        "scope": "readme_forks",
+        "error": "sequence item 4: expected str instance, NoneType found"
+      }
+    ]
   },
-  "catalog_total_records": 41,
-  "revenue_relevant_records": 38,
-  "readme_analyzed_records": 0,
-  "readme_hash_verified_records": 0,
-  "readme_research_reviewed_records": 41,
-  "readme_backlog_records": 41,
+  "catalog_total_records": 140,
+  "revenue_relevant_records": 137,
+  "readme_analyzed_records": 140,
+  "readme_hash_verified_records": 140,
+  "readme_research_reviewed_records": 140,
+  "readme_backlog_records": 0,
   "actual_revenue_verified_records": 0,
   "evidence_status_counts": {
-    "CAPABILITY_DOCUMENTED": 41
+    "CAPABILITY_DOCUMENTED": 77,
+    "CAPABILITY_SIGNAL_IN_README": 32,
+    "SELF_REPORTED_REVENUE_CLAIM": 31
   },
   "relevance_counts": {
     "AUDIENCE_OR_DEMAND_GENERATION": 3,
-    "CUSTOMER_ACQUISITION_AND_CONVERSION": 6,
-    "DIRECT_MONETIZATION": 19,
-    "REVENUE_ENABLING_INFRASTRUCTURE": 10,
-    "SPECULATIVE_FINANCIAL_ACTIVITY": 3
+    "CUSTOMER_ACQUISITION_AND_CONVERSION": 5,
+    "DIRECT_MONETIZATION": 125,
+    "REVENUE_ENABLING_INFRASTRUCTURE": 2,
+    "REVIEW_REQUIRED": 5
   },
   "category_counts": {
-    "ai_agents_automation": 6,
-    "saas_billing": 10,
-    "usage_based_billing": 5,
-    "payment_infrastructure": 13,
-    "affiliate_referral": 5,
-    "lead_generation_sales": 7,
-    "marketing_automation": 2,
-    "content_automation": 2,
-    "content_monetization": 2,
-    "creator_membership": 2,
-    "ecommerce_marketplace": 6,
-    "print_on_demand": 1,
-    "digital_products": 1,
-    "api_developer_monetization": 3,
-    "data_services": 3,
-    "trading_quant": 3,
-    "defi_finance": 1,
-    "donations_fundraising": 2,
-    "booking_on_demand": 3,
-    "education_training": 2,
-    "hosting_infrastructure": 2,
-    "business_automation": 8,
+    "ai_agents_automation": 57,
+    "saas_billing": 72,
+    "usage_based_billing": 25,
+    "payment_infrastructure": 79,
+    "affiliate_referral": 43,
+    "lead_generation_sales": 32,
+    "marketing_automation": 22,
+    "content_automation": 18,
+    "content_monetization": 17,
+    "creator_membership": 14,
+    "ecommerce_marketplace": 77,
+    "print_on_demand": 5,
+    "digital_products": 14,
+    "api_developer_monetization": 11,
+    "data_services": 13,
+    "trading_quant": 11,
+    "defi_finance": 10,
+    "donations_fundraising": 8,
+    "booking_on_demand": 31,
+    "education_training": 3,
+    "hosting_infrastructure": 12,
+    "business_automation": 36,
     "games_ad_monetization": 0,
-    "freelance_services": 1,
-    "open_source_funding": 3,
-    "bounty_rewards": 2
+    "freelance_services": 9,
+    "open_source_funding": 32,
+    "bounty_rewards": 3
   },
   "top_candidates": [
     {
+      "full_name": "coollabsio/coolify",
+      "url": "https://github.com/coollabsio/coolify",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "creator_membership",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "bagisto/bagisto",
+      "url": "https://github.com/bagisto/bagisto",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "business_automation",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "spree/spree",
+      "url": "https://github.com/spree/spree",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "business_automation",
+        "digital_products",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "getlago/lago",
       "url": "https://github.com/getlago/lago",
-      "score": 84,
+      "score": 100,
       "categories": [
         "ai_agents_automation",
         "content_monetization",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "open_source_funding",
         "payment_infrastructure",
         "saas_billing",
         "usage_based_billing"
       ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "marcelscruz/public-apis",
+      "url": "https://github.com/marcelscruz/public-apis",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "api_developer_monetization",
+        "booking_on_demand",
+        "business_automation",
+        "content_automation",
+        "data_services",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing",
+        "trading_quant",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
       "actual_revenue_verified": false
     },
     {
       "full_name": "flexprice/flexprice",
       "url": "https://github.com/flexprice/flexprice",
-      "score": 82,
+      "score": 100,
       "categories": [
+        "ai_agents_automation",
         "business_automation",
+        "content_monetization",
         "lead_generation_sales",
-        "payment_infrastructure",
-        "saas_billing",
-        "usage_based_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "meteroid-oss/meteroid",
-      "url": "https://github.com/meteroid-oss/meteroid",
-      "score": 73,
-      "categories": [
-        "api_developer_monetization",
+        "open_source_funding",
         "payment_infrastructure",
         "saas_billing",
         "usage_based_billing"
@@ -102,47 +796,433 @@
     {
       "full_name": "eracle/OpenOutreach",
       "url": "https://github.com/eracle/OpenOutreach",
-      "score": 69,
+      "score": 100,
       "categories": [
         "affiliate_referral",
         "ai_agents_automation",
-        "lead_generation_sales"
+        "data_services",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
     },
     {
-      "full_name": "openshiporg/openship",
-      "url": "https://github.com/openshiporg/openship",
-      "score": 68,
+      "full_name": "meteroid-oss/meteroid",
+      "url": "https://github.com/meteroid-oss/meteroid",
+      "score": 100,
+      "categories": [
+        "api_developer_monetization",
+        "ecommerce_marketplace",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "marcelscruz/dev-resources",
+      "url": "https://github.com/marcelscruz/dev-resources",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "business_automation",
+        "content_automation",
+        "content_monetization",
+        "data_services",
+        "ecommerce_marketplace",
+        "freelance_services",
+        "hosting_infrastructure",
+        "lead_generation_sales",
+        "marketing_automation",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "grandnode/grandnode2",
+      "url": "https://github.com/grandnode/grandnode2",
+      "score": 100,
       "categories": [
         "booking_on_demand",
         "business_automation",
         "ecommerce_marketplace",
-        "print_on_demand"
+        "lead_generation_sales",
+        "marketing_automation",
+        "open_source_funding",
+        "payment_infrastructure"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
     },
     {
-      "full_name": "unclecode/crawl4ai",
-      "url": "https://github.com/unclecode/crawl4ai",
-      "score": 65,
+      "full_name": "superiorlu/AITreasureBox",
+      "url": "https://github.com/superiorlu/AITreasureBox",
+      "score": 100,
       "categories": [
         "ai_agents_automation",
-        "api_developer_monetization",
-        "data_services"
+        "booking_on_demand",
+        "business_automation",
+        "content_automation",
+        "data_services",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "saas_billing",
+        "trading_quant"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
     },
     {
-      "full_name": "TryGhost/Ghost",
-      "url": "https://github.com/TryGhost/Ghost",
-      "score": 65,
+      "full_name": "Piebald-AI/awesome-gemini-cli",
+      "url": "https://github.com/Piebald-AI/awesome-gemini-cli",
+      "score": 100,
       "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "booking_on_demand",
+        "content_automation",
+        "data_services",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "velobase/velobase-harness",
+      "url": "https://github.com/velobase/velobase-harness",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "content_monetization",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "magnus919/agent-skills",
+      "url": "https://github.com/magnus919/agent-skills",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "api_developer_monetization",
+        "booking_on_demand",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "caglarsu/ai-coders-library",
+      "url": "https://github.com/caglarsu/ai-coders-library",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "bounty_rewards",
+        "content_automation",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "nexu-io/opendesign-tv",
+      "url": "https://github.com/nexu-io/opendesign-tv",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "content_automation",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "saas_billing",
+        "trading_quant"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "the911fund/skill-of-skills",
+      "url": "https://github.com/the911fund/skill-of-skills",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "business_automation",
+        "content_automation",
+        "data_services",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "openlinker-project/openlinker",
+      "url": "https://github.com/openlinker-project/openlinker",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "booking_on_demand",
+        "business_automation",
+        "content_automation",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "openpromoter/openpromoter",
+      "url": "https://github.com/openpromoter/openpromoter",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "wentocart/wentocart",
+      "url": "https://github.com/wentocart/wentocart",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "booking_on_demand",
+        "business_automation",
+        "creator_membership",
+        "digital_products",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "recurso-dev/recurso",
+      "url": "https://github.com/recurso-dev/recurso",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "booking_on_demand",
+        "business_automation",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "dev-taherm/Tujjar",
+      "url": "https://github.com/dev-taherm/Tujjar",
+      "score": 100,
+      "categories": [
+        "content_automation",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "socialreins/brain",
+      "url": "https://github.com/socialreins/brain",
+      "score": 100,
+      "categories": [
+        "creator_membership",
+        "ecommerce_marketplace",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "vlad-utyansky/utyansky-index",
+      "url": "https://github.com/vlad-utyansky/utyansky-index",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "booking_on_demand",
+        "business_automation",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "zernio-dev/zernio-go",
+      "url": "https://github.com/zernio-dev/zernio-go",
+      "score": 100,
+      "categories": [
+        "booking_on_demand",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "bradspry/kannapolis-dashboard",
+      "url": "https://github.com/bradspry/kannapolis-dashboard",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "booking_on_demand",
+        "business_automation",
+        "content_automation",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "eslam-aboutaleb/polymarket-ai-trading",
+      "url": "https://github.com/eslam-aboutaleb/polymarket-ai-trading",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "booking_on_demand",
+        "business_automation",
+        "ecommerce_marketplace",
+        "saas_billing",
+        "trading_quant"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "PrabhavatiSynthiQ/Sanjanix",
+      "url": "https://github.com/PrabhavatiSynthiQ/Sanjanix",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "business_automation",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "SNTL84/sntl84-repo-counter-lead-generation-service-9727413309",
+      "url": "https://github.com/SNTL84/sntl84-repo-counter-lead-generation-service-9727413309",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "business_automation",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "payment_infrastructure",
+        "print_on_demand",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "takeslice/takeslice-selfhosted",
+      "url": "https://github.com/takeslice/takeslice-selfhosted",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "AsheGeisha/opendesign-tv",
+      "url": "https://github.com/AsheGeisha/opendesign-tv",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "content_automation",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "saas_billing",
+        "trading_quant"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "AtheeSouhait/marketingskills",
+      "url": "https://github.com/AtheeSouhait/marketingskills",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
         "content_monetization",
         "creator_membership",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
         "open_source_funding",
         "saas_billing"
       ],
@@ -150,35 +1230,220 @@
       "actual_revenue_verified": false
     },
     {
-      "full_name": "medusajs/medusa",
-      "url": "https://github.com/medusajs/medusa",
-      "score": 65,
+      "full_name": "DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked",
+      "url": "https://github.com/DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked",
+      "score": 100,
       "categories": [
+        "ai_agents_automation",
+        "creator_membership",
+        "digital_products",
+        "ecommerce_marketplace",
+        "freelance_services",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "DracieVajko/Dracievajko-SkillsSet",
+      "url": "https://github.com/DracieVajko/Dracievajko-SkillsSet",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "booking_on_demand",
+        "creator_membership",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "trading_quant"
+      ],
+      "evidence_status": "CAPABILITY_SIGNAL_IN_README",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE",
+      "url": "https://github.com/EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "creator_membership",
+        "digital_products",
+        "ecommerce_marketplace",
+        "freelance_services",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "Kylelau339/digital-sales-platform",
+      "url": "https://github.com/Kylelau339/digital-sales-platform",
+      "score": 100,
+      "categories": [
+        "booking_on_demand",
+        "business_automation",
+        "digital_products",
+        "ecommerce_marketplace",
+        "payment_infrastructure"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "lionelsimai/ecommerce-skills-collection",
+      "url": "https://github.com/lionelsimai/ecommerce-skills-collection",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "business_automation",
+        "creator_membership",
+        "digital_products",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "prabhavatispace-cpu/bagisto",
+      "url": "https://github.com/prabhavatispace-cpu/bagisto",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "business_automation",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "prabhawati-x-labs/bagisto",
+      "url": "https://github.com/prabhawati-x-labs/bagisto",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "business_automation",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "Radarbg/awesome-x402",
+      "url": "https://github.com/Radarbg/awesome-x402",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "api_developer_monetization",
+        "booking_on_demand",
+        "business_automation",
+        "content_automation",
+        "content_monetization",
+        "creator_membership",
+        "data_services",
+        "defi_finance",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "freelance_services",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing",
+        "trading_quant"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "tooljethub/awesome-free-calculators",
+      "url": "https://github.com/tooljethub/awesome-free-calculators",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "open_source_funding",
+        "payment_infrastructure",
+        "print_on_demand",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "abhishektotre/daily-ai-ml-portfolio",
+      "url": "https://github.com/abhishektotre/daily-ai-ml-portfolio",
+      "score": 99,
+      "categories": [
+        "ai_agents_automation",
+        "business_automation",
+        "digital_products",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "gox-ai/two-minute-billing",
+      "url": "https://github.com/gox-ai/two-minute-billing",
+      "score": 98,
+      "categories": [
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "saas_billing",
+        "usage_based_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "prowebdev119/ever-co",
+      "url": "https://github.com/prowebdev119/ever-co",
+      "score": 98,
+      "categories": [
+        "affiliate_referral",
+        "booking_on_demand",
         "business_automation",
         "ecommerce_marketplace",
+        "lead_generation_sales",
         "payment_infrastructure"
       ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
       "actual_revenue_verified": false
     },
     {
-      "full_name": "saleor/saleor",
-      "url": "https://github.com/saleor/saleor",
-      "score": 65,
+      "full_name": "earlylore/saas-benchmarks",
+      "url": "https://github.com/earlylore/saas-benchmarks",
+      "score": 97,
       "categories": [
+        "ai_agents_automation",
+        "content_automation",
+        "data_services",
         "ecommerce_marketplace",
-        "payment_infrastructure"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "woocommerce/woocommerce",
-      "url": "https://github.com/woocommerce/woocommerce",
-      "score": 65,
-      "categories": [
-        "ecommerce_marketplace",
-        "payment_infrastructure"
+        "marketing_automation",
+        "saas_billing",
+        "usage_based_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
@@ -186,8 +1451,10 @@
     {
       "full_name": "polarsource/polar",
       "url": "https://github.com/polarsource/polar",
-      "score": 65,
+      "score": 96,
       "categories": [
+        "ai_agents_automation",
+        "content_monetization",
         "digital_products",
         "payment_infrastructure",
         "saas_billing",
@@ -197,205 +1464,44 @@
       "actual_revenue_verified": false
     },
     {
-      "full_name": "pretix/pretix",
-      "url": "https://github.com/pretix/pretix",
-      "score": 65,
+      "full_name": "wc-donation/wc-donation-platform",
+      "url": "https://github.com/wc-donation/wc-donation-platform",
+      "score": 94,
+      "categories": [
+        "business_automation",
+        "donations_fundraising",
+        "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "jettbrains/-L-",
+      "url": "https://github.com/jettbrains/-L-",
+      "score": 93,
       "categories": [
         "booking_on_demand",
-        "ecommerce_marketplace",
-        "payment_infrastructure"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "algora-io/algora",
-      "url": "https://github.com/algora-io/algora",
-      "score": 65,
-      "categories": [
-        "bounty_rewards",
-        "freelance_services"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "opencollective/opencollective-frontend",
-      "url": "https://github.com/opencollective/opencollective-frontend",
-      "score": 65,
-      "categories": [
-        "bounty_rewards",
-        "donations_fundraising",
-        "open_source_funding"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "recurso-dev/recurso",
-      "url": "https://github.com/recurso-dev/recurso",
-      "score": 65,
-      "categories": [
-        "payment_infrastructure",
-        "saas_billing",
-        "usage_based_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "takeslice/takeslice-selfhosted",
-      "url": "https://github.com/takeslice/takeslice-selfhosted",
-      "score": 65,
-      "categories": [
-        "affiliate_referral",
-        "payment_infrastructure",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "bagisto/bagisto",
-      "url": "https://github.com/bagisto/bagisto",
-      "score": 64,
-      "categories": [
-        "affiliate_referral",
-        "business_automation",
-        "ecommerce_marketplace"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "openpromoter/openpromoter",
-      "url": "https://github.com/openpromoter/openpromoter",
-      "score": 61,
-      "categories": [
-        "affiliate_referral",
-        "payment_infrastructure",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "FujiwaraChoki/MoneyPrinterV2",
-      "url": "https://github.com/FujiwaraChoki/MoneyPrinterV2",
-      "score": 58,
-      "categories": [
-        "affiliate_referral",
-        "content_automation",
-        "lead_generation_sales"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "mautic/mautic",
-      "url": "https://github.com/mautic/mautic",
-      "score": 58,
-      "categories": [
-        "lead_generation_sales",
-        "marketing_automation"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "akaunting/akaunting",
-      "url": "https://github.com/akaunting/akaunting",
-      "score": 57,
-      "categories": [
-        "business_automation",
-        "lead_generation_sales",
-        "payment_infrastructure"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "firecrawl/firecrawl",
-      "url": "https://github.com/firecrawl/firecrawl",
-      "score": 52,
-      "categories": [
-        "ai_agents_automation",
-        "api_developer_monetization",
-        "data_services"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "n8n-io/n8n",
-      "url": "https://github.com/n8n-io/n8n",
-      "score": 52,
-      "categories": [
-        "ai_agents_automation",
-        "business_automation"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "harry0703/MoneyPrinterTurbo",
-      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
-      "score": 52,
-      "categories": [
-        "content_automation"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "coollabsio/coolify",
-      "url": "https://github.com/coollabsio/coolify",
-      "score": 52,
-      "categories": [
-        "donations_fundraising",
-        "hosting_infrastructure",
-        "open_source_funding"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "freqtrade/freqtrade",
-      "url": "https://github.com/freqtrade/freqtrade",
-      "score": 52,
-      "categories": [
-        "trading_quant"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "calcom/cal.diy",
-      "url": "https://github.com/calcom/cal.diy",
-      "score": 52,
-      "categories": [
-        "booking_on_demand"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "apify/crawlee",
-      "url": "https://github.com/apify/crawlee",
-      "score": 52,
-      "categories": [
-        "data_services"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "knadh/listmonk",
-      "url": "https://github.com/knadh/listmonk",
-      "score": 52,
-      "categories": [
+        "content_monetization",
         "creator_membership",
-        "marketing_automation",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "print_on_demand"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "panelwave/schema",
+      "url": "https://github.com/panelwave/schema",
+      "score": 93,
+      "categories": [
+        "booking_on_demand",
+        "content_monetization",
+        "creator_membership",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
         "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
@@ -404,95 +1510,15 @@
     {
       "full_name": "hummingbot/hummingbot",
       "url": "https://github.com/hummingbot/hummingbot",
-      "score": 52,
+      "score": 91,
       "categories": [
-        "defi_finance",
-        "trading_quant"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "caprover/caprover",
-      "url": "https://github.com/caprover/caprover",
-      "score": 52,
-      "categories": [
-        "hosting_infrastructure"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "openedx/openedx-platform",
-      "url": "https://github.com/openedx/openedx-platform",
-      "score": 52,
-      "categories": [
-        "education_training"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "moodle/moodle",
-      "url": "https://github.com/moodle/moodle",
-      "score": 52,
-      "categories": [
-        "education_training"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "Drakkar-Software/OctoBot",
-      "url": "https://github.com/Drakkar-Software/OctoBot",
-      "score": 52,
-      "categories": [
-        "trading_quant"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "invoiceninja/invoiceninja",
-      "url": "https://github.com/invoiceninja/invoiceninja",
-      "score": 47,
-      "categories": [
-        "payment_infrastructure",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "chatwoot/chatwoot",
-      "url": "https://github.com/chatwoot/chatwoot",
-      "score": 25,
-      "categories": [
+        "affiliate_referral",
         "ai_agents_automation",
-        "business_automation"
+        "defi_finance",
+        "open_source_funding",
+        "trading_quant"
       ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "twentyhq/twenty",
-      "url": "https://github.com/twentyhq/twenty",
-      "score": 24,
-      "categories": [
-        "lead_generation_sales"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "frappe/erpnext",
-      "url": "https://github.com/frappe/erpnext",
-      "score": 21,
-      "categories": [
-        "business_automation",
-        "lead_generation_sales"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
       "actual_revenue_verified": false
     }
   ],
