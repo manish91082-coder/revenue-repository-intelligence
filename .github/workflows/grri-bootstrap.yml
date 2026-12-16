@@ -1,0 +1,115 @@
+name: GRRI one-time repository bootstrap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/grri-bootstrap.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grri-one-time-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  import-and-first-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout the initial repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Retrieve and validate the one-time project package
+        env:
+          PACKAGE_URL: "https://uc56c7ac3646678a808f57ca1a88.dl.dropboxusercontent.com/cd/0/get/DN7-jvIIUjSKc7K64tg35vExyXIxS7hqbkqiiVR2MUFxhH0HsC1WXTwZA2G94UJNlPuj23nKUIN2VHwkCYhjzRkuk4ZVolQ3lS4dks8JOWiPCnAF7zTv86RUEs1n9gSMVTG-GTdLUUnXgAuyAtCTl5yNU6VfyLaWiWz2fVKTlAb9Kg/file?c_luid=0cb7766e"
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --max-time 900 "$PACKAGE_URL" --output /tmp/grri.tar.gz
+          test "$(wc -c < /tmp/grri.tar.gz | tr -d ' ')" = "109737"
+          tar -tzf /tmp/grri.tar.gz >/dev/null
+          mkdir -p /tmp/grri-unpack
+          tar -xzf /tmp/grri.tar.gz -C /tmp/grri-unpack
+          test -d /tmp/grri-unpack/revenue-repository-intelligence
+          cp -a /tmp/grri-unpack/revenue-repository-intelligence/. .
+          rm -rf /tmp/grri-unpack /tmp/grri.tar.gz
+          rm -f .github/workflows/grri-bootstrap.yml
+          sha256sum -c FILE_MANIFEST_SHA256.txt
+          python -m unittest discover -s tests -v
+          python -m py_compile src/scanner.py
+
+      - name: Publish the complete scanner and 41-record research catalogue
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: publish GRRI scanner, research catalogue and continuity"
+          git push origin HEAD:main
+
+      - name: Run the first authenticated discovery scan
+        id: scan
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python src/scanner.py --max-pages-per-query 1 --readme-limit 500
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/reports/latest_summary.json").read_text())
+          snap = report.get("research_snapshot", {})
+          summary = {
+              "status": report.get("status"),
+              "queries_attempted": report.get("queries_attempted"),
+              "repositories_discovered": report.get("unique_repositories_seen"),
+              "catalog_total_records": report.get("catalog_total_records"),
+              "readmes_analyzed_this_run": report.get("readmes_analyzed_this_run"),
+              "actual_revenue_verified": snap.get("actual_revenue_verified", 0),
+              "net_profit_verified": snap.get("net_profit_verified", 0)
+          }
+          print(json.dumps(summary, indent=2))
+          Path("/tmp/grri-summary.json").write_text(json.dumps(summary, indent=2))
+          PY
+
+      - name: Commit first scan outputs
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No scan-output changes to commit."
+          else
+            git commit -m "chore(catalog): publish first live GRRI discovery scan"
+            git push origin HEAD:main
+          fi
+
+      - name: Add execution summary
+        if: always()
+        run: |
+          {
+            echo "## GRRI bootstrap and first scan"
+            echo ""
+            echo "- Temporary bootstrap workflow removed from repository."
+            echo "- Temporary archive removed from runner after extraction."
+            echo "- First scan exit: ${{ steps.scan.outcome }}"
+            if [ -f /tmp/grri-summary.json ]; then
+              cat /tmp/grri-summary.json
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail visibly when the scan failed
+        if: steps.scan.outcome == 'failure'
+        run: exit 1
