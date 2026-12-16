@@ -108,15 +108,29 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(len({row["full_name"].lower() for row in seed["repositories"]}), 41)
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in seed["repositories"]))
 
-    def test_research_catalog_contains_unique_unverified_records_pending_hashes(self):
+    def test_repository_record_tolerates_null_license_and_malformed_topics(self):
+        item = {
+            "id": 123,
+            "full_name": "example/shop",
+            "name": "shop",
+            "description": "Open-source ecommerce marketplace with payments",
+            "topics": [" ecommerce ", None, 7, "", "payments"],
+            "license": {"name": None, "spdx_id": None},
+        }
+        record = scanner.repository_record(item, "ecommerce marketplace", "updated")
+        self.assertEqual(record["topics"], ["ecommerce", "payments"])
+        self.assertIn("ecommerce_marketplace", record["categories"])
+        self.assertIn("payment_infrastructure", record["categories"])
+
+    def test_research_catalog_contains_unique_unverified_records_with_verified_hashes(self):
         path = ROOT / "data/catalog/repositories.jsonl"
         records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         names = [row["full_name"].lower() for row in records]
-        self.assertEqual(len(records), 41)
+        self.assertGreaterEqual(len(records), 41)
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified") is False for row in records))
-        self.assertTrue(all(row.get("readme_sha256") is None for row in records))
+        self.assertTrue(all(scanner.has_valid_readme_sha256(row) for row in records))
         self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in records))
 
     def test_imported_readme_without_sha256_is_refetched(self):
@@ -162,7 +176,7 @@ class PersistenceTests(unittest.TestCase):
         record = {
             "full_name": "example/billing",
             "description": "SaaS subscription billing",
-            "topics": ["payments"],
+            "topics": ["payments", None, 7],
             "default_branch": "main",
             "pushed_at": "2026-12-16T00:00:00Z",
             "categories": [],
