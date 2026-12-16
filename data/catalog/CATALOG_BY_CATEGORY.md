@@ -1,8 +1,8 @@
 # Public GitHub Revenue Repository Catalog
 
-> Auto-generated on 2026-12-16T16:42:22Z. Capability discovery only; this index is not proof of revenue or profitability.
+> Auto-generated on 2026-12-16T18:09:52Z. Capability discovery only; this index is not proof of revenue or profitability.
 
-**Catalog records:** 4926  |  **Revenue-relevant records (score ≥ 18):** 1958
+**Catalog records:** 6244  |  **Revenue-relevant records (score ≥ 18):** 3081
 
 ## Evidence legend
 
@@ -12,29 +12,29 @@
 
 ## Category directory
 
-### AI Agents & Workflow Automation (`ai_agents_automation`) — 876 repositories
+### AI Agents & Workflow Automation (`ai_agents_automation`) — 1148 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
-- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32571, updated 2026-12-16
+- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32574, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [flexprice/flexprice](https://github.com/flexprice/flexprice) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6869, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
@@ -42,54 +42,54 @@
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
 - [ruby-oauth/oauth2](https://github.com/ruby-oauth/oauth2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2178, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
 - [saasyland/saasyland.com](https://github.com/saasyland/saasyland.com) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 448, updated 2026-12-16
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
-- _826 more in `repositories.csv` / `repositories.jsonl`._
+- [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
+- [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
+- [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
+- [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
+- _1098 more in `repositories.csv` / `repositories.jsonl`._
 
-### SaaS & Subscription Businesses (`saas_billing`) — 707 repositories
+### SaaS & Subscription Businesses (`saas_billing`) — 1074 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
-- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32571, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32574, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
 - [flexprice/flexprice](https://github.com/flexprice/flexprice) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6869, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
@@ -98,29 +98,29 @@
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
 - [ruby-oauth/oauth2](https://github.com/ruby-oauth/oauth2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2178, updated 2026-12-16
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1390, updated 2026-12-15
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [saasyland/saasyland.com](https://github.com/saasyland/saasyland.com) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 448, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
-- _657 more in `repositories.csv` / `repositories.jsonl`._
+- [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 289, updated 2021-05-16
+- [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
+- [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
+- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 252, updated 2026-12-16
+- _1024 more in `repositories.csv` / `repositories.jsonl`._
 
-### Usage-Based Billing & Metering (`usage_based_billing`) — 106 repositories
+### Usage-Based Billing & Metering (`usage_based_billing`) — 137 repositories
 
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
@@ -131,8 +131,7 @@
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
-- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 196, updated 2026-12-16
 - [cuihuan/awesome-ai-gateway](https://github.com/cuihuan/awesome-ai-gateway) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 171, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
@@ -157,7 +156,8 @@
 - [api-evangelist/octane](https://github.com/api-evangelist/octane) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-10-31
 - [apiserpent/dev-resources](https://github.com/apiserpent/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [gravicity-archive/affiliateflow-saas](https://github.com/gravicity-archive/affiliateflow-saas) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2025-08-07
-- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [LennyBeto/rolehatch](https://github.com/LennyBeto/rolehatch) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [mrpythonist/sellerpilot-ai](https://github.com/mrpythonist/sellerpilot-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-11
 - [ozers/jevsome-projects](https://github.com/ozers/jevsome-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [Reevanth6/itsNearby](https://github.com/Reevanth6/itsNearby) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
@@ -166,37 +166,37 @@
 - [api-evangelist/polar-sh](https://github.com/api-evangelist/polar-sh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-10-31
 - [api-evangelist/solvimon](https://github.com/api-evangelist/solvimon) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-11-01
 - [api-evangelist/zenskar](https://github.com/api-evangelist/zenskar) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-11-01
+- [bean727/gpop-fulfillment](https://github.com/bean727/gpop-fulfillment) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-12
 - [danipersonallll/vaultwork](https://github.com/danipersonallll/vaultwork) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
+- [DPWonder/toolsdk-mcp-registry](https://github.com/DPWonder/toolsdk-mcp-registry) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [Duchieuezsigma/serpapi-google-vision-suite](https://github.com/Duchieuezsigma/serpapi-google-vision-suite) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [Edahlberg75/lago](https://github.com/Edahlberg75/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [fleames/awesome-mcp-servers-2](https://github.com/fleames/awesome-mcp-servers-2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [imranbru99/mailora-email-marketing-automation](https://github.com/imranbru99/mailora-email-marketing-automation) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-11-03
-- [jiangqizheng/awesome-mcp-servers-mcphq-xf](https://github.com/jiangqizheng/awesome-mcp-servers-mcphq-xf) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [muscleshubfit-cpu/alkemos-aws](https://github.com/muscleshubfit-cpu/alkemos-aws) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- _56 more in `repositories.csv` / `repositories.jsonl`._
+- [Edo771977/Atomic-Agent](https://github.com/Edo771977/Atomic-Agent) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- _87 more in `repositories.csv` / `repositories.jsonl`._
 
-### Payments, Checkout & Invoicing (`payment_infrastructure`) — 791 repositories
+### Payments, Checkout & Invoicing (`payment_infrastructure`) — 1299 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [flexprice/flexprice](https://github.com/flexprice/flexprice) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6869, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
@@ -204,8 +204,7 @@
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1390, updated 2026-12-15
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
@@ -213,37 +212,38 @@
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [saasyland/saasyland.com](https://github.com/saasyland/saasyland.com) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 448, updated 2026-12-16
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
-- _741 more in `repositories.csv` / `repositories.jsonl`._
+- [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
+- [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 289, updated 2021-05-16
+- [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
+- [scavio-ai/skills](https://github.com/scavio-ai/skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 229, updated 2026-12-16
+- _1249 more in `repositories.csv` / `repositories.jsonl`._
 
-### Affiliate, Referral & Partner Commissions (`affiliate_referral`) — 535 repositories
+### Affiliate, Referral & Partner Commissions (`affiliate_referral`) — 815 repositories
 
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
-- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32571, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32574, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
 - [aljazceru/awesome-nostr](https://github.com/aljazceru/awesome-nostr) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2986, updated 2026-12-16
@@ -251,18 +251,15 @@
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
 - [ruby-oauth/oauth2](https://github.com/ruby-oauth/oauth2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2178, updated 2026-12-16
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
@@ -270,9 +267,8 @@
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
+- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 252, updated 2026-12-16
 - [scavio-ai/skills](https://github.com/scavio-ai/skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 229, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
-- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
 - [rdmgator12/awesome-claude-connectors](https://github.com/rdmgator12/awesome-claude-connectors) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 187, updated 2026-12-14
 - [Piebald-AI/awesome-gemini-cli-extensions](https://github.com/Piebald-AI/awesome-gemini-cli-extensions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 184, updated 2026-12-16
 - [cporter202/coreclaw-api-directory](https://github.com/cporter202/coreclaw-api-directory) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 182, updated 2026-12-16
@@ -280,11 +276,15 @@
 - [cuihuan/awesome-ai-gateway](https://github.com/cuihuan/awesome-ai-gateway) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 171, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
-- _485 more in `repositories.csv` / `repositories.jsonl`._
+- [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
+- [alantriesagain/awesome-local-first](https://github.com/alantriesagain/awesome-local-first) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 117, updated 2026-12-16
+- [emdashCommerce/dashcommerce](https://github.com/emdashCommerce/dashcommerce) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 110, updated 2026-12-16
+- [nirholas/crypto-vision](https://github.com/nirholas/crypto-vision) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 97, updated 2026-12-15
+- _765 more in `repositories.csv` / `repositories.jsonl`._
 
-### Lead Generation, Prospecting & Sales (`lead_generation_sales`) — 400 repositories
+### Lead Generation, Prospecting & Sales (`lead_generation_sales`) — 520 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
@@ -296,25 +296,20 @@
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
 - [munchy-bytes/FreeDevCertifications](https://github.com/munchy-bytes/FreeDevCertifications) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 198, updated 2026-12-16
 - [liberusoftware/project-ecommerce-laravel-filament](https://github.com/liberusoftware/project-ecommerce-laravel-filament) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 192, updated 2026-12-16
 - [rdmgator12/awesome-claude-connectors](https://github.com/rdmgator12/awesome-claude-connectors) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 187, updated 2026-12-14
@@ -323,6 +318,7 @@
 - [dennysubke/dennys-umbrel-app-store](https://github.com/dennysubke/dennys-umbrel-app-store) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 178, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [Correia-jpv/fucking-awesome-selfhosted](https://github.com/Correia-jpv/fucking-awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 155, updated 2026-12-16
+- [DereC4/internships-and-newgrad](https://github.com/DereC4/internships-and-newgrad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 142, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
 - [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
 - [Servosity/msp-skills](https://github.com/Servosity/msp-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 102, updated 2026-12-16
@@ -334,11 +330,15 @@
 - [zernio-dev/zernio-node](https://github.com/zernio-dev/zernio-node) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 45, updated 2026-12-16
 - [JefferyLee/awesome-vibe-coded-apps](https://github.com/JefferyLee/awesome-vibe-coded-apps) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 35, updated 2026-12-16
 - [abordage/awesome-mcp](https://github.com/abordage/awesome-mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 34, updated 2026-12-16
-- _350 more in `repositories.csv` / `repositories.jsonl`._
+- [stefanofa/awesome](https://github.com/stefanofa/awesome) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 31, updated 2026-12-16
+- [Anton-Barinov/TropaTT](https://github.com/Anton-Barinov/TropaTT) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 30, updated 2026-12-16
+- [nirholas/boosty](https://github.com/nirholas/boosty) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 30, updated 2026-12-14
+- [magnusfroste/flowwink](https://github.com/magnusfroste/flowwink) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 29, updated 2026-12-16
+- _470 more in `repositories.csv` / `repositories.jsonl`._
 
-### Marketing, CRM & Retention Automation (`marketing_automation`) — 258 repositories
+### Marketing, CRM & Retention Automation (`marketing_automation`) — 310 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
@@ -347,15 +347,13 @@
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
@@ -365,8 +363,7 @@
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
-- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 196, updated 2026-12-16
 - [liberusoftware/project-ecommerce-laravel-filament](https://github.com/liberusoftware/project-ecommerce-laravel-filament) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 192, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli-extensions](https://github.com/Piebald-AI/awesome-gemini-cli-extensions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 184, updated 2026-12-16
 - [cporter202/coreclaw-api-directory](https://github.com/cporter202/coreclaw-api-directory) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 182, updated 2026-12-16
@@ -388,32 +385,33 @@
 - [Sperax/sweep](https://github.com/Sperax/sweep) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 14, updated 2026-12-13
 - [sujayjayjay/awesome-sales-automation-skills](https://github.com/sujayjayjay/awesome-sales-automation-skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 14, updated 2026-03-25
 - [Nsbx/awesome-stars](https://github.com/Nsbx/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 13, updated 2026-12-16
-- _208 more in `repositories.csv` / `repositories.jsonl`._
+- [zernio-dev/zernio-python](https://github.com/zernio-dev/zernio-python) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 12, updated 2026-12-16
+- [islamu-ngo/Event](https://github.com/islamu-ngo/Event) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9, updated 2026-12-16
+- [Think-Cube/ecommerce-awesome](https://github.com/Think-Cube/ecommerce-awesome) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 8, updated 2026-12-15
+- _260 more in `repositories.csv` / `repositories.jsonl`._
 
-### Content Creation & Publishing Automation (`content_automation`) — 202 repositories
+### Content Creation & Publishing Automation (`content_automation`) — 302 repositories
 
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
-- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 252, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli-extensions](https://github.com/Piebald-AI/awesome-gemini-cli-extensions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 184, updated 2026-12-16
 - [cuihuan/awesome-ai-gateway](https://github.com/cuihuan/awesome-ai-gateway) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 171, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
@@ -430,8 +428,6 @@
 - [sujayjayjay/awesome-sales-automation-skills](https://github.com/sujayjayjay/awesome-sales-automation-skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 14, updated 2026-03-25
 - [Nsbx/awesome-stars](https://github.com/Nsbx/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 13, updated 2026-12-16
 - [scavio-ai/scavio-mcp](https://github.com/scavio-ai/scavio-mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10, updated 2026-12-16
-- [awesomeopen/awesome-open](https://github.com/awesomeopen/awesome-open) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9, updated 2026-12-16
-- [Wanli-Lee/awesome-skydive](https://github.com/Wanli-Lee/awesome-skydive) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9, updated 2026-12-16
 - [dev-taherm/Tujjar](https://github.com/dev-taherm/Tujjar) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7, updated 2026-12-10
 - [aamirmanisa/onenomad](https://github.com/aamirmanisa/onenomad) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-10
 - [chadcorp/awesome-oss-ai](https://github.com/chadcorp/awesome-oss-ai) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5, updated 2026-12-16
@@ -442,9 +438,13 @@
 - [utilzyhubtools/awesome-online-tools](https://github.com/utilzyhubtools/awesome-online-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3, updated 2026-12-16
 - [vicfei/dsh-plugin-atlas](https://github.com/vicfei/dsh-plugin-atlas) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 3, updated 2026-12-16
 - [0xvibly/shipped-with-ai](https://github.com/0xvibly/shipped-with-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2, updated 2026-12-16
-- _152 more in `repositories.csv` / `repositories.jsonl`._
+- [felixlu/awesome-stars](https://github.com/felixlu/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
+- [abordage/awesome-selfhosted](https://github.com/abordage/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [apiserpent/dev-resources](https://github.com/apiserpent/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- [bradspry/kannapolis-dashboard](https://github.com/bradspry/kannapolis-dashboard) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- _252 more in `repositories.csv` / `repositories.jsonl`._
 
-### Content, Audience & Advertising Monetization (`content_monetization`) — 127 repositories
+### Content, Audience & Advertising Monetization (`content_monetization`) — 205 repositories
 
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
@@ -453,11 +453,11 @@
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [velobase/velobase-harness](https://github.com/velobase/velobase-harness) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 616, updated 2026-12-01
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 252, updated 2026-12-16
+- [DereC4/internships-and-newgrad](https://github.com/DereC4/internships-and-newgrad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 142, updated 2026-12-16
 - [eltociear/awesome-molt-ecosystem](https://github.com/eltociear/awesome-molt-ecosystem) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67, updated 2026-12-13
 - [zernio-dev/zernio-node](https://github.com/zernio-dev/zernio-node) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 45, updated 2026-12-16
 - [nirholas/universal-crypto-mcp](https://github.com/nirholas/universal-crypto-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 44, updated 2026-12-15
@@ -482,6 +482,7 @@
 - [greasebig/awesome-agent-everything](https://github.com/greasebig/awesome-agent-everything) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [jaredsia-svg/psycheAI](https://github.com/jaredsia-svg/psycheAI) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [jessuppi/thai-visa-centre](https://github.com/jessuppi/thai-visa-centre) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [LennyBeto/rolehatch](https://github.com/LennyBeto/rolehatch) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [lionel-arnaud/ansible-autoconfig](https://github.com/lionel-arnaud/ansible-autoconfig) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [mgillr/awesome-x402](https://github.com/mgillr/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-15
 - [Reevanth6/itsNearby](https://github.com/Reevanth6/itsNearby) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
@@ -492,20 +493,19 @@
 - [vladimirv312/esmeralda](https://github.com/vladimirv312/esmeralda) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [zammaar/YouTube-AI-Automation-Pipeline](https://github.com/zammaar/YouTube-AI-Automation-Pipeline) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2025-09-24
 - [0xelligator/awesome-x402](https://github.com/0xelligator/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
+- [40336632-alt/opendesign-tv](https://github.com/40336632-alt/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [abhishekk31/flowra-api-billing-system](https://github.com/abhishekk31/flowra-api-billing-system) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-05-21
 - [api-evangelist/polar-sh](https://github.com/api-evangelist/polar-sh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-10-31
-- [api-evangelist/solvimon](https://github.com/api-evangelist/solvimon) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-11-01
-- [AsheGeisha/opendesign-tv](https://github.com/AsheGeisha/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- _77 more in `repositories.csv` / `repositories.jsonl`._
+- _155 more in `repositories.csv` / `repositories.jsonl`._
 
-### Creator, Newsletter & Paid Memberships (`creator_membership`) — 209 repositories
+### Creator, Newsletter & Paid Memberships (`creator_membership`) — 339 repositories
 
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
 - [aljazceru/awesome-nostr](https://github.com/aljazceru/awesome-nostr) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2986, updated 2026-12-16
@@ -518,7 +518,7 @@
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [scavio-ai/skills](https://github.com/scavio-ai/skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 229, updated 2026-12-16
 - [munchy-bytes/FreeDevCertifications](https://github.com/munchy-bytes/FreeDevCertifications) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 198, updated 2026-12-16
-- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 196, updated 2026-12-16
 - [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
 - [NextGenSoftwareUK/OASIS](https://github.com/NextGenSoftwareUK/OASIS) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 70, updated 2026-12-16
 - [eltociear/awesome-molt-ecosystem](https://github.com/eltociear/awesome-molt-ecosystem) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67, updated 2026-12-13
@@ -534,7 +534,6 @@
 - [Sperax/sweep](https://github.com/Sperax/sweep) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 14, updated 2026-12-13
 - [scavio-ai/scavio-mcp](https://github.com/scavio-ai/scavio-mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10, updated 2026-12-16
 - [agmmnn/starred](https://github.com/agmmnn/starred) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9, updated 2026-12-16
-- [awesomeopen/awesome-open](https://github.com/awesomeopen/awesome-open) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9, updated 2026-12-16
 - [islamu-ngo/Event](https://github.com/islamu-ngo/Event) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9, updated 2026-12-16
 - [Think-Cube/ecommerce-awesome](https://github.com/Think-Cube/ecommerce-awesome) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 8, updated 2026-12-15
 - [Coff0xc/cofflab](https://github.com/Coff0xc/cofflab) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7, updated 2026-12-16
@@ -550,65 +549,66 @@
 - [whoyoujoshin/aether](https://github.com/whoyoujoshin/aether) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 3, updated 2026-12-16
 - [Beacon-Heart/Heart_Beacon](https://github.com/Beacon-Heart/Heart_Beacon) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2, updated 2026-12-16
 - [Crawlora-org/crawlora-skills](https://github.com/Crawlora-org/crawlora-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2, updated 2026-12-15
-- _159 more in `repositories.csv` / `repositories.jsonl`._
+- [PatriaAWijaya/Binder](https://github.com/PatriaAWijaya/Binder) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
+- _289 more in `repositories.csv` / `repositories.jsonl`._
 
-### E-commerce, D2C & Marketplaces (`ecommerce_marketplace`) — 847 repositories
+### E-commerce, D2C & Marketplaces (`ecommerce_marketplace`) — 1340 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
-- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32571, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32574, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
-- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17389, updated 2026-12-16
+- [openbot-hub/openbot](https://github.com/openbot-hub/openbot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 17408, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
 - [aljazceru/awesome-nostr](https://github.com/aljazceru/awesome-nostr) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2986, updated 2026-12-16
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1390, updated 2026-12-15
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
 - [saasyland/saasyland.com](https://github.com/saasyland/saasyland.com) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 448, updated 2026-12-16
-- _797 more in `repositories.csv` / `repositories.jsonl`._
+- [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
+- [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
+- [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
+- [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 289, updated 2021-05-16
+- _1290 more in `repositories.csv` / `repositories.jsonl`._
 
-### Print-on-Demand & Dropshipping (`print_on_demand`) — 77 repositories
+### Print-on-Demand & Dropshipping (`print_on_demand`) — 123 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [liberusoftware/project-ecommerce-laravel-filament](https://github.com/liberusoftware/project-ecommerce-laravel-filament) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 192, updated 2026-12-16
 - [hostinger/mcp](https://github.com/hostinger/mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 184, updated 2026-12-16
@@ -635,32 +635,32 @@
 - [tooljethub/awesome-free-calculators](https://github.com/tooljethub/awesome-free-calculators) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [whzbhe/clickfunnels-shopify-pricing](https://github.com/whzbhe/clickfunnels-shopify-pricing) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-14
 - [455-dIAO/claude-code-skills-zh-marketplace](https://github.com/455-dIAO/claude-code-skills-zh-marketplace) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [autopilotever/autopilotever-n8n-templates](https://github.com/autopilotever/autopilotever-n8n-templates) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-13
+- [awujoolayusuf231-dot/veyora](https://github.com/awujoolayusuf231-dot/veyora) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [bean727/gpop-fulfillment](https://github.com/bean727/gpop-fulfillment) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-12
+- [DealPatrol/Dropship-scout](https://github.com/DealPatrol/Dropship-scout) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [dockpane/dockpane-tools](https://github.com/dockpane/dockpane-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [ec92009/PhotosByElie](https://github.com/ec92009/PhotosByElie) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [ecomhelpclub-byte/dropshipping-skills](https://github.com/ecomhelpclub-byte/dropshipping-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
+- [faruktt/multi_vendor](https://github.com/faruktt/multi_vendor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-10
+- [forfunly/seineshop](https://github.com/forfunly/seineshop) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [hmrizwan98/e-commerce-store](https://github.com/hmrizwan98/e-commerce-store) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
 - [jaspervborcena/ecommerce](https://github.com/jaspervborcena/ecommerce) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-10
+- [jianpingliu/instockfetch-mobinx-mcp-list](https://github.com/jianpingliu/instockfetch-mobinx-mcp-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [lavishphase/jarvis](https://github.com/lavishphase/jarvis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-13
+- [lizfulcra/mobinx-awesome-mcp-list](https://github.com/lizfulcra/mobinx-awesome-mcp-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-14
+- [manish91082-coder/revenue-repository-intelligence](https://github.com/manish91082-coder/revenue-repository-intelligence) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [matthewferreira818/hotstuff](https://github.com/matthewferreira818/hotstuff) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [MdImranHossen01/FashionVally](https://github.com/MdImranHossen01/FashionVally) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [MdImranHossen01/Janopriyo](https://github.com/MdImranHossen01/Janopriyo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [MdImranHossen01/Magpie](https://github.com/MdImranHossen01/Magpie) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [MdImranHossen01/swapnobaz](https://github.com/MdImranHossen01/swapnobaz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [popcorn8912/awesome-agentic-commerce](https://github.com/popcorn8912/awesome-agentic-commerce) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-13
-- [swagbb8/smash](https://github.com/swagbb8/smash) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
-- [zero1cee/footzi](https://github.com/zero1cee/footzi) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-11
-- [zsy2099/eCommerce-Skills](https://github.com/zsy2099/eCommerce-Skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-08
-- [zymaneta-eng/crm-webhook-sync-bridge](https://github.com/zymaneta-eng/crm-webhook-sync-bridge) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-09
-- [kristynamarie99/pod-automation-system](https://github.com/kristynamarie99/pod-automation-system) — score **96**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15, updated 2025-12-14
-- [ildrm/logicommerce-logistic-ecommerce](https://github.com/ildrm/logicommerce-logistic-ecommerce) — score **96**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-08-16
-- [TASKILYTECH/ai-dropshipping-beginners-guide](https://github.com/TASKILYTECH/ai-dropshipping-beginners-guide) — score **96**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
-- [dsers/dsers-agent-plugin](https://github.com/dsers/dsers-agent-plugin) — score **95**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-08
-- [amitchcal/affiliate-automation-platform](https://github.com/amitchcal/affiliate-automation-platform) — score **95**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-10-17
-- [Viprasol-Tech/claude-plugins](https://github.com/Viprasol-Tech/claude-plugins) — score **95**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [0xethanq/astra-quant-agent](https://github.com/0xethanq/astra-quant-agent) — score **94**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 435, updated 2026-12-16
-- [jettbrains/-L-](https://github.com/jettbrains/-L-) — score **93**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 179, updated 2021-08-18
-- [syedmuharramali/ShopEase-Ecommerce](https://github.com/syedmuharramali/ShopEase-Ecommerce) — score **91**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-07
-- [Ghazan-Khan/eCommerce](https://github.com/Ghazan-Khan/eCommerce) — score **91**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-14
-- [lofder/dropshipping-order-fulfillment-for-dsers](https://github.com/lofder/dropshipping-order-fulfillment-for-dsers) — score **91**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
-- [Macedman/storeops-ai-n8n](https://github.com/Macedman/storeops-ai-n8n) — score **90**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-10
-- [PALLAB2005/zenvora-ecommerce](https://github.com/PALLAB2005/zenvora-ecommerce) — score **89**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-15
-- _27 more in `repositories.csv` / `repositories.jsonl`._
+- [MdImranHossen01/TrishnaElectronics](https://github.com/MdImranHossen01/TrishnaElectronics) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-08
+- [nadeembhatti1970/merchant-agent](https://github.com/nadeembhatti1970/merchant-agent) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-07
+- [Nomolos29/Caterlog](https://github.com/Nomolos29/Caterlog) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- _73 more in `repositories.csv` / `repositories.jsonl`._
 
-### Digital Products & Delivery (`digital_products`) — 94 repositories
+### Digital Products & Delivery (`digital_products`) — 114 repositories
 
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
@@ -689,32 +689,32 @@
 - [gravicity-archive/affiliateflow-saas](https://github.com/gravicity-archive/affiliateflow-saas) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2025-08-07
 - [heyaryansingh/exec-job-radar](https://github.com/heyaryansingh/exec-job-radar) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [magnetoid/Morpheus](https://github.com/magnetoid/Morpheus) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [moellenbeck-digital/BloomMD](https://github.com/moellenbeck-digital/BloomMD) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [sobhanzaminpeima/AIFekr](https://github.com/sobhanzaminpeima/AIFekr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [whzbhe/clickfunnels-shopify-pricing](https://github.com/whzbhe/clickfunnels-shopify-pricing) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-14
 - [zammaar/YouTube-AI-Automation-Pipeline](https://github.com/zammaar/YouTube-AI-Automation-Pipeline) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2025-09-24
 - [agnengineeringselectricals-crypto/diginanba](https://github.com/agnengineeringselectricals-crypto/diginanba) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [api-evangelist/polar-sh](https://github.com/api-evangelist/polar-sh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-10-31
+- [Aryanch1/Aryanch1](https://github.com/Aryanch1/Aryanch1) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [autohorsetoplab/SaaS4Devs](https://github.com/autohorsetoplab/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [BAJAMIL/ideas](https://github.com/BAJAMIL/ideas) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [BofillTech/concepts](https://github.com/BofillTech/concepts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [cnt-ai-corp/connect-marketplace](https://github.com/cnt-ai-corp/connect-marketplace) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [CyberElias-TechPros/terapia](https://github.com/CyberElias-TechPros/terapia) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked](https://github.com/DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [ec92009/PhotosByElie](https://github.com/ec92009/PhotosByElie) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE](https://github.com/EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [Fading-Dev/craft](https://github.com/Fading-Dev/craft) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [fleames/awesome-mcp-servers-2](https://github.com/fleames/awesome-mcp-servers-2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [forgemeshlabs/affiliate-router-mcp](https://github.com/forgemeshlabs/affiliate-router-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [hamza00alik-source/autonomous-ai-economy](https://github.com/hamza00alik-source/autonomous-ai-economy) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
+- [honeybbear/income-building](https://github.com/honeybbear/income-building) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [imranbru99/laravel-crowdfunding-platform](https://github.com/imranbru99/laravel-crowdfunding-platform) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-10-13
 - [jiangqizheng/awesome-mcp-servers-mcphq-xf](https://github.com/jiangqizheng/awesome-mcp-servers-mcphq-xf) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [jiangqizheng/SaaS4Devs](https://github.com/jiangqizheng/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
-- [Kylelau339/digital-sales-platform](https://github.com/Kylelau339/digital-sales-platform) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-10-30
-- [lionelsimai/ecommerce-skills-collection](https://github.com/lionelsimai/ecommerce-skills-collection) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-11-09
-- [mohamedmoustafa417/DigitalMarket](https://github.com/mohamedmoustafa417/DigitalMarket) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [okikisteve/ai-automation-portfolio](https://github.com/okikisteve/ai-automation-portfolio) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-14
-- [pluginmd/SaaS4Devs](https://github.com/pluginmd/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [Pocketaigc/awesome-mcp-servers-2](https://github.com/Pocketaigc/awesome-mcp-servers-2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- _44 more in `repositories.csv` / `repositories.jsonl`._
+- _64 more in `repositories.csv` / `repositories.jsonl`._
 
-### Developer Tools, API & Software Monetization (`api_developer_monetization`) — 71 repositories
+### Developer Tools, API & Software Monetization (`api_developer_monetization`) — 84 repositories
 
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
@@ -724,7 +724,6 @@
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
 - [cporter202/coreclaw-api-directory](https://github.com/cporter202/coreclaw-api-directory) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 182, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
@@ -738,7 +737,6 @@
 - [satohubai/onchain-agents](https://github.com/satohubai/onchain-agents) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 19, updated 2026-12-16
 - [Geek-Cheth/AI-Tools-Hub](https://github.com/Geek-Cheth/AI-Tools-Hub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 14, updated 2026-12-16
 - [Zaid-maker/my-awesome-stars-list](https://github.com/Zaid-maker/my-awesome-stars-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 12, updated 2026-12-16
-- [awesomeopen/awesome-open](https://github.com/awesomeopen/awesome-open) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9, updated 2026-12-16
 - [anaynayak/awesome-stars](https://github.com/anaynayak/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6, updated 2026-12-16
 - [RiFi2k/awesome-stars](https://github.com/RiFi2k/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6, updated 2026-12-16
 - [chadcorp/awesome-oss-ai](https://github.com/chadcorp/awesome-oss-ai) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5, updated 2026-12-16
@@ -757,18 +755,20 @@
 - [fleames/awesome-mcp-servers-2](https://github.com/fleames/awesome-mcp-servers-2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [jiangqizheng/awesome-mcp-servers-mcphq-xf](https://github.com/jiangqizheng/awesome-mcp-servers-mcphq-xf) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [jiangqizheng/SaaS4Devs](https://github.com/jiangqizheng/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
+- [jianpingliu/instockfetch-mobinx-mcp-list](https://github.com/jianpingliu/instockfetch-mobinx-mcp-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [leyingwei03-ux/awesome-x402](https://github.com/leyingwei03-ux/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [lizfulcra/mobinx-awesome-mcp-list](https://github.com/lizfulcra/mobinx-awesome-mcp-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-14
+- [LynkOmni/lynkomni-platform](https://github.com/LynkOmni/lynkomni-platform) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [Mannan563/cryptocurrency-exchange-automation](https://github.com/Mannan563/cryptocurrency-exchange-automation) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [mohamedmoustafa417/DigitalMarket](https://github.com/mohamedmoustafa417/DigitalMarket) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [nitishhrms/job-applications-tracker](https://github.com/nitishhrms/job-applications-tracker) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [open-steward/opensteward](https://github.com/open-steward/opensteward) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [pluginmd/SaaS4Devs](https://github.com/pluginmd/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [Pocketaigc/awesome-mcp-servers-2](https://github.com/Pocketaigc/awesome-mcp-servers-2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [Radarbg/awesome-x402](https://github.com/Radarbg/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [ryder777777/awesome-x402](https://github.com/ryder777777/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [sapirgrinberg2-prog/awesome-x402](https://github.com/sapirgrinberg2-prog/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
-- [THANGHYPER/SaaS4Devs](https://github.com/THANGHYPER/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [timothybrush/free-for-dev](https://github.com/timothybrush/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- _21 more in `repositories.csv` / `repositories.jsonl`._
+- _34 more in `repositories.csv` / `repositories.jsonl`._
 
-### Data Products, Enrichment & Research Services (`data_services`) — 114 repositories
+### Data Products, Enrichment & Research Services (`data_services`) — 184 repositories
 
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
@@ -777,12 +777,10 @@
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [cporter202/coreclaw-api-directory](https://github.com/cporter202/coreclaw-api-directory) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 182, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
@@ -820,27 +818,27 @@
 - [sanketny8/ai-daily-digest](https://github.com/sanketny8/ai-daily-digest) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [shredthaGNAR/awesome-stars](https://github.com/shredthaGNAR/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [Sperax/Binance-MCP](https://github.com/Sperax/Binance-MCP) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-13
-- _64 more in `repositories.csv` / `repositories.jsonl`._
+- [Sperax/bnbchain-mcp](https://github.com/Sperax/bnbchain-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-13
+- [0xelligator/awesome-x402](https://github.com/0xelligator/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
+- _134 more in `repositories.csv` / `repositories.jsonl`._
 
-### Algorithmic Trading & Quant Systems (`trading_quant`) — 219 repositories
+### Algorithmic Trading & Quant Systems (`trading_quant`) — 321 repositories
 
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
-- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [nexu-io/opendesign-tv](https://github.com/nexu-io/opendesign-tv) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 252, updated 2026-12-16
 - [nirholas/crypto-vision](https://github.com/nirholas/crypto-vision) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 97, updated 2026-12-15
 - [Alan-su712/PrismQuant](https://github.com/Alan-su712/PrismQuant) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 64, updated 2026-12-16
 - [bahattinyunus/bahattinyunus](https://github.com/bahattinyunus/bahattinyunus) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 61, updated 2026-12-16
@@ -874,24 +872,24 @@
 - [nbox/ProductHunt-Statistic](https://github.com/nbox/ProductHunt-Statistic) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [pkusnail/GPUs-Wombs-and-Money-Printers](https://github.com/pkusnail/GPUs-Wombs-and-Money-Printers) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [tanimon/awesome-stars](https://github.com/tanimon/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
-- _169 more in `repositories.csv` / `repositories.jsonl`._
+- [ddanninger/awesome-stars](https://github.com/ddanninger/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
+- [eve-frontier/awesome-eve-frontier](https://github.com/eve-frontier/awesome-eve-frontier) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
+- _271 more in `repositories.csv` / `repositories.jsonl`._
 
-### DeFi, Crypto & On-Chain Finance (`defi_finance`) — 239 repositories
+### DeFi, Crypto & On-Chain Finance (`defi_finance`) — 356 repositories
 
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 944, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli-extensions](https://github.com/Piebald-AI/awesome-gemini-cli-extensions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 184, updated 2026-12-16
@@ -928,14 +926,16 @@
 - [saltbo/awesome-stars](https://github.com/saltbo/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [tanimon/awesome-stars](https://github.com/tanimon/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [Cyfrin/cyfrin-audit-reports](https://github.com/Cyfrin/cyfrin-audit-reports) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
-- _189 more in `repositories.csv` / `repositories.jsonl`._
+- [eve-frontier/awesome-eve-frontier](https://github.com/eve-frontier/awesome-eve-frontier) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
+- [joaomagfreitas/stars](https://github.com/joaomagfreitas/stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
+- _306 more in `repositories.csv` / `repositories.jsonl`._
 
-### Donations, Crowdfunding & Fundraising (`donations_fundraising`) — 201 repositories
+### Donations, Crowdfunding & Fundraising (`donations_fundraising`) — 288 repositories
 
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
 - [aljazceru/awesome-nostr](https://github.com/aljazceru/awesome-nostr) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2986, updated 2026-12-16
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
@@ -943,11 +943,8 @@
 - [WWBN/AVideo](https://github.com/WWBN/AVideo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2114, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
 - [hostinger/mcp](https://github.com/hostinger/mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 184, updated 2026-12-16
 - [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
 - [NextGenSoftwareUK/OASIS](https://github.com/NextGenSoftwareUK/OASIS) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 70, updated 2026-12-16
@@ -975,6 +972,7 @@
 - [EricIsMyHero/ericismyhero.github.io](https://github.com/EricIsMyHero/ericismyhero.github.io) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [hrshjswniii/30-days-of-Smart-Contracts](https://github.com/hrshjswniii/30-days-of-Smart-Contracts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-15
 - [mgillr/awesome-x402](https://github.com/mgillr/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-15
+- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [msg2ai/bizplug-plugins](https://github.com/msg2ai/bizplug-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [sanketny8/ai-daily-digest](https://github.com/sanketny8/ai-daily-digest) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [Sperax/Binance-MCP](https://github.com/Sperax/Binance-MCP) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-13
@@ -982,24 +980,26 @@
 - [supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies](https://github.com/supermaxlol/Lean-verified-equilibrium-existence-for-interest-free-ownership-economies) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [suriyaprakash-25/suriyaprakash-25](https://github.com/suriyaprakash-25/suriyaprakash-25) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [SylvainLegrand/dolibarr](https://github.com/SylvainLegrand/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- _151 more in `repositories.csv` / `repositories.jsonl`._
+- [th13vn/DeFiHackLabs](https://github.com/th13vn/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [zhwanwancn/DeFiHackLabs](https://github.com/zhwanwancn/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- _238 more in `repositories.csv` / `repositories.jsonl`._
 
-### Booking, Reservation & On-Demand Services (`booking_on_demand`) — 388 repositories
+### Booking, Reservation & On-Demand Services (`booking_on_demand`) — 638 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
-- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10990, updated 2026-12-16
+- [superdesigndev/treg](https://github.com/superdesigndev/treg) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 10994, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [marketcalls/openalgo](https://github.com/marketcalls/openalgo) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3161, updated 2026-12-16
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
@@ -1011,18 +1011,17 @@
 - [Piebald-AI/awesome-gemini-cli](https://github.com/Piebald-AI/awesome-gemini-cli) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 779, updated 2026-12-16
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
 - [scavio-ai/skills](https://github.com/scavio-ai/skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 229, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
 - [munchy-bytes/FreeDevCertifications](https://github.com/munchy-bytes/FreeDevCertifications) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 198, updated 2026-12-16
-- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 196, updated 2026-12-16
 - [hostinger/mcp](https://github.com/hostinger/mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 184, updated 2026-12-16
 - [cuihuan/awesome-ai-gateway](https://github.com/cuihuan/awesome-ai-gateway) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 171, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [Correia-jpv/fucking-awesome-selfhosted](https://github.com/Correia-jpv/fucking-awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 155, updated 2026-12-16
+- [DereC4/internships-and-newgrad](https://github.com/DereC4/internships-and-newgrad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 142, updated 2026-12-16
 - [mcpHQ/awesome-mcp-servers](https://github.com/mcpHQ/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 136, updated 2026-12-16
 - [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
 - [agit8or1/clientst0r](https://github.com/agit8or1/clientst0r) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 83, updated 2026-12-16
@@ -1036,9 +1035,10 @@
 - [JefferyLee/awesome-vibe-coded-apps](https://github.com/JefferyLee/awesome-vibe-coded-apps) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 35, updated 2026-12-16
 - [wentocart/wentocart](https://github.com/wentocart/wentocart) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 34, updated 2026-12-01
 - [nirholas/crypto-data-aggregator](https://github.com/nirholas/crypto-data-aggregator) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 33, updated 2026-12-15
-- _338 more in `repositories.csv` / `repositories.jsonl`._
+- [stefanofa/awesome](https://github.com/stefanofa/awesome) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 31, updated 2026-12-16
+- _588 more in `repositories.csv` / `repositories.jsonl`._
 
-### Education, Courses & Training Monetization (`education_training`) — 50 repositories
+### Education, Courses & Training Monetization (`education_training`) — 65 repositories
 
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
@@ -1062,41 +1062,42 @@
 - [nbox/ProductHunt-Statistic](https://github.com/nbox/ProductHunt-Statistic) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [tanimon/awesome-stars](https://github.com/tanimon/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [joaomagfreitas/stars](https://github.com/joaomagfreitas/stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
-- [dclaumanndeveloper/mega-skills](https://github.com/dclaumanndeveloper/mega-skills) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
 - [abordage/awesome-selfhosted](https://github.com/abordage/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [gruckion/awesome-stars](https://github.com/gruckion/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [toineenzo/stars](https://github.com/toineenzo/stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [AlaaAbdelnasser0/AlaaAbdelnasser0](https://github.com/AlaaAbdelnasser0/AlaaAbdelnasser0) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [Ayush-verma25/Ayush-verma25](https://github.com/Ayush-verma25/Ayush-verma25) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [CyberElias-TechPros/terapia](https://github.com/CyberElias-TechPros/terapia) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [dockpane/dockpane-tools](https://github.com/dockpane/dockpane-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [EsseAdmin/skillsacademy](https://github.com/EsseAdmin/skillsacademy) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [kludge2tmoon/awesome-vibe-coding-websites](https://github.com/kludge2tmoon/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [SpiralCloudOmega/DevTeam6](https://github.com/SpiralCloudOmega/DevTeam6) — score **99**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 1, updated 2026-12-16
+- [krishDeTech/krishDeTech](https://github.com/krishDeTech/krishDeTech) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [monopane-io/astro-academy](https://github.com/monopane-io/astro-academy) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [parler-haut-interagir-librement/phil](https://github.com/parler-haut-interagir-librement/phil) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [bernhardbrugger/awesome-ai-trading](https://github.com/bernhardbrugger/awesome-ai-trading) — score **97**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 3, updated 2026-12-16
 - [parthpatil1234p-svg/disheera](https://github.com/parthpatil1234p-svg/disheera) — score **95**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [olitreadwell/nz-tech-for-good](https://github.com/olitreadwell/nz-tech-for-good) — score **90**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6, updated 2026-12-15
+- [davidschubert/pukalani-app](https://github.com/davidschubert/pukalani-app) — score **90**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [pbsds/starred](https://github.com/pbsds/starred) — score **86**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 9, updated 2026-12-16
 - [Ronlin1/2026](https://github.com/Ronlin1/2026) — score **80**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 24, updated 2026-12-16
 - [Agentic-System-Lab/harness-relay](https://github.com/Agentic-System-Lab/harness-relay) — score **78**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 69, updated 2026-12-16
 - [Thomashighbaugh/stars](https://github.com/Thomashighbaugh/stars) — score **78**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 23, updated 2026-12-12
+- [maxlongartist/crypto-education-platform](https://github.com/maxlongartist/crypto-education-platform) — score **77**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-13
+- [djoov/djoov](https://github.com/djoov/djoov) — score **76**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [jtorress66/TeacherHubPro2](https://github.com/jtorress66/TeacherHubPro2) — score **76**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [DevJel/Jelvan-R-Portfolio](https://github.com/DevJel/Jelvan-R-Portfolio) — score **75**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [rudycelekli/rudycelekli](https://github.com/rudycelekli/rudycelekli) — score **71**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 6, updated 2026-12-16
+- [johnisanerd/Apify-LinkedIn-Learning-API](https://github.com/johnisanerd/Apify-LinkedIn-Learning-API) — score **73**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [officespi36-debug/elms-spi](https://github.com/officespi36-debug/elms-spi) — score **69**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [UmenSama/SaaS-LMS-Platform](https://github.com/UmenSama/SaaS-LMS-Platform) — score **67**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [doctorsapphire5-code/letsstudy-pro](https://github.com/doctorsapphire5-code/letsstudy-pro) — score **65**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [mantawork/awesome-ai-training-jobs](https://github.com/mantawork/awesome-ai-training-jobs) — score **65**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-14
-- [henmedia/layerling](https://github.com/henmedia/layerling) — score **60**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 628, updated 2026-12-16
-- [hemanthkadiyala01-sentinel/open-cyber-path](https://github.com/hemanthkadiyala01-sentinel/open-cyber-path) — score **57**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [mohebbibrothers/setad-jang](https://github.com/mohebbibrothers/setad-jang) — score **53**, MEDIUM_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-13
-- [moodle/moodle](https://github.com/moodle/moodle) — score **52**, INSUFFICIENT_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 7720, updated 2026-12-15
-- [ceccec/millennium-solutions](https://github.com/ceccec/millennium-solutions) — score **51**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
-- [markoblogo/ABVXsite](https://github.com/markoblogo/ABVXsite) — score **50**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [bghira/SimpleTuner](https://github.com/bghira/SimpleTuner) — score **26**, LOW_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 2970, updated 2026-12-16
-- [SymphonyPlatformSolutions/symphony-developers-documentation](https://github.com/SymphonyPlatformSolutions/symphony-developers-documentation) — score **26**, LOW_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 1, updated 2026-12-16
+- _15 more in `repositories.csv` / `repositories.jsonl`._
 
-### Hosting, Cloud & Infrastructure Services (`hosting_infrastructure`) — 86 repositories
+### Hosting, Cloud & Infrastructure Services (`hosting_infrastructure`) — 101 repositories
 
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [wesbos/awesome-uses](https://github.com/wesbos/awesome-uses) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 5320, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
@@ -1112,7 +1113,6 @@
 - [abordage/awesome-mcp](https://github.com/abordage/awesome-mcp) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 34, updated 2026-12-16
 - [tycloud97/awesome-stars](https://github.com/tycloud97/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 31, updated 2026-12-16
 - [zengzzzzz/golang-trending-archive](https://github.com/zengzzzzz/golang-trending-archive) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 26, updated 2026-12-16
-- [awesomeopen/awesome-open](https://github.com/awesomeopen/awesome-open) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9, updated 2026-12-16
 - [RiFi2k/awesome-stars](https://github.com/RiFi2k/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6, updated 2026-12-16
 - [aamirmanisa/onenomad](https://github.com/aamirmanisa/onenomad) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-10
 - [clauderules/turbo-claude](https://github.com/clauderules/turbo-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
@@ -1129,31 +1129,32 @@
 - [apiserpent/dev-resources](https://github.com/apiserpent/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [gruckion/awesome-stars](https://github.com/gruckion/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [JanuszPelc/my-feeds](https://github.com/JanuszPelc/my-feeds) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- [modernecotech/cylinder_seal](https://github.com/modernecotech/cylinder_seal) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
 - [PrabhavatiSynthiQ/Sanjanix](https://github.com/PrabhavatiSynthiQ/Sanjanix) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-11-25
 - [shredthaGNAR/awesome-stars](https://github.com/shredthaGNAR/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [asimcreative/awesome-laravel-pakistan](https://github.com/asimcreative/awesome-laravel-pakistan) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [autohorsetoplab/SaaS4Devs](https://github.com/autohorsetoplab/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [beyg202320-arch/AI-Sales-Intelligence-Platform](https://github.com/beyg202320-arch/AI-Sales-Intelligence-Platform) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-09-03
 - [daniel-ddtech/crm-pricing-benchmarks-2026](https://github.com/daniel-ddtech/crm-pricing-benchmarks-2026) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [DPWonder/toolsdk-mcp-registry](https://github.com/DPWonder/toolsdk-mcp-registry) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [DracieVajko/Dracievajko-SkillsSet](https://github.com/DracieVajko/Dracievajko-SkillsSet) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-12-16
 - [forgemeshlabs/affiliate-router-mcp](https://github.com/forgemeshlabs/affiliate-router-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [hamidnoshady/biza-miz](https://github.com/hamidnoshady/biza-miz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [hmrizwan98/e-commerce-store](https://github.com/hmrizwan98/e-commerce-store) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
 - [jiangqizheng/SaaS4Devs](https://github.com/jiangqizheng/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
-- [kludge2tmoon/awesome-vibe-coding-websites](https://github.com/kludge2tmoon/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [pluginmd/SaaS4Devs](https://github.com/pluginmd/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [prabhavatispace-cpu/bagisto](https://github.com/prabhavatispace-cpu/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-10-28
-- [prabhawati-x-labs/bagisto](https://github.com/prabhawati-x-labs/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-11-18
-- _36 more in `repositories.csv` / `repositories.jsonl`._
+- [jiangqizheng/toolsdk-mcp-registry-earlylore](https://github.com/jiangqizheng/toolsdk-mcp-registry-earlylore) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [jianpingliu/instockfetch-mobinx-mcp-list](https://github.com/jianpingliu/instockfetch-mobinx-mcp-list) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- _51 more in `repositories.csv` / `repositories.jsonl`._
 
-### Business Operations & Revenue Enablers (`business_automation`) — 498 repositories
+### Business Operations & Revenue Enablers (`business_automation`) — 705 repositories
 
-- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346789, updated 2026-12-16
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 346812, updated 2026-12-16
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 145697, updated 2026-12-16
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 40124, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [spree/spree](https://github.com/spree/spree) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 15901, updated 2026-12-16
 - [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 9847, updated 2026-12-16
@@ -1161,45 +1162,45 @@
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
-- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7738, updated 2026-12-16
+- [perixtar/Tech-OA-Interview-Questions](https://github.com/perixtar/Tech-OA-Interview-Questions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 7739, updated 2026-12-16
 - [flexprice/flexprice](https://github.com/flexprice/flexprice) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6869, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
 - [nusquama/n8nworkflows.xyz](https://github.com/nusquama/n8nworkflows.xyz) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 2561, updated 2026-12-14
 - [ruby-oauth/oauth2](https://github.com/ruby-oauth/oauth2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2178, updated 2026-12-16
-- [ChatbotXIO/ChatbotX](https://github.com/ChatbotXIO/ChatbotX) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1415, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [superiorlu/AITreasureBox](https://github.com/superiorlu/AITreasureBox) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 935, updated 2026-12-16
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
-- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 881, updated 2026-12-16
+- [HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 882, updated 2026-12-16
 - [viktorbezdek/awesome-github-projects](https://github.com/viktorbezdek/awesome-github-projects) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 846, updated 2026-12-16
 - [best-of-ai/best-of-ai](https://github.com/best-of-ai/best-of-ai) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 830, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
 - [liyupi/awesome-vibe-coding-websites](https://github.com/liyupi/awesome-vibe-coding-websites) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 526, updated 2026-12-16
 - [jobright-ai/2026-Software-Engineer-New-Grad](https://github.com/jobright-ai/2026-Software-Engineer-New-Grad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 512, updated 2026-12-16
 - [maurobonfietti/remote-jobs](https://github.com/maurobonfietti/remote-jobs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 394, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
 - [munchy-bytes/FreeDevCertifications](https://github.com/munchy-bytes/FreeDevCertifications) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 198, updated 2026-12-16
-- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 195, updated 2026-12-16
+- [tin-computer/tin](https://github.com/tin-computer/tin) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 196, updated 2026-12-16
 - [liberusoftware/project-ecommerce-laravel-filament](https://github.com/liberusoftware/project-ecommerce-laravel-filament) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 192, updated 2026-12-16
 - [rdmgator12/awesome-claude-connectors](https://github.com/rdmgator12/awesome-claude-connectors) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 187, updated 2026-12-14
 - [dennysubke/dennys-umbrel-app-store](https://github.com/dennysubke/dennys-umbrel-app-store) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 178, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
 - [Correia-jpv/fucking-awesome-selfhosted](https://github.com/Correia-jpv/fucking-awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 155, updated 2026-12-16
+- [DereC4/internships-and-newgrad](https://github.com/DereC4/internships-and-newgrad) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 142, updated 2026-12-16
 - [yogsec/OSINT-Tools](https://github.com/yogsec/OSINT-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 118, updated 2026-12-16
 - [alantriesagain/awesome-local-first](https://github.com/alantriesagain/awesome-local-first) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 117, updated 2026-12-16
-- _448 more in `repositories.csv` / `repositories.jsonl`._
+- [emdashCommerce/dashcommerce](https://github.com/emdashCommerce/dashcommerce) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 110, updated 2026-12-16
+- [Servosity/msp-skills](https://github.com/Servosity/msp-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 102, updated 2026-12-16
+- [leadita/tech-stack-datasets](https://github.com/leadita/tech-stack-datasets) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94, updated 2026-12-16
+- _655 more in `repositories.csv` / `repositories.jsonl`._
 
-### Games, Apps & In-App Monetization (`games_ad_monetization`) — 20 repositories
+### Games, Apps & In-App Monetization (`games_ad_monetization`) — 26 repositories
 
 - [dennysubke/dennys-umbrel-app-store](https://github.com/dennysubke/dennys-umbrel-app-store) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 178, updated 2026-12-16
 - [Manavarya09/public-apis-live](https://github.com/Manavarya09/public-apis-live) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 167, updated 2026-12-16
@@ -1212,26 +1213,30 @@
 - [saltbo/awesome-stars](https://github.com/saltbo/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 5, updated 2026-12-16
 - [abordage/awesome-selfhosted](https://github.com/abordage/awesome-selfhosted) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [gruckion/awesome-stars](https://github.com/gruckion/awesome-stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- [mfahadfaizi/mfahadfaizi](https://github.com/mfahadfaizi/mfahadfaizi) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-15
 - [RevenueCat/purchases-flutter](https://github.com/RevenueCat/purchases-flutter) — score **98**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 725, updated 2026-12-16
 - [engahmed121314/civileg2](https://github.com/engahmed121314/civileg2) — score **93**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
 - [paudel01anurag/statue-capital-vulnerability-management](https://github.com/paudel01anurag/statue-capital-vulnerability-management) — score **92**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [gmh5225/awesome-game-security](https://github.com/gmh5225/awesome-game-security) — score **86**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 3828, updated 2026-12-16
 - [binary-knight/usurper-reborn](https://github.com/binary-knight/usurper-reborn) — score **83**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 108, updated 2026-12-16
 - [CaYatur/SoundVisualizer](https://github.com/CaYatur/SoundVisualizer) — score **81**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 37, updated 2026-12-16
 - [TheCulliganMan/geothite](https://github.com/TheCulliganMan/geothite) — score **80**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
 - [AppKittie/aso-mcp-skills](https://github.com/AppKittie/aso-mcp-skills) — score **79**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 8, updated 2026-12-16
+- [castelnoleal/instApped](https://github.com/castelnoleal/instApped) — score **78**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [nietzschean-can1ne/rag-software-factory](https://github.com/nietzschean-can1ne/rag-software-factory) — score **64**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2, updated 2026-12-16
+- [audienzz/audienzz-rn-sdk](https://github.com/audienzz/audienzz-rn-sdk) — score **53**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-12-16
+- [rsvelau/minty-pickle](https://github.com/rsvelau/minty-pickle) — score **46**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [rowan-beep/destroy-the-claude-limit](https://github.com/rowan-beep/destroy-the-claude-limit) — score **37**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [RevenueCat/purchases-android](https://github.com/RevenueCat/purchases-android) — score **35**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 566, updated 2026-12-16
+- [juleszenithcloud-boop/PayGame](https://github.com/juleszenithcloud-boop/PayGame) — score **35**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 1, updated 2026-12-16
 
-### Freelance, Gig & Service Marketplaces (`freelance_services`) — 123 repositories
+### Freelance, Gig & Service Marketplaces (`freelance_services`) — 189 repositories
 
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
 - [SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 6863, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [marcelscruz/dev-resources](https://github.com/marcelscruz/dev-resources) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1385, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
 - [eltociear/awesome-molt-ecosystem](https://github.com/eltociear/awesome-molt-ecosystem) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67, updated 2026-12-13
 - [bahattinyunus/bahattinyunus](https://github.com/bahattinyunus/bahattinyunus) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 61, updated 2026-12-16
 - [nirholas/universal-crypto-mcp](https://github.com/nirholas/universal-crypto-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 44, updated 2026-12-15
@@ -1268,23 +1273,25 @@
 - [zhwanwancn/DeFiHackLabs](https://github.com/zhwanwancn/DeFiHackLabs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
 - [0xelligator/awesome-x402](https://github.com/0xelligator/awesome-x402) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-14
 - [Akanimoh12/StellarGrantProtocol](https://github.com/Akanimoh12/StellarGrantProtocol) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [AlaaAbdelnasser0/AlaaAbdelnasser0](https://github.com/AlaaAbdelnasser0/AlaaAbdelnasser0) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [asimcreative/awesome-laravel-pakistan](https://github.com/asimcreative/awesome-laravel-pakistan) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [bawcejawn/Koinos-Tools](https://github.com/bawcejawn/Koinos-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [CodePhantom-1/validated-saas-ideas](https://github.com/CodePhantom-1/validated-saas-ideas) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [danipersonallll/vaultwork](https://github.com/danipersonallll/vaultwork) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-15
 - [danjorcutt/magna-coda](https://github.com/danjorcutt/magna-coda) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked](https://github.com/DeElyon/EL-VERSE-ECOSYSTEM-ONE-Forked) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- [EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE](https://github.com/EL-VERSE-ECOSYSTEM/EL-VERSE-ECOSYSTEM-ONE) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
-- _73 more in `repositories.csv` / `repositories.jsonl`._
+- [diantyapitaloka/Market-Segmentation-Banking](https://github.com/diantyapitaloka/Market-Segmentation-Banking) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- _139 more in `repositories.csv` / `repositories.jsonl`._
 
-### Open-Source Sponsorship, Grants & Maintainer Funding (`open_source_funding`) — 346 repositories
+### Open-Source Sponsorship, Grants & Maintainer Funding (`open_source_funding`) — 526 repositories
 
-- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94437, updated 2026-12-16
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 94452, updated 2026-12-16
 - [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 88933, updated 2026-12-16
 - [coollabsio/coolify](https://github.com/coollabsio/coolify) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 68371, updated 2026-12-16
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67817, updated 2026-12-16
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 51597, updated 2026-12-16
-- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32571, updated 2026-12-16
-- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28557, updated 2026-12-16
+- [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 32574, updated 2026-12-16
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 28558, updated 2026-12-16
 - [cursor/plugins](https://github.com/cursor/plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 25561, updated 2026-12-16
 - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 24337, updated 2026-12-16
 - [getlago/lago](https://github.com/getlago/lago) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 10997, updated 2026-12-16
@@ -1293,27 +1300,22 @@
 - [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9248, updated 2026-12-16
 - [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 7980, updated 2026-12-16
 - [flexprice/flexprice](https://github.com/flexprice/flexprice) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6869, updated 2026-12-16
-- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5378, updated 2026-12-16
+- [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5380, updated 2026-12-16
 - [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4054, updated 2026-12-15
 - [avinash201199/founders-kit](https://github.com/avinash201199/founders-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2352, updated 2026-12-16
 - [ruby-oauth/oauth2](https://github.com/ruby-oauth/oauth2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 2178, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [meteroid-oss/meteroid](https://github.com/meteroid-oss/meteroid) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1390, updated 2026-12-15
 - [grandnode/grandnode2](https://github.com/grandnode/grandnode2) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1346, updated 2026-12-16
 - [BankrBot/skills](https://github.com/BankrBot/skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1225, updated 2026-12-15
 - [kairichard/awesome-nocode-lowcode](https://github.com/kairichard/awesome-nocode-lowcode) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1198, updated 2026-12-16
-- [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1189, updated 2026-12-16
 - [emredurukn/awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1140, updated 2026-12-14
 - [taracodlabs/aiden](https://github.com/taracodlabs/aiden) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 917, updated 2026-12-16
 - [merklefruit/SaaS4Devs](https://github.com/merklefruit/SaaS4Devs) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 752, updated 2026-12-15
-- [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 630, updated 2026-12-16
-- [Sagargupta16/awesome-mcp-servers](https://github.com/Sagargupta16/awesome-mcp-servers) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 594, updated 2026-12-16
-- [MostroP2P/mostro](https://github.com/MostroP2P/mostro) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 348, updated 2026-12-16
 - [JSONbored/awesome-claude](https://github.com/JSONbored/awesome-claude) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 308, updated 2026-12-16
 - [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED_METADATA_ONLY; stars 289, updated 2021-05-16
 - [hanishrao/collective-ai-tools](https://github.com/hanishrao/collective-ai-tools) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 267, updated 2026-12-16
 - [Zijian-Ni/awesome-ai-agents-2026](https://github.com/Zijian-Ni/awesome-ai-agents-2026) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 260, updated 2026-12-16
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 224, updated 2026-12-16
 - [munchy-bytes/FreeDevCertifications](https://github.com/munchy-bytes/FreeDevCertifications) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 198, updated 2026-12-16
 - [Piebald-AI/awesome-gemini-cli-extensions](https://github.com/Piebald-AI/awesome-gemini-cli-extensions) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 184, updated 2026-12-16
 - [cporter202/coreclaw-api-directory](https://github.com/cporter202/coreclaw-api-directory) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 182, updated 2026-12-16
@@ -1328,13 +1330,18 @@
 - [Anton-Barinov/TropaTT](https://github.com/Anton-Barinov/TropaTT) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 30, updated 2026-12-16
 - [nirholas/boosty](https://github.com/nirholas/boosty) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 30, updated 2026-12-14
 - [okhosting/awesome-open-data](https://github.com/okhosting/awesome-open-data) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 29, updated 2026-12-16
-- _296 more in `repositories.csv` / `repositories.jsonl`._
+- [ringee-io/ringee-app](https://github.com/ringee-io/ringee-app) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 29, updated 2026-12-16
+- [ulsreall/web3-agent-kit](https://github.com/ulsreall/web3-agent-kit) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 23, updated 2026-12-15
+- [satohubai/onchain-agents](https://github.com/satohubai/onchain-agents) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 19, updated 2026-12-16
+- [Neziahtech/streampay](https://github.com/Neziahtech/streampay) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 18, updated 2026-12-16
+- [Sperax/sperax-crypto-mcp](https://github.com/Sperax/sperax-crypto-mcp) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 16, updated 2026-12-13
+- _476 more in `repositories.csv` / `repositories.jsonl`._
 
-### Bug Bounties, Bounty & Reward Platforms (`bounty_rewards`) — 69 repositories
+### Bug Bounties, Bounty & Reward Platforms (`bounty_rewards`) — 93 repositories
 
 - [ai-boost/awesome-prompts](https://github.com/ai-boost/awesome-prompts) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 9471, updated 2026-12-16
 - [nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 8281, updated 2026-12-16
-- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1691, updated 2026-12-16
+- [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1692, updated 2026-12-16
 - [BlockRunAI/awesome-OpenClaw-Money-Maker](https://github.com/BlockRunAI/awesome-OpenClaw-Money-Maker) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 381, updated 2026-12-15
 - [caglarsu/ai-coders-library](https://github.com/caglarsu/ai-coders-library) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 99, updated 2026-12-16
 - [eltociear/awesome-molt-ecosystem](https://github.com/eltociear/awesome-molt-ecosystem) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 67, updated 2026-12-13
@@ -1351,36 +1358,36 @@
 - [timoguin/stars](https://github.com/timoguin/stars) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
 - [whoyoujoshin/aether](https://github.com/whoyoujoshin/aether) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 3, updated 2026-12-16
 - [greasebig/awesome-agent-everything](https://github.com/greasebig/awesome-agent-everything) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
+- [AtheeSouhait/redamon](https://github.com/AtheeSouhait/redamon) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [bawcejawn/Koinos-Tools](https://github.com/bawcejawn/Koinos-Tools) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [esfanaticadelosensual/edge-mobile-ai-workflow-provisioner](https://github.com/esfanaticadelosensual/edge-mobile-ai-workflow-provisioner) — score **100**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [hsamnguyen/lastest-update-bounty](https://github.com/hsamnguyen/lastest-update-bounty) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [rvfvazquez/awesome-codex-plugins](https://github.com/rvfvazquez/awesome-codex-plugins) — score **100**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [PrinceDale99/TyFi](https://github.com/PrinceDale99/TyFi) — score **99**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 3, updated 2026-12-14
-- [SpiralCloudOmega/DevTeam6](https://github.com/SpiralCloudOmega/DevTeam6) — score **99**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 1, updated 2026-12-16
 - [Najnomics/bugbounty-intel](https://github.com/Najnomics/bugbounty-intel) — score **98**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [rix4uni/medium-writeups](https://github.com/rix4uni/medium-writeups) — score **96**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 195, updated 2026-12-16
 - [6shell/snipe-it](https://github.com/6shell/snipe-it) — score **96**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [silentEAG/awesome-stars](https://github.com/silentEAG/awesome-stars) — score **94**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 14, updated 2026-12-16
 - [developer51709/Niko](https://github.com/developer51709/Niko) — score **91**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 5, updated 2026-12-16
+- [GGouris/qorveil](https://github.com/GGouris/qorveil) — score **89**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [AtheeSouhait/Pentest-Swarm-AI](https://github.com/AtheeSouhait/Pentest-Swarm-AI) — score **87**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
-- [gmh5225/awesome-game-security](https://github.com/gmh5225/awesome-game-security) — score **86**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 3828, updated 2026-12-16
 - [stellar/ecosystem-resources](https://github.com/stellar/ecosystem-resources) — score **86**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
+- [Ludsonlutze/recaptcha-php-guardian](https://github.com/Ludsonlutze/recaptcha-php-guardian) — score **83**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [cannergtfo-commits/blazar-bot-chain](https://github.com/cannergtfo-commits/blazar-bot-chain) — score **80**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
+- [mintlayer/mintlayer-nexus](https://github.com/mintlayer/mintlayer-nexus) — score **78**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [ahmadscience/European-Bugbounty-Programs](https://github.com/ahmadscience/European-Bugbounty-Programs) — score **76**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1, updated 2026-12-16
+- [chaloyeee/auto-stake-sentinel](https://github.com/chaloyeee/auto-stake-sentinel) — score **76**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-12-16
+- [caretak3r/x-ai-development-tips](https://github.com/caretak3r/x-ai-development-tips) — score **75**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [stellar/stellar-dev-skill](https://github.com/stellar/stellar-dev-skill) — score **74**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 60, updated 2026-12-16
 - [matomo-org/tag-manager](https://github.com/matomo-org/tag-manager) — score **73**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 208, updated 2026-12-16
+- [kaviya594/circle-faucet-automator](https://github.com/kaviya594/circle-faucet-automator) — score **72**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-12-16
 - [Peyman-mxli/How-to-Become-a-Hacker](https://github.com/Peyman-mxli/How-to-Become-a-Hacker) — score **71**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
+- [UnrigProtocol/unrig-contracts](https://github.com/UnrigProtocol/unrig-contracts) — score **69**, HIGH_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 0, updated 2026-12-16
 - [z0r0z/tacit](https://github.com/z0r0z/tacit) — score **68**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 65, updated 2026-12-16
-- [joe-shenouda/osint-tools](https://github.com/joe-shenouda/osint-tools) — score **66**, HIGH_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 59, updated 2026-12-16
+- [CLANKAK-DEV/tacit](https://github.com/CLANKAK-DEV/tacit) — score **68**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-16
 - [algora-io/algora](https://github.com/algora-io/algora) — score **65**, MEDIUM_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 1555, updated 2026-07-18
 - [opencollective/opencollective-frontend](https://github.com/opencollective/opencollective-frontend) — score **65**, LOW_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 899, updated 2026-12-16
 - [th3r-dev/th3-skills](https://github.com/th3r-dev/th3-skills) — score **65**, HIGH_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 4, updated 2026-12-16
 - [vhay34/token-radar-01](https://github.com/vhay34/token-radar-01) — score **64**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-12-12
-- [joe1chief/awesome-llm-tech-reports](https://github.com/joe1chief/awesome-llm-tech-reports) — score **59**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 36, updated 2026-12-16
-- [mwaarits/BugChain](https://github.com/mwaarits/BugChain) — score **58**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 0, updated 2026-08-16
-- [OWASP/BLT](https://github.com/OWASP/BLT) — score **57**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 6, updated 2026-12-16
-- [hemanthkadiyala01-sentinel/open-cyber-path](https://github.com/hemanthkadiyala01-sentinel/open-cyber-path) — score **57**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 1, updated 2026-12-16
-- [freethebird/ftb](https://github.com/freethebird/ftb) — score **56**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 2, updated 2026-12-16
-- [matomo-org/matomo](https://github.com/matomo-org/matomo) — score **55**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 22102, updated 2026-12-16
-- [9395362-gif/token-radar](https://github.com/9395362-gif/token-radar) — score **55**, MEDIUM_RULE_SIGNAL, CAPABILITY_DOCUMENTED; stars 0, updated 2026-12-13
-- [awelist/awesome-defi](https://github.com/awelist/awesome-defi) — score **54**, MEDIUM_RULE_SIGNAL, SELF_REPORTED_REVENUE_CLAIM; stars 23, updated 2026-12-14
-- [polydash-labs/Polydash](https://github.com/polydash-labs/Polydash) — score **54**, MEDIUM_RULE_SIGNAL, CAPABILITY_SIGNAL_IN_README; stars 20, updated 2026-12-16
-- _19 more in `repositories.csv` / `repositories.jsonl`._
+- _43 more in `repositories.csv` / `repositories.jsonl`._
 
