@@ -113,7 +113,7 @@ class PersistenceTests(unittest.TestCase):
             "id": 123,
             "full_name": "example/shop",
             "name": "shop",
-            "description": "Open-source ecommerce marketplace with payments",
+            "description": "Open-source ecommerce marketplace with checkout and payment processing",
             "topics": [" ecommerce ", None, 7, "", "payments"],
             "license": {"name": None, "spdx_id": None},
         }
