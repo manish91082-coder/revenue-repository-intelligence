@@ -663,6 +663,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_research_reviewed_records": readme_research_reviewed,
         "readme_backlog_records": sum(1 for r in rows if needs_readme_analysis(r)),
         "actual_revenue_verified_records": sum(1 for r in rows if r.get("actual_revenue_verified") is True),
+        "net_profit_verified_records": sum(1 for r in rows if r.get("net_profit_verified") is True),
         "evidence_status_counts": _count_by(rows, "evidence_status"),
         "relevance_counts": _count_by(rows, "revenue_relevance"),
         "category_counts": categories_count,
@@ -692,7 +693,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- Total catalog records: {len(rows)}",
         f"- Revenue-relevant records: {summary['revenue_relevant_records']}",
         f"- README backlog: {summary['readme_backlog_records']}",
-        f"- Independently verified revenue records: {summary['actual_revenue_verified_records']}",
+        f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
+        f"- Independently verified net-profit records: {summary['net_profit_verified_records']}",
         "", "## Category counts", ""
     ]
     for key, count in sorted(categories_count.items(), key=lambda x: (-x[1], x[0])):
@@ -713,10 +715,11 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_backlog_records": summary["readme_backlog_records"],
         "readme_hash_verified_records": summary["readme_hash_verified_records"],
         "actual_revenue_verified_records": summary["actual_revenue_verified_records"],
+        "net_profit_verified_records": summary["net_profit_verified_records"],
         "next_action": (
-            "Create and publish the target public repository, then run the first hosted scan to re-fetch and SHA-256 pending README bodies."
+            f"Continue README SHA-256 verification for {summary['readme_backlog_records']} pending records; then triage repository type, license, source/security, buyer demand and independent commercial evidence."
             if summary["readme_backlog_records"] > 0 else
-            "Review high-score candidates for licence, source/security, buyer demand and independent commercial evidence."
+            "Begin evidence-first commercial diligence on the highest-ranked candidates: inspect source, license, deployment/security, buyer demand, payment settlement and net unit economics."
         ),
         "last_report": f"data/reports/{TODAY}-summary.md"
     }
