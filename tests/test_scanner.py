@@ -137,7 +137,7 @@ class PersistenceTests(unittest.TestCase):
         with patch.object(scanner, "JSONL_PATH", ROOT / "data/state/test-catalog-backfill.jsonl"):
             test_path = scanner.JSONL_PATH
             test_path.parent.mkdir(parents=True, exist_ok=True)
-            test_path.write_text(json.dumps({"repository_id": "test-1", "full_name": "example/test"}) + "\\n", encoding="utf-8")
+            test_path.write_text(json.dumps({"repository_id": "test-1", "full_name": "example/test"}) + "\n", encoding="utf-8")
             try:
                 loaded = scanner.read_catalog()
             finally:
