@@ -144,7 +144,15 @@
     {
       "id": "GRRI-PHASE-2B-014-RECURSO",
       "action": "Independent CA/GSTN schema, ITC/CDNUR, egress, currency/exponent, webhook and NIC CancelIRN review.",
-      "status": "P0"
+      "status": "STATIC_AUDIT_EXPANDED_P1_GATES_OPEN",
+      "current_source_revision": "f3eb050ff6d811031708d1da632dd631b9ade37b",
+      "report": "docs/RECURSO_PHASE_2B_004_AUDIT.md",
+      "p1_findings": 5,
+      "p2_findings": 3,
+      "candidate_runtime_tests_executed": 0,
+      "production_approved": false,
+      "next_gate": "CLOSE_P1_GST_CURRENCY_CDNUR_ITC_NIC_CANCELIRN_AND_FUNCTIONAL_CURRENCY; THEN ATOMIC_WEBHOOK_AND_RESIDENCY_TESTS; THEN CA_GSTN_VALIDATION",
+      "superseded_finding": "Broad 3-decimal currency coverage gap; current currency exponent helper supports 0/2/3 exponents"
     },
     {
       "id": "GRRI-PHASE-2B-016-METADATA",
@@ -216,6 +224,37 @@
       ],
       "specification": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md",
       "candidate_runtime_tests_executed": 0
+    },
+    {
+      "id": "GRRI-PHASE-2B-027-RECURSO-GST",
+      "action": "Enforce INR-safe GSTR1/GSTR3B export; implement CDNUR and purchase-side ITC; validate against official GSTN schema/Returns Offline Tool and CA review.",
+      "status": "P1_BLOCKED",
+      "candidate": "recurso-dev/recurso",
+      "report": "docs/RECURSO_PHASE_2B_004_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-028-RECURSO-NIC-CANCEL",
+      "action": "Implement real tenant-bound NIC CancelIRN API; verify IRP response and active e-way bill state; use IRP AckDate/generation time for 24h cutoff; never persist local CANCELLED on a no-op.",
+      "status": "P1_BLOCKED",
+      "candidate": "recurso-dev/recurso"
+    },
+    {
+      "id": "GRRI-PHASE-2B-029-RECURSO-FUNCTIONAL-CURRENCY",
+      "action": "Enforce a single functional currency per tenant/entity ledger or convert each foreign-currency posting into functional currency with rate/date provenance; add negative cross-currency posting tests.",
+      "status": "P1_BLOCKED",
+      "candidate": "recurso-dev/recurso"
+    },
+    {
+      "id": "GRRI-PHASE-2B-030-RECURSO-WEBHOOK-ATOMIC-INBOX",
+      "action": "Replace inbound webhook check-then-mark with an atomic claim/lease inbox and signed-body digest binding; test concurrent duplicate delivery, header mutation, retries and side-effect idempotency.",
+      "status": "P2_BLOCKED",
+      "candidate": "recurso-dev/recurso"
+    },
+    {
+      "id": "GRRI-PHASE-2B-031-RECURSO-RESIDENCY-SECURITY",
+      "action": "Complete self-host network-level egress allow/deny test, dependency SBOM/advisory and secret/tenant/security review.",
+      "status": "P2_BLOCKED",
+      "candidate": "recurso-dev/recurso"
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
