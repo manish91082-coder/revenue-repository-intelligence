@@ -96,3 +96,37 @@ These leads are **not** members of the current verified shortlist:
 Static source audit → file-level/transitive license review → security and secrets review → dependency lock/SBOM → isolated synthetic-data tests → adapter contract tests → real buyer and price validation → settlement/refund/fee reconciliation → production approval.
 
 Run #34 validates the GRRI scanner only (51 tests); no candidate repositories, scripts, actions, packages, workflows, containers or binaries have been executed. No candidate test suites have been run. No outreach or payment was attempted.
+
+## Paymenter: focused source audit — Phase 2B-004
+
+**Repository:** [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter)  
+**Inspected source revision:** `e36ffddff4a713a9a3a9b7cfddf0eb924a275791` (master, 10 December 2026)  
+**Catalogue evidence:** Run #34/v2.3; repository ID 547094968; score 67; README SHA-256 `0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2`.  
+**License:** MIT declared in `composer.json` and GitHub; LICENSE file inspected.  
+**Decision:** **CONDITIONAL HOSTING-BILLING COMPONENT ONLY**. Not the general commerce master, universal billing ledger or India domestic payment core.
+
+### Evidence confirmed
+
+- PHP `^8.3 || ^8.4`, Laravel `^13.0`, MariaDB/MySQL production profile; CI declares PHP 8.3/8.4 with SQLite and MariaDB 11/12 matrices.
+- Invoice and invoice-transaction models, invoice snapshots, adjustment/credit notes, partial payments, gateway fees and refunds are present. Transaction amount, refund and fee fields use decimal(17,2); initial transaction amount/fee schema uses decimal(17,2).
+- Gateway contract supports payment, billing agreements and optional refunds. Built-in Stripe, PayPal and Mollie extensions were inspected.
+- The payment helper locks the invoice and upserts by provider transaction ID within the invoice relation, helping suppress duplicate payment rows for the same invoice/provider transaction.
+- On invoice settlement, service activation/renewal and server create/unsuspend jobs are triggered.
+
+### Findings and severity
+
+| Severity | Area | Finding | Decision impact |
+|---|---|---|---|
+| P1 | India provider fit | Built-in Stripe is invite-only in India and does not support local UPI/netbanking/BNPL/EMI; PayPal India cannot receive domestic payments; Mollie merchant onboarding is limited to EEA/Switzerland/UK. | No India-first domestic billing approval. Custom Cashfree/Razorpay gateway required. |
+| P1 | Refund consistency | External refund API is called while a database transaction/row lock is open, then local refunded amount and credit note are updated. Inspected refund requests lack explicit provider idempotency keys and the returned provider refund status is not reconciled. | Ambiguous timeout/rollback can create provider/local divergence and duplicate-refund risk. Hold live refunds. |
+| P1 | Stripe webhook replay | HMAC signature and hash_equals exist, but inspected validator has no timestamp freshness tolerance and no durable provider event-ID receipt ledger. | Add bounded timestamp checks, event dedup and replay tests. Payment-transaction upsert alone does not protect every subscription/setup side effect. |
+| P1 | Mollie invoice match | Callback fetches payment from Mollie and checks paid status, then trusts metadata invoice_id and amount; inspected handler does not explicitly verify local invoice currency/amount/status before writing payment. | Add invoice existence, currency, amount, remaining balance and merchant checks. |
+| P2 | Fee/settlement | Stripe retrieves balance-transaction fee; PayPal paths carry fees; Mollie path does not record a fee in the inspected flow. No authoritative payout-to-bank reconciliation was identified in this focused review. | Separate provider settlement ledger required for net revenue. |
+| P2 | Provisioning | Paid-invoice flow dispatches server jobs but locally activates/extends the service; CreateJob/UnsuspendJob have one attempt and 120-second timeout. | Add provisioning state/retry/dead-letter and reconciliation before uptime commitments. |
+| P2 | Tests | Inspected invoice tests cover payment totals/partials/overpayments and local refund calculations; provider refund/replay/settlement tests were not found in the inspected files. | Require gateway contract tests and synthetic sandbox validation after security/dependency gates. |
+
+India policy evidence: [Stripe India invite-only](https://support.stripe.com/questions/stripe-accounts-are-invite-only-in-india?locale=en-GB), [Stripe supported methods in India](https://support.stripe.com/questions/supported-payment-methods-currencies-and-businesses-for-stripe-accounts-in-india?locale=en-GB), [PayPal India domestic receipt restriction](https://securepayments.paypal.com/in/cshelp/article/can-i-use-paypal-to-receive-payments-from-indian-customers-help1049), [Mollie merchant-country eligibility](https://help.mollie.com/hc/en-gb/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country).
+
+**Audit boundary:** This is focused static source review, not a full-source, dependency/SBOM, legal, security or runtime approval. No dependencies were installed, no candidate code/tests were executed, and no production credentials or payments were used. The registry stores file SHAs and detailed findings.
+
+**Next gate:** inspect Cashfree/Razorpay-compatible custom gateway feasibility; audit provider refund idempotency and webhook event storage; complete lockfile/SBOM/security review; then execute isolated tests only after all gates pass.
