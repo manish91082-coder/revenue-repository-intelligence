@@ -39,10 +39,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main after concurrency lock
         uses: actions/checkout@v7.0.1
         with:
+          # A queued scan must start from the newest published catalogue, not its older push SHA.
+          ref: main
           fetch-depth: 0
+
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
