@@ -1162,5 +1162,14 @@
       "decision": "TEMPLATE_ASSET_ONLY_NOT_DEPLOYABLE_RUNTIME",
       "next_gate": "MANUAL_TEMPLATE_LICENSE_SECURITY_AND_CREDENTIAL_REVIEW"
     }
-  ]
+  ],
+  "registry_reconciliation": {
+    "integration_registry_records": 30,
+    "software_or_component_reference_rows": 26,
+    "reference_only_paymenter_gateway_adapters": 2,
+    "workflow_template_assets": 1,
+    "api_profile_exclusions": 3,
+    "current_verified_shortlist_cohort": 14,
+    "note": "Integration registry includes two manually inspected India gateway extension references. They are not added to the 14-row current catalogue shortlist cohort."
+  }
 }
