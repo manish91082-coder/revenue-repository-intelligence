@@ -276,13 +276,12 @@ class PersistenceTests(unittest.TestCase):
         self.assertGreaterEqual(len(records), 41)
         # Repository ID is immutable; owner/name can legitimately be reused after deletion.
         self.assertEqual(len(identities), len(set(identities)))
-        self.assertEqual(len(unavailable), report["readme_unavailable_records"])
-        self.assertEqual(sum(1 for row in records if scanner.needs_readme_hash_analysis(row)), report["readme_backlog_records"])
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]
         report = json.loads((ROOT / "data/reports/latest_summary.json").read_text(encoding="utf-8"))
         unavailable = [row for row in records if row.get("readme_status") == "NOT_FOUND_OR_UNAVAILABLE"]
+        self.assertEqual(len(unavailable), report["readme_unavailable_records"])
         pending = [row for row in records if scanner.needs_readme_hash_analysis(row)]
         type_review = [row for row in records if row.get("readme_status") == "FETCHED_AND_ANALYZED" and scanner.has_valid_readme_sha256(row) and scanner.is_unclassified_repository_type(row)]
         analysis_queue = [row for row in records if scanner.needs_readme_analysis(row)]
