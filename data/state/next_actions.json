@@ -1,38 +1,42 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-007.2",
+  "checkpoint": "GRRI-PHASE-2-001",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 30,
-    "run_id": 49995513180,
+    "run_number": 31,
+    "run_id": 50011977033,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995513180",
-    "artifact_id": 17088623554,
-    "artifact_name": "revenue-repository-catalog-30",
-    "generated_data_commit": "94d63c05a53c49326324711e172c4654a0f1d0e8",
-    "scan_id": "20261217T065124Z",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50011977033",
+    "artifact_id": 17097625666,
+    "artifact_name": "revenue-repository-catalog-31",
+    "artifact_sha256": "2c58a7013f9f56168a1f1c48251e2cc9c58c452a53296437fb585a53a50c1b6c",
+    "generated_data_commit": "27ebaff24be3bb67fb91aa80d5e8a03a7885d0cc",
+    "scan_head_sha": "ee58f3d028a62bf967d495ab05c98f40c8dc20d2",
+    "scan_id": "20261217T083753Z",
     "classification_version": "2.1-badge-and-readme-integrity-gated",
     "regression_tests_passed": 46,
     "query_families": 33,
     "search_passes": 132,
     "search_results_received": 8806,
-    "unique_repositories_seen": 4370,
+    "unique_repositories_seen": 4662,
     "readmes_analyzed_this_run": 1500,
-    "search_errors": 0,
-    "catalog_records": 13513,
-    "readme_hash_verified": 6494,
-    "readme_hash_backlog": 6850,
-    "readme_unavailable": 169,
-    "current_classifier_readmes": 1497,
-    "classification_refresh_backlog": 4997,
-    "current_verified_candidate_leads": 1327,
-    "metadata_candidate_leads_pending_readme": 4575,
-    "excluded_reference_records": 1226,
+    "catalog_records": 14780,
+    "readme_hash_verified": 6245,
+    "readme_hash_backlog": 8361,
+    "readme_unavailable": 174,
+    "current_classifier_readmes": 2917,
+    "classification_refresh_backlog": 3328,
+    "current_verified_candidate_leads": 2484,
+    "metadata_candidate_leads_pending_readme": 3041,
+    "excluded_reference_records": 1293,
     "unknown_repository_types": 28,
     "superseded_name_reuse_records": 5,
     "actual_revenue_verified": 0,
-    "net_profit_verified": 0
+    "net_profit_verified": 0,
+    "summary_generated_at": "2026-12-17T08:37:53Z",
+    "workflow_completed_at": "2026-12-17T08:51:04Z",
+    "note": "Run 31 succeeded on classifier v2.1 and predates the v2.2 feature-branch patch."
   },
   "target_leads": [
     {
@@ -61,41 +65,85 @@
   "known_precision_gap": {
     "repo": "api-evangelist/octane",
     "repository_id": "1268470776",
-    "issue": "Third-party profile of another company's API is still ranked as DIRECT_MONETIZATION.",
-    "source_disclosure": "README states this is not its API and is an independent third-party profile.",
-    "next_action": "Add profile/provenance exclusion and regression tests; audit related API Evangelist repositories."
+    "issue": "Third-party API profile copied upstream feature text and ranked as direct monetization in v2.1.",
+    "source_disclosure": "README explicitly states this is not its API and is an independent third-party profile.",
+    "next_action": "Classifier v2.2 branch patch and 3 regression tests are ready for workflow validation; no v2.2 scan completed yet."
   },
   "queues": {
-    "raw_readme_hash_pending": 6850,
-    "classification_refresh_pending": 4997,
-    "current_classifier_verified_readmes": 1497,
-    "metadata_candidates_awaiting_readme": 4575,
-    "unavailable_readmes": 169,
-    "combined_readme_analysis_queue": 11847
+    "raw_readme_hash_pending": 8361,
+    "classification_refresh_pending": 3328,
+    "current_classifier_verified_readmes": 2917,
+    "metadata_candidates_awaiting_readme": 3041,
+    "unavailable_readmes": 174,
+    "combined_readme_analysis_queue": 11689
   },
   "next_actions": [
     {
       "id": "GRRI-PHASE-1-007.3-API-PROFILE",
-      "action": "Filter third-party API profiles such as api-evangelist/octane; keep genuine API products and SDKs eligible",
-      "status": "NEXT"
+      "action": "Merge and verify classifier v2.2 profile provenance filter; preserve first-party APIs and SDKs",
+      "status": "PATCH_STAGED_WORKFLOW_PENDING"
     },
     {
       "id": "GRRI-PHASE-1-008-README",
-      "action": "Continue raw README hashing and v2.1 refresh as independent queues; prioritize metadata candidates and Aimeos/Paymenter/Dokan",
-      "status": "PENDING",
+      "action": "Continue README raw-byte hashing, v2.2 classification refresh and metadata candidate queue; prioritize high-signal leads",
+      "status": "PENDING_NEXT_SCAN",
       "depends_on": "GRRI-PHASE-1-007.3-API-PROFILE"
     },
     {
-      "id": "GRRI-PHASE-1-009-DILIGENCE",
-      "action": "Audit license, dependencies, architecture, maintenance, security, deployment costs, buyers, settlement and net unit economics",
-      "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-008-README"
+      "id": "GRRI-PHASE-2B-001-ECOSYSTEM-BLUEPRINT",
+      "action": "Publish modular revenue ecosystem blueprint and integration contracts",
+      "status": "DESIGN_COMPLETE"
     },
     {
-      "id": "GRRI-PHASE-2-001-NEXUS",
-      "action": "Create evidence-led Mission AI / Nexus integration shortlist after commercial diligence",
+      "id": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT",
+      "action": "Complete deeper static source, CI/test, license and dependency review for registry candidates",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "GRRI-PHASE-2B-003-ORCHESTRATION-PAYMENTS",
+      "action": "Discover commercially compatible workflow orchestration and India-compatible payment adapter",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-009-DILIGENCE"
+      "depends_on": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT"
+    },
+    {
+      "id": "GRRI-PHASE-2B-004-FIRST-OFFER",
+      "action": "Select first B2B productized service using real buyer, price and fulfilment evidence",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-005-ISOLATED-TESTS",
+      "action": "Run candidate tests only after static/license/dependency/security gates in disposable sandbox with synthetic data",
+      "status": "BLOCKED_BY_GATES"
+    },
+    {
+      "id": "GRRI-PHASE-2B-006-VERTICAL-SLICE",
+      "action": "Build and contract-test lead/CRM -> offer/quote -> payment -> fulfilment -> settlement ledger",
+      "status": "PENDING"
     }
-  ]
+  ],
+  "scanner_target_version": "2.2-third-party-api-profile-gated",
+  "parallel_ecosystem_stream": {
+    "status": "DESIGN_COMPLETE_STATIC_AUDIT_IN_PROGRESS",
+    "feature_branch": "grri/phase-2-ecosystem-blueprint-v2",
+    "pull_request_to_create_after_rebase": true,
+    "initial_registry_records": 8,
+    "latest_discovery_run": 31,
+    "latest_discovery_run_classifier": "2.1-badge-and-readme-integrity-gated",
+    "target_classifier_version": "2.2-third-party-api-profile-gated",
+    "production_ready_integrations": 0,
+    "candidate_runtime_tests_executed": 0,
+    "source_execution_performed": false,
+    "dependencies_installed": false,
+    "production_credentials_used": false,
+    "license_cleared_count": 0,
+    "first_revenue_path": "Productized B2B implementation/automation service; lead/CRM -> offer/quote -> invoice/payment adapter -> fulfilment -> provider settlement ledger",
+    "decisions": {
+      "aimeos/aimeos-laravel": "CONDITIONAL_PRIMARY_COMMERCE_CANDIDATE; dev-master dependencies require reproducibility review",
+      "Paymenter/Paymenter": "SPECIALIZED_HOSTING_BILLING_CANDIDATE",
+      "getdokan/dokan": "ALTERNATIVE_WORDPRESS_WOOCOMMERCE_MARKETPLACE; do not co-select with Aimeos as the same order master",
+      "twentyhq/twenty": "CRM_CANDIDATE; AGPL/file-level license boundary review required",
+      "n8n-io/n8n": "HOLD_FOR_COMMERCIAL_USE_LICENSE; investigate compatible alternative",
+      "api-evangelist/* profiles": "EXCLUDE_FROM_PRODUCT_INTEGRATION"
+    }
+  }
 }
