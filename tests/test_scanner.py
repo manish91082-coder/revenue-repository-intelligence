@@ -234,6 +234,9 @@ class PersistenceTests(unittest.TestCase):
                 "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
                 "revenue_relevance": "DIRECT_MONETIZATION",
                 "revenue_relevance_score": 50,
+                "readme_status": "FETCHED_AND_ANALYZED",
+                "readme_sha256": "b" * 64,
+                "classification_version": scanner.CLASSIFICATION_VERSION,
             },
         }
         scanner.reconcile_repository_name_reuse(records)

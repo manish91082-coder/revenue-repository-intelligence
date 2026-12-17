@@ -10,12 +10,14 @@
   "last_run_readmes_analyzed": 1500,
   "readme_backlog_records": 5801,
   "repository_type_review_backlog_records": 0,
-  "classification_refresh_backlog_records": 5172,
-  "readme_analysis_queue_records": 10973,
+  "classification_refresh_backlog_records": 6668,
+  "readme_analysis_queue_records": 12469,
   "readme_hash_verified_records": 6668,
   "readme_unavailable_records": 166,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
-  "next_action": "Refresh 5172 hashed READMEs with the overview-scoped classifier; 5801 README hashes remain pending and 166 files are unavailable.",
-  "last_report": "data/reports/2026-12-17-summary.md"
+  "next_action": "Refresh 6668 raw-byte-verified READMEs with classifier v2.1; 5801 README hashes remain pending and 166 files are unavailable. Metadata-qualified leads remain outside the candidate shortlist until the new hash/version checks pass.",
+  "last_report": "data/reports/2026-12-17-summary.md",
+  "current_classifier_readme_records": 0,
+  "metadata_candidate_leads_pending_readme_verification": 6134
 }

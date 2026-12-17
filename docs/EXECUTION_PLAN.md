@@ -73,3 +73,10 @@
 - [ ] Strip Sponsor/image badges from overview signals but retain substantive funding descriptions.
 - [ ] Use overview-scoped revenue-signal categories in category pages.
 - [ ] Validate all changes in run #29 before accepting the new candidate shortlist.
+
+
+## v2.1 acceptance correction
+
+- [ ] Validate the current README/hash/version fixture in repository-name-reuse regression.
+- [ ] Validate baseline refresh count of 6,668 and combined queue of 12,469.
+- [ ] Run #30: tests first, then 33-family discovery, artifact inspection and generated-data publication.

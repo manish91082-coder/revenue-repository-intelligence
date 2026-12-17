@@ -101,3 +101,23 @@ Metadata-qualified leads that fail README/hash/version checks remain in the regi
 - Daily schedule: `20 2 * * *` UTC = 07:50 Asia/Kolkata.
 - Manual controls: 1/2/3/5/10 pages per query; README limit 100/300/500/1000/1500.
 - Serialized concurrency, latest-main checkout, tests-before-scan, artifact upload and rebase-safe publication remain mandatory.
+
+
+## Run #29 regression result and v2.1 fixture correction
+
+- Run #29: [49995154840](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995154840), FAILED before discovery; 46 tests ran with two failures.
+- Failure 1: the name-reuse test treated the new repository identity as rankable without a valid SHA-256 and current classifier version. Its fixture is updated to represent a truly verified README.
+- Failure 2: the run #28 baseline summary reported the v2.0 refresh backlog (5,172). Under v2.1, all 6,668 hashed READMEs target the new classifier version, so the baseline summary/report/state now use 6,668 and combined analysis queue 12,469.
+- Both failures occurred before the scanner step. Run #28 remains the latest successful catalogue scan; no generated catalogue data was changed by run #29.
+- The old run #28 category index is marked as historical v2.0 until the next successful v2.1 run regenerates it.
+
+## Exact next execution point
+
+**Run #30: validate two corrected fixtures, then execute the v2.1 scan.**
+
+1. Confirm 46 regression tests pass.
+2. Confirm sponsor badge images do not count as open-source funding, while a substantive funding section still does.
+3. Confirm metadata-only leads cannot enter the verified candidate shortlist.
+4. Confirm classification refresh count is 6,668 and raw README backlog remains 5,801.
+5. Confirm category index uses overview-scoped revenue signal categories.
+6. Inspect the artifact and generated-data publication before accepting v2.1.

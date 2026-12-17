@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-006",
+  "checkpoint": "GRRI-PHASE-1-006.1",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 28,
@@ -24,7 +24,9 @@
     "classification_refresh_backlog": 5172,
     "historical_score_only_candidate_count": 6134,
     "actual_revenue_verified": 0,
-    "net_profit_verified": 0
+    "net_profit_verified": 0,
+    "classification_refresh_backlog_v2_1": 6668,
+    "combined_analysis_queue": 12469
   },
   "latest_executions": [
     {
@@ -87,6 +89,13 @@
       "scanner": "in_progress",
       "head_sha": "d3fc3a68f8557bdb6c491a803a9497e316920fdd",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488"
+    },
+    {
+      "run_number": 29,
+      "run_id": 49995154840,
+      "status": "failure_before_scan",
+      "reason": "Two regression fixture mismatches: name reuse row lacked current README evidence; baseline classification refresh count still reflected v2.0 target",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995154840"
     }
   ],
   "search_taxonomy": {
@@ -127,27 +136,21 @@
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-006-RUN29",
-      "action": "Validate v2.1 regression tests, run 33-family discovery, inspect README-gated shortlist, category pages and artifact",
+      "id": "GRRI-PHASE-1-006-RUN30",
+      "action": "Run corrected v2.1 regression suite, execute 33-family scan, inspect candidate gate, artifact and publication",
       "status": "READY_FOR_WORKFLOW"
     },
     {
       "id": "GRRI-PHASE-1-007-README",
       "action": "Continue raw README hashing and v2.1 classification refresh as separate queues",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-006-RUN29"
+      "depends_on": "GRRI-PHASE-1-006-RUN30"
     },
     {
       "id": "GRRI-PHASE-1-008-COMMERCIAL",
-      "action": "Audit source, licences, dependencies, maintenance, security, deployment cost, buyer path, settlement and net unit economics",
+      "action": "Audit source, licences, dependencies, maintenance, security, deployment costs, buyer path, settlement and net unit economics",
       "status": "PENDING",
       "depends_on": "GRRI-PHASE-1-007-README"
-    },
-    {
-      "id": "GRRI-PHASE-2-001-NEXUS",
-      "action": "Prepare evidence-backed reuse/integrate/fork/reject map for Mission AI / Nexus without executing target code",
-      "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-008-COMMERCIAL"
     }
   ],
   "phase_1_005": {

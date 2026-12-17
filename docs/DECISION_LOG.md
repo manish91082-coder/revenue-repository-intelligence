@@ -191,3 +191,12 @@
 - Candidate category pages use overview-scoped revenue signal categories only.
 - Metadata-eligible leads remain in the registry and a separately counted README-verification queue.
 - Actual revenue/net profit independently verified remains 0 / 0. Run #29 is the v2.1 acceptance gate.
+
+
+## 2026-12-17 — GRRI-PHASE-1-006.1 — v2.1 acceptance baseline correction
+
+- Run #29 failed closed before discovery with two test failures: a name-reuse fixture lacked README hash/current-version evidence, and the checked-in v2.0 refresh baseline was stale for the v2.1 target.
+- Updated the name-reuse fixture to include a complete raw SHA-256 and current classification version.
+- Recomputed queue semantics for classifier v2.1: all 6,668 hashed README rows require refresh; raw hash backlog remains 5,801; unavailable README count remains 166; combined queue is 12,469.
+- The old run #28 category index is marked as a historical v2.0 snapshot until run #30 regenerates v2.1 category pages.
+- Run #30 is the acceptance gate; run #28 remains the latest successful scan.
