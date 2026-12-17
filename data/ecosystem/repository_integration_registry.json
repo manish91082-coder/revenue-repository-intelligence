@@ -1278,6 +1278,112 @@
         "classification_version": "2.3-workflow-template-collection-gated",
         "exact_shortlist_member": false
       }
+    },
+    {
+      "full_name": "sarthakjainxyz/Cashfree-Paymenter",
+      "role": "INDIA_PAYMENTER_GATEWAY_REFERENCE_ONLY",
+      "decision": "REFERENCE_ONLY_REBUILD_REQUIRED",
+      "status": "STATIC_AUDIT_PARTIAL_HIGH_RISK_NO_TESTS",
+      "revenue_pathways": [
+        "Enable INR Cashfree collections for Paymenter hosting invoices after hardened adapter rebuild"
+      ],
+      "proposed_connections": [
+        "Paymenter invoice/payment attempt -> Cashfree order",
+        "Signed Cashfree webhook -> durable event inbox -> payment transaction",
+        "Provider refunds and settlement -> separately reconciled refund/fee ledger"
+      ],
+      "evidence": {
+        "repository_id": "775812704",
+        "branch": "main",
+        "last_pushed_at": "2025-04-11T09:38:29Z",
+        "stars": 4,
+        "forks": 2,
+        "tracked_files": 8,
+        "license_declared": "MIT",
+        "readme_sha": "1005982a1646209cb0c6349f34df67a995367857",
+        "source_sha": "02cc0b4ce27f518d061646e403be5ef0f6fc1bba",
+        "route_sha": "281d981cca69f5eb1d0b9fec5f21788c684ab787",
+        "license_sha": "86a824e6941db727af434d6d7dea8244bf2576b2",
+        "paymenter_compatibility_claim": "v1.x",
+        "file_level_observations": [
+          "Cashfree.php uses HMAC-SHA256/Base64 over timestamp plus raw body.",
+          "Signature comparison uses !==, not hash_equals; no durable event ID store or timestamp freshness gate observed.",
+          "Records order_amount and order_id rather than explicit payment ID/captured payment amount.",
+          "client_secret_key and test_secret_key lack encrypted=true; Paymenter EditGateway defaults encrypted to false.",
+          "Webhook route does not explicitly remove PreventRequestForgery middleware, unlike inspected Paymenter first-party Stripe/Mollie routes.",
+          "No supportsRefunds/refund override, test directory or CI workflow observed."
+        ]
+      },
+      "risks": [
+        "Stale source: last push 11 April 2025; only 4 stars and 2 forks; README says Paymenter v1.x.",
+        "Credential-at-rest risk: API secrets are not marked encrypted in extension config; Paymenter settings writer defaults missing encrypted metadata to false.",
+        "Webhook route middleware may reject provider POSTs; explicitly verify CSRF/PreventRequestForgery route behavior.",
+        "Signature verification uses ordinary !== comparison and no durable webhook event-id inbox.",
+        "Order-level amount/order ID are recorded without explicit local invoice amount/currency reconciliation or provider payment-ID recording.",
+        "No refund support in the adapter; Paymenter base Gateway defaults supportsRefunds to false.",
+        "No tests, CI or current Paymenter-release compatibility evidence."
+      ],
+      "test_evidence": {
+        "static": "README, MIT LICENSE, Cashfree.php, routes/web.php and pay.blade.php inspected",
+        "runtime_tests_executed": false,
+        "tests_or_ci_present": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "DO_NOT_REUSE_UNCHANGED; REBUILD_TO_INDIA_GATEWAY_ADAPTER_SPEC_AND_PIN_CURRENT_PAYMENTER_RELEASE",
+      "integration_priority": 15
+    },
+    {
+      "full_name": "sarthakjainxyz/Razorpay-Paymenter",
+      "role": "INDIA_PAYMENTER_GATEWAY_REFERENCE_ONLY",
+      "decision": "REFERENCE_ONLY_REBUILD_REQUIRED",
+      "status": "STATIC_AUDIT_PARTIAL_HIGH_RISK_NO_TESTS",
+      "revenue_pathways": [
+        "Enable INR Razorpay collections for Paymenter hosting invoices after hardened adapter rebuild"
+      ],
+      "proposed_connections": [
+        "Paymenter invoice/payment attempt -> Razorpay order",
+        "Signed Razorpay webhook + event ID -> durable event inbox -> payment transaction",
+        "Provider refund idempotency and settlement -> separately reconciled refund/fee ledger"
+      ],
+      "evidence": {
+        "repository_id": "776042083",
+        "branch": "main",
+        "last_pushed_at": "2025-04-10T18:57:18Z",
+        "stars": 2,
+        "forks": 1,
+        "tracked_files": 8,
+        "license_declared": "MIT",
+        "readme_sha": "313ecbcf02e0a482a816f0f30aa1345ae45c6037",
+        "source_sha": "074689882ac91b5172f95f523a3029aa9bbce38a",
+        "route_sha": "d0f8758f4ab2ec265a69a158b728c35a0d924168",
+        "license_sha": "86a824e6941db727af434d6d7dea8244bf2576b2",
+        "paymenter_compatibility_claim": "v1.x",
+        "file_level_observations": [
+          "Razorpay.php verifies HMAC-SHA256 over raw request body.",
+          "Signature comparison uses !== rather than hash_equals; x-razorpay-event-id is not persisted or deduplicated.",
+          "Reads payment entity ID, but uses order entity amount; does not explicitly verify local invoice amount/currency.",
+          "key_secret, webhook_secret and test_key_secret lack encrypted=true; Paymenter EditGateway defaults encrypted metadata to false.",
+          "Webhook route does not explicitly remove PreventRequestForgery middleware, unlike inspected Paymenter first-party Stripe/Mollie routes.",
+          "No supportsRefunds/refund override, test directory or CI workflow observed."
+        ]
+      },
+      "risks": [
+        "Stale source: last push 10 April 2025; only 2 stars and 1 fork; README says Paymenter v1.x.",
+        "Credential-at-rest risk: API and webhook secrets are not marked encrypted in extension config; Paymenter settings writer defaults missing encrypted metadata to false.",
+        "Webhook route middleware may reject provider POSTs; explicitly verify CSRF/PreventRequestForgery route behavior.",
+        "No durable x-razorpay-event-id deduplication; ordinary HMAC comparison instead of constant-time equality.",
+        "Order entity amount and invoice ID are trusted without explicit local invoice amount/currency verification or payment-state reconciliation.",
+        "No refund support in the adapter; Paymenter base Gateway defaults supportsRefunds to false.",
+        "No tests, CI or current Paymenter-release compatibility evidence."
+      ],
+      "test_evidence": {
+        "static": "README, MIT LICENSE, Razorpay.php, routes/web.php and pay.blade.php inspected",
+        "runtime_tests_executed": false,
+        "tests_or_ci_present": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "DO_NOT_REUSE_UNCHANGED; REBUILD_TO_INDIA_GATEWAY_ADAPTER_SPEC_AND_PIN_CURRENT_PAYMENTER_RELEASE",
+      "integration_priority": 16
     }
   ],
   "pending_discovery_targets": [
@@ -1392,10 +1498,12 @@
       "frappe/erpnext",
       "chatwoot/chatwoot",
       "Dolibarr/dolibarr",
-      "Redsf/n8n-workflows"
+      "Redsf/n8n-workflows",
+      "sarthakjainxyz/Cashfree-Paymenter",
+      "sarthakjainxyz/Razorpay-Paymenter"
     ],
-    "total_registry_records": 28,
-    "product_or_operational_candidates": 24,
+    "total_registry_records": 30,
+    "product_or_operational_candidates": 26,
     "explicit_profile_exclusions": 3,
     "source_execution_performed": false,
     "runtime_test_suites_executed": 0,
@@ -1425,7 +1533,8 @@
       "moved_to_asset_only": [
         "Redsf/n8n-workflows"
       ]
-    }
+    },
+    "reference_only_paymenter_gateways": 2
   },
   "current_execution": {
     "run_number": 34,
@@ -1460,5 +1569,39 @@
     "push_result": "SUCCESS",
     "plan": "docs/CATALOGUE_SCALE_AND_SHARDING_PLAN.md",
     "sharding_implemented": false
+  },
+  "total_records": 30,
+  "india_gateway_reference_audit": {
+    "updated_at": "2026-12-17",
+    "spec": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md",
+    "current_paymenter_commit": "e36ffddff4a713a9a3a9b7cfddf0eb924a275791",
+    "reference_repositories": [
+      {
+        "full_name": "sarthakjainxyz/Cashfree-Paymenter",
+        "repository_id": "775812704",
+        "last_pushed_at": "2025-04-11T09:38:29Z",
+        "stars": 4,
+        "forks": 2,
+        "license": "MIT",
+        "compatibility": "v1.x",
+        "decision": "REFERENCE_ONLY_REBUILD_REQUIRED",
+        "status": "STATIC_AUDIT_PARTIAL_HIGH_RISK_NO_TESTS",
+        "next_gate": "DO_NOT_REUSE_UNCHANGED; REBUILD_TO_INDIA_GATEWAY_ADAPTER_SPEC_AND_PIN_CURRENT_PAYMENTER_RELEASE"
+      },
+      {
+        "full_name": "sarthakjainxyz/Razorpay-Paymenter",
+        "repository_id": "776042083",
+        "last_pushed_at": "2025-04-10T18:57:18Z",
+        "stars": 2,
+        "forks": 1,
+        "license": "MIT",
+        "compatibility": "v1.x",
+        "decision": "REFERENCE_ONLY_REBUILD_REQUIRED",
+        "status": "STATIC_AUDIT_PARTIAL_HIGH_RISK_NO_TESTS",
+        "next_gate": "DO_NOT_REUSE_UNCHANGED; REBUILD_TO_INDIA_GATEWAY_ADAPTER_SPEC_AND_PIN_CURRENT_PAYMENTER_RELEASE"
+      }
+    ],
+    "decision": "Do not deploy either community extension unchanged; rebuild against current Paymenter gateway contract.",
+    "candidate_code_executed": false
   }
 }
