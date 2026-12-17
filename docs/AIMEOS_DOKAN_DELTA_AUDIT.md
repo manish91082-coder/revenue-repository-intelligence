@@ -60,3 +60,12 @@ No candidate code/dependencies executed or installed; no production credentials,
 ## Dependency reproducibility correction
 
 Aimeos is a Composer library. Its own lockfile does not constrain consuming applications; each deployed Laravel composition root must own the authoritative `composer.lock`. The real risks are ten direct plus one transitive mutable `dev-master` dependencies and upstream CI using `composer update`. Package refs and release plan are in [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md) and [aimeos_dependency_pins.json](../data/ecosystem/aimeos_dependency_pins.json). Composer root-only `dev-branch#SHA` refs are temporary due solver metadata limitations. No dependency was installed or executed.
+
+
+## Superseding Aimeos stable-release finding — 17 December 2026
+
+The earlier ten-direct-plus-one-transitive `dev-master` inventory was a snapshot of the development branch, not the selected deployment family. The official Aimeos root `2026.10.2` uses ten direct internal `2026.10.*` requirements; core `2026.10.6` pulls `aimeos-base 2026.10.*`. All 11 internal package tags have now been resolved to Git commit SHAs. See [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md) and [aimeos_dependency_pins.json](../data/ecosystem/aimeos_dependency_pins.json).
+
+Three component licence metadata/header mismatches are newly explicit: ai-admin-graphql LGPL-3.0 vs LGPL-2.1 text; ai-cms-grapesjs LGPL-3.0 vs LGPL-2.1 text; ai-admin-mcp LGPL-3.0-or-later vs LGPL-2.1 text. These require maintainer/legal clarification before distribution.
+
+The missing lockfile in the library remains non-blocking by itself; the deployed Laravel application must own the authoritative lock. The consuming-app Composer solve, `composer audit`, SBOM, licence review and locked CI have not been run. India Cashfree/Razorpay adapters and the independent financial ledger also remain open. Full Aimeos/Saleor architecture assessment: [AIMEOS_SALEOR_COMMERCE_DECISION.md](AIMEOS_SALEOR_COMMERCE_DECISION.md).
