@@ -125,3 +125,10 @@ No new candidate source was executed, built or tested. Static test inventory is 
 - At this checkpoint, regression-test step passed and repository discovery was still in progress.
 - Do not use Run #33 figures until artifact and catalogue commit are confirmed.
 - Run #31 remains the latest fully verified scan in this document; it ran with classifier v2.1. Run #32 failed before discovery due a historical-report test assumption; PR #3 corrected report version provenance. Run #33 will be the first attempt to validate v2.2.
+
+
+## Analytics and lifecycle marketing additions
+
+- **Apache Superset:** Apache-2.0 BI candidate. Python >=3.11, pinned requirements and a unit-test CI workflow were inspected; CI documents an approximately 42-minute full unit suite on two-worker runners. Design it as a read-only consumer of curated data. No tests run.
+- **Listmonk:** AGPLv3 email/newsletter candidate, Go 1.27.3, PostgreSQL, go.mod/go.sum and Go test files present. Before customer campaigns, require AGPL review, explicit consent, suppression/unsubscribe, bounce/complaint handling, sender identity and deliverability checks. No tests run.
+- Registry size after this addition: 17 records, with 14 software/component candidates and 3 profile exclusions.
