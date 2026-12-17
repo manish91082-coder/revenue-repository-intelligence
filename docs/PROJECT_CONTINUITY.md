@@ -2,8 +2,8 @@
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
 **Repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Checkpoint:** `GRRI-PHASE-1-007.2`  
-**Version:** `1.5.0-v2.1-candidate-integrity`  
+**Checkpoint:** `GRRI-PHASE-2-001`  
+**Version:** `2.0.0-ecosystem-integration-blueprint`  
 **Last updated:** 2026-12-17  
 **Latest successful scan:** Run #30  
 **Paid dependencies:** None in default scanner path  
@@ -133,3 +133,21 @@ Next correction:
 - Daily schedule: `20 2 * * *` UTC = 07:50 Asia/Kolkata.
 - Manual controls: pages per query 1/2/3/5/10; README limit 100/300/500/1000/1500.
 - Serialized concurrency, latest-main checkout, tests-before-scan, artifact upload and rebase-safe generated-data publication remain mandatory.
+
+
+## Parallel ecosystem workstream — GRRI-PHASE-2-001 (2026-12-17)
+
+- Blueprint: [docs/ECOSYSTEM_BLUEPRINT.md](ECOSYSTEM_BLUEPRINT.md).
+- Repository-by-repository decision register: [data/ecosystem/repository_integration_registry.json](../data/ecosystem/repository_integration_registry.json).
+- Feature branch: [grri/phase-2-ecosystem-blueprint](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-ecosystem-blueprint).
+- Classifier v2.2 patch: `2.2-third-party-api-profile-gated`; branch commits `8edbfbf644961ea8a2b0d42d11fdd644726777d2` (scanner) and `03d49f36026a49d49e12fc1bf8dc5ae3618a02e2` (three regression tests). It detects API Evangelist provenance disclosures, creates a dedicated `THIRD_PARTY_API_PROFILE` repository type and preserves ordinary first-party API product/SDK eligibility.
+- Ecosystem design and registry branch commits: `dd94116af0ce29dbca9b4754255e09cd96656a99` and `2316d1a0e5930905cf256f333e6c98d50de95b66`.
+- Initial register includes 8 source-audited/held/excluded records. README and selected license/manifests/config files were inspected. No source execution, dependency installation, build, runtime test or production credential use occurred.
+- Aimeos: conditional primary commerce candidate, but multiple `dev-master` dependencies and no root composer.lock at inspected path mean dependency reproducibility and test inventory are not cleared.
+- Paymenter: candidate for hosting subscription billing only; MIT declared, PHP 8.3/8.4 + Laravel 13 + MariaDB stack; Unit/Feature suites are configured but were not run.
+- Dokan: GPLv2-or-later WordPress/WooCommerce marketplace alternative, not to be co-selected with Aimeos for the same order domain; full license scope remains under review.
+- Twenty: CRM candidate with mostly AGPLv3 code, enterprise-marked commercial files and some MIT packages; file-level boundary review required.
+- n8n: held from commercial redistribution/hosted resale assumptions due Sustainable Use License and Enterprise-file restrictions; replace or obtain a scope-specific license decision.
+- `api-evangelist/octane`, `spod`, `polar-sh`: third-party API profiles and are explicitly excluded as executable products.
+- Latest verified discovery remains Run #30. Run #31 is **not yet verified**; it will be triggered by merging the classifier source/test changes and will refresh current-v2.2 coverage.
+- Production-ready integrations 0; independent actual revenue and net profit 0. Capability and source evidence do not establish earnings.
