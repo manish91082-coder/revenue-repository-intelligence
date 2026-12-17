@@ -4,8 +4,8 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #30 succeeded: 13,513 catalogue records, 6,494 raw-byte README hashes, 1,497 classifier v2.1 records and 1,327 current-version, README-verified candidate leads. All 46 regression tests passed; 33 query families / 132 search passes completed without errors. The next quality gate addresses third-party API profile false positives and continues the separate README hash/classification queues.**  
-Current checkpoint: `GRRI-PHASE-1-007.2`  
+Project status: **LIVE. Run #33 succeeded on classifier v2.2: 16,040 catalogue records, 5,923 raw-byte README hashes, 1,497 current-v2.2 README classifications and 1,464 README-verified relevance candidates. All 49 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 17 records (14 software/component candidates and 3 manually reviewed profile exclusions).**  
+Current checkpoint: `GRRI-PHASE-2-002`  
 Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
@@ -55,13 +55,13 @@ The long-term objective is to identify reusable, maintained, legally usable and 
 | Scanner implementation | Implemented and locally validated | Python standard library only |
 | Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
 | GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
-| Tests | PASS | 20 unit tests passed locally; workflow YAML and JSON configs parsed successfully |
-| Latest hosted scan | PASS — run #15 | 116 queries; 7,206 results; 3,542 unique repositories seen; 1,500 README analyses in the run |
+| Tests | PASS | Run #33: 49 GRRI scanner/classifier regression tests passed; candidate repository test suites have not been executed |
+| Latest hosted scan | PASS — run #33 | 132 search passes; 8,805 results; 4,722 unique repositories seen; 1,500 README analyses in the run |
 | GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
 | Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; preserved in Git history. |
 | Source/catalogue publication | **COMPLETE** | Full source tree, scanner, tests, workflow, taxonomy, research seed and generated exports are published on `main`. |
 | Hosted first scan | **COMPLETE** | Run #15 succeeded; [workflow result](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), catalogue commit `356de3ac`. |
-| Latest generated catalogue | **7,879 records** | 4,261 README SHA-256 verified; 3,498 pending; 120 unavailable. |
+| Latest generated catalogue | **16,040 records** | Run #33 v2.2: 5,923 SHA-256 verified; 9,940 pending; 177 unavailable; 1,464 current README-verified candidate leads. |
 | Independent revenue verification | **0 / 0** | Actual revenue and net profit remain unverified for every record. |
 
 ## 4. Fast execution model
@@ -168,6 +168,8 @@ See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONO
 | JSON | `data/reports/latest_summary.json` | Latest scan metrics | Machine-readable dashboard input |
 | Markdown | `data/reports/YYYY-MM-DD-summary.md` | Dated run report | Audit trail and progress history |
 | JSON | `data/state/scan_state.json` | Last successful run, counters, backlog | Restart and continuity checkpoint |
+| JSON | `data/ecosystem/repository_integration_registry.json` | Per-repository revenue pathway, proposed connections, license/dependency/test gates | Plug-in admission and ecosystem decision record |
+| Markdown | `docs/ECOSYSTEM_BLUEPRINT.md` | Bounded-context architecture and interoperability contract | Shared system design |
 | JSON | `seed/initial_candidates.json` | Starting leads | Explicitly separated from discovered/verified records |
 
 A database is intentionally not required for the first phase. Git is the durable, free, versioned store. If the registry grows beyond the practical limits of Git-based files, a database/object-store layer can be added in a separate, evidence-backed phase without breaking the JSONL schema.
@@ -227,7 +229,8 @@ Do not confuse gross merchandise value, payment volume, order value, subscribers
 
 ---
 
-**Current operational truth (2026-12-17):** the public repository, scanner and daily/manual Actions workflow are live on `main`. Run #15 completed successfully and committed catalogue head `356de3ac`. Its report contains 7,879 records, 4,261 full-byte README SHA-256 hashes, 3,498 pending README fetches and 120 unavailable README files. The first ranking-integrity correction now excludes explicit reference/resource/security types from the shortlist. A second audit found 1,008 legacy records with unknown repository type, including 555 that pass the old score threshold. The next patch requires an explicit software/infrastructure type for ranking and prioritizes unknown types for README reclassification. No record has independently verified revenue or net profit.
+**Current operational truth (2026-12-17):** Run #33 completed successfully with classifier `2.2-third-party-api-profile-gated`, 49 GRRI regression tests passed, 16,040 catalogue records, 1,464 current README-verified relevance leads and 3,924 metadata-qualified leads awaiting README verification. The raw-byte README hash queue is 9,940; 5,923 hashes are verified and 177 files are unavailable. The generated-data commit is [`32405ba986277615933cfb27ab5d2200b9f14a75`](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/32405ba986277615933cfb27ab5d2200b9f14a75). The ecosystem registry has 17 records (14 software/component candidates and three manually reviewed API-profile exclusions). No candidate repository has been executed or runtime-tested; no integration is production-ready; independently verified actual revenue and net profit are 0 / 0.
+
 
 ### Search coverage note
 
@@ -258,3 +261,10 @@ Architecture decisions: ERPNext vs Dolibarr are alternatives for the single fina
 ## Analytics and customer lifecycle layers
 
 Registry expanded with Apache Superset (read-only BI/reporting) and Listmonk (consent-based email acquisition/retention). The integration register now has 17 records. Superset's heavy test/runtime profile makes it a later-stage reporting layer; Listmonk requires AGPL and email-consent/deliverability controls. Neither has been installed or executed.
+
+## Current ecosystem references
+
+- [Revenue Ecosystem Blueprint](docs/ECOSYSTEM_BLUEPRINT.md)
+- [Repository Integration Registry](data/ecosystem/repository_integration_registry.json)
+- [Current Status](docs/STATUS.md)
+- [Project Continuity](docs/PROJECT_CONTINUITY.md)
