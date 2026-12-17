@@ -202,3 +202,11 @@ The canonical integration register now has **30 records**: 26 software/component
 - Local storage suite: **11/11 passed**. Full Run #34 artifact migration: **16,913/16,913 records preserved**, 1,484 exact shortlist members preserved, 5,783 README hashes, 10,951 pending, 179 unavailable, all repository-type counts and verification fields unchanged.
 - Dedicated PR workflow added: `.github/workflows/catalogue-storage-ci.yml`. It runs compile + all unit tests only and does not start the repository discovery scanner on pull requests.
 - **Not yet merged or hosted:** current `main` and its live catalogue remain unchanged; wait for the PR CI gate and first hosted sharded run before marking migration complete.
+
+
+## Sharded storage deployment checkpoint — 17 December 2026
+
+- PR [#8](https://github.com/manish91082-coder/revenue-repository-intelligence/pull/8) merged as `9054324f42f58bb202ce0dfffe1a5387edcf2980`.
+- PR CI Run #3 and main CI Run #4 each passed **62/62** tests (51 original scanner tests + 11 storage tests), with both Python compile checks successful.
+- First hosted migration is [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732). Its test step is successful; discovery is still in progress.
+- Do not advance the latest verified catalogue beyond Run #34 until Run #35's artifact and main commit are verified. Required: manifest schema, 128 shard checksums/counts, unique IDs, exact candidate shortlist, README accounting and storage metadata. After the first successful generation, retain it and Run #34 recoverability; a second consecutive sharded scan is still required.
