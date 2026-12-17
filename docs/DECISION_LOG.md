@@ -110,3 +110,12 @@
 - Search taxonomy expanded from 29 families / 116 requests to 33 families / 132 requests at one page per pass.
 - Added corresponding test assertion and updated README, architecture, execution plan and status. Run #19 is queued to execute this expanded plan.
 - Targeted GitHub metadata and README review identified three leads not present in the run-15 catalogue: `aimeos/aimeos-laravel` (MIT, 8,716 stars), `Paymenter/Paymenter` (MIT, 2,893 stars) and `getdokan/dokan` (license undeclared in GitHub metadata; review required). These remain leads until the expanded scan records them with raw README evidence.
+
+
+## 2026-12-17 — GRRI-PHASE-1-003 — queued scan checkout consistency
+
+- Run #18 passed regression tests and remains in the bounded public scan phase.
+- Run #19 was superseded while queued by a newer pending run in the workflow concurrency group. No job started and no scan output was lost.
+- Updated the workflow so each serialized scan checks out `main` only after acquiring its concurrency slot, not its potentially stale push-event SHA.
+- Workflow commit: `6b4023de70cfd05f91d19a09c37b2a7f8bc6c6fc`.
+- Run #20 is queued and will execute the 33-family / 132-pass taxonomy from current main. Its publication rebase still protects against concurrent documentation/data changes.

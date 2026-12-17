@@ -73,8 +73,9 @@ Hash accounting reconciles: 4,261 verified + 3,498 pending + 120 unavailable = 7
 1. Inspect run #18 completion, artifact and generated commit. Confirm type gate excludes unknown and superseded repositories, and confirm name-reuse counts.
 2. Confirm run #18 hash backlog and type-review backlog are reported separately and reconcile to the 7,879-record snapshot plus any new discoveries.
 3. Inspect run #19, which uses 33 families / 132 passes. Confirm newly surfaced Aimeos, Paymenter and Dokan leads are either found and catalogued or recorded as search misses; do not invent records.
-4. Update this file, `docs/STATUS.md`, `data/state/next_actions.json` and the latest report only from observed run output.
-5. Continue the prioritized README/type-review backlog. Expand pages-per-query only after accuracy, deduplication and rate-limit checks pass.
+4. Inspect run #20, which will run the 33-family / 132-pass taxonomy from current `main`; reconcile its run artifact and generated-data commit.
+5. Update this file, `docs/STATUS.md`, `data/state/next_actions.json` and the latest report only from observed run output.
+6. Continue the prioritized README/type-review backlog. Expand pages-per-query only after accuracy, deduplication and rate-limit checks pass.
 
 ## Recurring operation
 

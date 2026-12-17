@@ -2,7 +2,7 @@
 
 **As of:** 2026-12-17  
 **Checkpoint:** `GRRI-PHASE-1-003`  
-**Overall:** LIVE SCANNER; RUN #15 SUCCESSFUL; RUN #18 REGRESSION TESTS PASS / SCAN IN PROGRESS AT LAST CHECK; RUN #19 QUEUED ON EXPANDED TAXONOMY
+**Overall:** LIVE SCANNER; RUN #15 SUCCESSFUL; RUN #18 REGRESSION TESTS PASS / SCAN IN PROGRESS; RUN #19 SUPERSEDED WHILE QUEUED; RUN #20 QUEUED WITH LATEST-MAIN CHECKOUT
 
 | Area | Current state | Evidence |
 |---|---|---|
@@ -19,13 +19,14 @@
 | Unknown repository types | 1,008 | Run #15 artifact audit; 555 above old score threshold |
 | Run #16 | FAILED at tests | Hash-vs-type-review backlog accounting test assumptions |
 | Run #17 | FAILED at tests | Unique owner/name assertion contradicted immutable-ID rule |
-| Run #18 regression tests | PASS; scan in progress at last check | [Run 49960177212](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212) |
-| Run #19 | QUEUED | [Run 49960594103](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960594103) |
+| Run #18 regression tests | PASS; scan in progress | [Run 49960177212](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212) |
+| Run #19 | CANCELLED BEFORE START | Replaced in the single pending concurrency slot; no jobs ran |
+| Run #20 | QUEUED | [Run 49960847131](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960847131); latest-main checkout safeguard |
 | Revenue / net profit independently verified | 0 / 0 | All financial flags remain false |
 | Targeted commercial leads | Aimeos, Paymenter, Dokan reviewed; catalogue confirmation pending | GitHub metadata and README review |
 
 ## Immediate next actions
 
 1. Validate run #18 generated data and type-reclassification metrics.
-2. Validate run #19 expanded discovery and confirm the new candidate families.
+2. Validate run #20 expanded discovery and confirm the new candidate families.
 3. Reconcile outputs and then continue README/type-review queue processing.
