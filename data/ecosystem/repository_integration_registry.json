@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "project": "github-revenue-repository-intelligence",
+  "checkpoint": "GRRI-PHASE-2-001",
+  "updated_at": "2026-12-17",
+  "purpose": "Machine-readable integration and revenue-pathway register. A catalogue candidate is not automatically a selected, safe, licensed or production-ready component.",
+  "promotion_states": [
+    "DISCOVERED",
+    "README_VERIFIED",
+    "STATIC_AUDIT_COMPLETE",
+    "LICENSE_CLEARED",
+    "DEPENDENCY_REPRODUCIBLE",
+    "ISOLATED_TESTED",
+    "CONTRACT_TESTED",
+    "ECONOMICALLY_VALIDATED",
+    "PRODUCTION_APPROVED",
+    "LIVE_RECONCILED"
+  ],
+  "global_rules": {
+    "discovered_code_execution": "PROHIBITED_DURING_DISCOVERY_AND_STATIC_AUDIT",
+    "production_secrets": "NEVER_IN_TESTS_OR_RESEARCH",
+    "revenue_evidence": "Provider-authoritative settlement plus ledger/bank reconciliation; self-reported claims are not proof",
+    "current_production_ready_integrations": 0,
+    "current_independently_verified_revenue": 0,
+    "current_independently_verified_net_profit": 0
+  },
+  "repositories": [
+    {
+      "full_name": "aimeos/aimeos-laravel",
+      "role": "COMMERCE_AND_MARKETPLACE_CORE",
+      "decision": "CONDITIONAL_PRIMARY_CANDIDATE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "Marketplace implementation fees",
+        "Merchant SaaS subscription after a service is operated",
+        "Transaction commission when legally and commercially supported",
+        "Product margin through a real catalog and fulfillment operation"
+      ],
+      "proposed_connections": [
+        "CRM -> customer/vendor onboarding",
+        "Aimeos -> product/catalog/cart/order APIs",
+        "Payment adapter -> payment attempt and provider events",
+        "ERP/fulfilment -> inventory, vendor allocation and delivery",
+        "Revenue ledger -> order, refund, commission and settlement reconciliation"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/aimeos/aimeos-laravel/blob/master/README.md",
+        "readme_blob_sha": "3becd5257d00bd90e227fbfde0c25675d116277c",
+        "license_url": "https://github.com/aimeos/aimeos-laravel/blob/master/LICENSE",
+        "license_blob_sha": "e7a2cd47302eb96e8237afcd9f62ec2a84b6069d",
+        "manifest_url": "https://github.com/aimeos/aimeos-laravel/blob/master/composer.json",
+        "manifest_blob_sha": "c67d425e930bf3c8f327fa8c2154cb816d4eb03d",
+        "license_declared": "MIT",
+        "requirements_observed": "Laravel ^10.0 || ^11.0 || ^12.0 || ^13.0; Composer runtime API ^2.1",
+        "feature_claims": "README describes multi-vendor, multi-channel, multi-warehouse, subscription, REST/GraphQL and multiple payment gateway capabilities. Claims not independently tested."
+      },
+      "risks": [
+        "composer.json references multiple Aimeos dependencies at dev-master",
+        "composer.lock not found at inspected repository path",
+        "Test/CI workflow and complete test inventory not reviewed",
+        "Required India payment rails, refund, payout and settlement behavior not tested",
+        "MIT on this repository does not clear every dependency or asset"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE and composer.json inspected",
+        "test_suite": "Not established in this pass",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "DEPENDENCY_REPRODUCIBLE_AND_TEST_INVENTORY",
+      "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
+      "integration_priority": 1
+    },
+    {
+      "full_name": "Paymenter/Paymenter",
+      "role": "HOSTING_SUBSCRIPTION_BILLING",
+      "decision": "SPECIALIZED_CANDIDATE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "Monthly hosting subscriptions",
+        "Provisioned software service subscriptions",
+        "Managed hosting setup and support fees"
+      ],
+      "proposed_connections": [
+        "CRM -> account and customer identity",
+        "Offer catalogue -> hosting plan and add-ons",
+        "Paymenter -> invoice/subscription/customer portal",
+        "Provisioning adapter -> service create/suspend/renew",
+        "Payment adapter -> provider status",
+        "Revenue ledger -> settlement, refund and fee reconciliation"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/Paymenter/Paymenter/blob/master/README.md",
+        "readme_blob_sha": "7e203a71e7a1b8e8edd2c04e3557939218f4397d",
+        "license_url": "https://github.com/Paymenter/Paymenter/blob/master/LICENSE",
+        "license_blob_sha": "4a823329061790c387f0dfe41cefd39e232bf94b",
+        "composer_url": "https://github.com/Paymenter/Paymenter/blob/master/composer.json",
+        "composer_blob_sha": "2ce1fa56ce4af0d1886da024004279e2d0ea3aa4",
+        "phpunit_url": "https://github.com/Paymenter/Paymenter/blob/master/phpunit.xml",
+        "phpunit_blob_sha": "1ef57d7a3c082bec873ff5db6e0beef19e3b0c61",
+        "package_url": "https://github.com/Paymenter/Paymenter/blob/master/package.json",
+        "package_blob_sha": "0bc31ff866687bfa747d2ce3d9c485a5d6ddc15d",
+        "license_declared": "MIT",
+        "runtime_observed": "PHP ^8.3 || ^8.4; Laravel ^13.0; MariaDB/PDO MySQL and listed PHP extensions",
+        "test_inventory": "phpunit.xml defines Unit and Feature suites; test environment config uses MariaDB. Tests not executed."
+      },
+      "risks": [
+        "Purpose is hosting-company billing, not a general e-commerce marketplace",
+        "Actual provider integrations, webhook signature/idempotency, refunds and settlement handling not source-audited",
+        "Runtime infrastructure and MariaDB operations required",
+        "PHP 8.3+ and Laravel 13 narrow deployment compatibility",
+        "MIT does not remove dependency, security or operational obligations"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE, composer.json, package.json and phpunit.xml inspected",
+        "test_suite": "Unit and Feature suites configured",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "PAYMENT_ADAPTER_AND_PROVISIONING_SOURCE_AUDIT",
+      "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
+      "integration_priority": 2
+    },
+    {
+      "full_name": "getdokan/dokan",
+      "role": "WORDPRESS_WOOCOMMERCE_MARKETPLACE_ALTERNATIVE",
+      "decision": "ALTERNATIVE_CANDIDATE_NOT_COSELECTED_WITH_AIMEOS",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "Marketplace transaction commission",
+        "Merchant subscription or paid extension revenue where separate commercial rights exist",
+        "Marketplace implementation and support service"
+      ],
+      "proposed_connections": [
+        "WordPress/WooCommerce -> storefront and product/order master",
+        "Dokan -> vendor onboarding and vendor workflows",
+        "Payment adapter -> WooCommerce-compatible payment events",
+        "Fulfilment -> order delivery and returns",
+        "Ledger -> vendor commission and settlement reconciliation"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/getdokan/dokan/blob/develop/README.md",
+        "readme_blob_sha": "c42ca557b058aaa8700b77d482e339d13cd17a8a",
+        "wordpress_readme_url": "https://github.com/getdokan/dokan/blob/develop/readme.txt",
+        "wordpress_readme_blob_sha": "caf25339a583516f4bdd0e85a24d5ceb1ae157fd",
+        "plugin_entrypoint_url": "https://github.com/getdokan/dokan/blob/develop/dokan.php",
+        "plugin_entrypoint_blob_sha": "50378914380aa9c83343fe0a7f31ed8644650060",
+        "license_declared": "GPLv2 or later in WordPress plugin readme and plugin header; root LICENSE path was not found",
+        "runtime_observed": "Requires WordPress and WooCommerce; readme states WordPress 7.0+, WooCommerce 8.5.0+, PHP 7.4+; development instructions require Node 20+ and Composer",
+        "version_observed": "WordPress readme stable tag 5.3.9"
+      },
+      "risks": [
+        "No root LICENSE file found at inspected path; review complete distributed file set and applicable GPL scope",
+        "Requires WordPress and WooCommerce; keep plugin and WooCommerce compatibility current",
+        "Dokan commercial PRO add-ons are separate products and rights are not included by this source repository",
+        "README scale/install statements are self-reported and not independent revenue evidence",
+        "Duplicates Aimeos marketplace role; choose one platform for first vertical slice"
+      ],
+      "test_evidence": {
+        "static": "README, readme.txt and plugin entrypoint inspected",
+        "test_suite": "README lists tests directories but test workflow not inspected",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "LICENSE_SCOPE_AND_WOOCOMMERCE_COMPATIBILITY_AUDIT",
+      "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
+      "integration_priority": 3
+    },
+    {
+      "full_name": "twentyhq/twenty",
+      "role": "CRM_AND_CUSTOMER_RELATIONSHIP",
+      "decision": "CONDITIONAL_CRM_CANDIDATE",
+      "status": "LICENSE_BOUNDARY_REVIEW_REQUIRED",
+      "revenue_pathways": [
+        "CRM setup and migration services",
+        "Sales pipeline and renewal automation",
+        "Managed CRM operations/support retainer"
+      ],
+      "proposed_connections": [
+        "Lead capture -> CRM people, companies and opportunities",
+        "CRM -> offer/quote/order references",
+        "Workflow adapter -> follow-up, reminders and fulfilment tasks",
+        "Ledger/analytics -> conversion and retention metrics"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/twentyhq/twenty/blob/main/README.md",
+        "readme_blob_sha": "605057a02b589219b746a371f9f88107feac2658",
+        "license_url": "https://github.com/twentyhq/twenty/blob/main/LICENSE",
+        "license_blob_sha": "7f79939e3b656404b49a480db698955b93c7cf37",
+        "license_declared": "Most project files AGPLv3; certain @license Enterprise files commercially licensed; specified SDK/toolkit and apps MIT; explicit application exception for independent apps using published APIs/webhooks without modifying Twenty"
+      },
+      "risks": [
+        "AGPLv3 network copyleft applies to the core under relevant conditions",
+        "Enterprise-marked files require separate commercial license",
+        "File/package-level license mapping required before bundling or modifying",
+        "Data protection, multi-tenant boundaries and backup/recovery not yet reviewed"
+      ],
+      "test_evidence": {
+        "static": "README and root LICENSE inspected",
+        "test_suite": "Not reviewed in this pass",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "FILE_LEVEL_LICENSE_AND_API_BOUNDARY_REVIEW",
+      "catalogue_shortlist_state": "CATALOGUE_MEMBERSHIP_AND_CURRENT_CLASSIFICATION_NOT_YET_RECONFIRMED",
+      "integration_priority": 4
+    },
+    {
+      "full_name": "n8n-io/n8n",
+      "role": "WORKFLOW_ORCHESTRATION",
+      "decision": "HOLD_FOR_COMMERCIAL_USE_LICENSE",
+      "status": "LICENSE_RESTRICTED",
+      "revenue_pathways": [
+        "Internal business process automation may reduce delivery cost; customer-facing hosted workflow service is not approved by this review"
+      ],
+      "proposed_connections": [
+        "Potential internal adapter between CRM, commerce, billing and fulfilment only after license decision",
+        "Do not expose n8n as a paid hosted service or redistribute it under the current assumptions"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/n8n-io/n8n/blob/master/README.md",
+        "readme_blob_sha": "2d2053d58750e70ca43f946ab75a6ec5d532f87c",
+        "license_url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+        "license_blob_sha": "f85f59baa906530c26cee26e0c9ddd6bd5f86dbd",
+        "enterprise_license_url": "https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md",
+        "enterprise_license_blob_sha": "b47966a6c05809c90723aa4beaf47cbbd34fac1b",
+        "package_url": "https://github.com/n8n-io/n8n/blob/master/package.json",
+        "package_blob_sha": "0f5999fba8943b0b3fee24508e94e0c0ac4dced0",
+        "license_declared": "Sustainable Use License for most code; Enterprise License applies to .ee. files and directories"
+      },
+      "risks": [
+        "Sustainable Use License restricts use to internal business purposes or non-commercial/personal use",
+        "Distribution or provision to others is restricted; customer-facing hosted/commercial use requires scope-specific license review",
+        "Enterprise components require valid Enterprise license for production",
+        "Current manifest requires Node >=26 and pnpm >=12.4.2"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE.md, LICENSE_EE.md and package.json inspected",
+        "test_suite": "Not reviewed in this pass",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "COMMERCIAL_LICENSE_DECISION_OR_REPLACE_WITH_COMPATIBLE_ORCHESTRATOR",
+      "catalogue_shortlist_state": "CATALOGUE_MEMBERSHIP_AND_CURRENT_CLASSIFICATION_NOT_YET_RECONFIRMED",
+      "integration_priority": 5
+    },
+    {
+      "full_name": "api-evangelist/octane",
+      "role": "THIRD_PARTY_API_PROFILE_REFERENCE_ONLY",
+      "decision": "EXCLUDE_FROM_PRODUCT_AND_INTEGRATION_SHORTLIST",
+      "status": "CONFIRMED_THIRD_PARTY_PROFILE",
+      "evidence": {
+        "readme_url": "https://github.com/api-evangelist/octane/blob/main/README.md",
+        "readme_blob_sha": "5de1e137bc39a7df012b46b1ebf4c5da9b5120e8",
+        "provenance": "README explicitly says 'This is not our API', calls itself an independent third-party profile and states the profile owner does not operate, host, resell or support the API."
+      },
+      "risks": [
+        "README repeats capabilities of the upstream API and can mislead revenue relevance classifiers",
+        "Contains no software according to its provenance notice"
+      ],
+      "test_evidence": {
+        "static": "README provenance block inspected",
+        "runtime_tests_executed": false
+      },
+      "next_gate": "EXCLUDED_BY_CLASSIFIER_V2_2"
+    },
+    {
+      "full_name": "api-evangelist/spod",
+      "role": "THIRD_PARTY_API_PROFILE_REFERENCE_ONLY",
+      "decision": "EXCLUDE_FROM_PRODUCT_AND_INTEGRATION_SHORTLIST",
+      "status": "CONFIRMED_THIRD_PARTY_PROFILE",
+      "evidence": {
+        "readme_url": "https://github.com/api-evangelist/spod/blob/main/README.md",
+        "readme_blob_sha": "61fd5d8f3b7ddd0fc3543ee207e8ad898cd2cc62",
+        "provenance": "README contains the same API-EVANGELIST-PROVENANCE block and says it is not the API operator."
+      },
+      "risks": [
+        "Description and monetization features belong to the profiled upstream API, not this repository."
+      ],
+      "test_evidence": {
+        "static": "README provenance block inspected",
+        "runtime_tests_executed": false
+      },
+      "next_gate": "EXCLUDED_BY_CLASSIFIER_V2_2"
+    },
+    {
+      "full_name": "api-evangelist/polar-sh",
+      "role": "THIRD_PARTY_API_PROFILE_REFERENCE_ONLY",
+      "decision": "EXCLUDE_FROM_PRODUCT_AND_INTEGRATION_SHORTLIST",
+      "status": "CONFIRMED_THIRD_PARTY_PROFILE",
+      "evidence": {
+        "readme_url": "https://github.com/api-evangelist/polar-sh/blob/main/README.md",
+        "readme_blob_sha": "6bc953370d64a66b02001ed468e2ab73d1111446",
+        "provenance": "README contains the same API-EVANGELIST-PROVENANCE block and says it is not the API operator."
+      },
+      "risks": [
+        "Description and monetization features belong to the profiled upstream API, not this repository."
+      ],
+      "test_evidence": {
+        "static": "README provenance block inspected",
+        "runtime_tests_executed": false
+      },
+      "next_gate": "EXCLUDED_BY_CLASSIFIER_V2_2"
+    }
+  ],
+  "pending_discovery_targets": [
+    {
+      "capability": "Open-source orchestrator with permissive commercial license",
+      "reason": "n8n license is unsuitable for assumed hosted resale; discover first-party OSS alternatives and inspect full licenses"
+    },
+    {
+      "capability": "India-compatible payment gateway adapter",
+      "reason": "Inspect payment rails, merchant eligibility, refunds, webhooks, settlement reports and fees from first-party providers"
+    },
+    {
+      "capability": "ERP, inventory and fulfilment",
+      "reason": "Needed for order delivery and contribution margin; source audit not started"
+    },
+    {
+      "capability": "Customer support and retention",
+      "reason": "Needed for service quality and renewals; source audit not started"
+    },
+    {
+      "capability": "Analytics and event collection",
+      "reason": "Needed to measure conversion, revenue attribution, retention and funnel economics"
+    }
+  ],
+  "audit_limits": {
+    "source_execution_performed": false,
+    "repository_tests_executed": false,
+    "dependency_installation_performed": false,
+    "full_source_review_performed": false,
+    "current_catalogue_readme_sha256_written": false,
+    "all_license_and_dependency_rights_cleared": false,
+    "production_approval_granted": false
+  },
+  "latest_discovery_snapshot": {
+    "scan_run_number": 31,
+    "workflow_run_id": 50011977033,
+    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50011977033",
+    "head_sha": "ee58f3d028a62bf967d495ab05c98f40c8dc20d2",
+    "generated_data_commit": "27ebaff24be3bb67fb91aa80d5e8a03a7885d0cc",
+    "artifact_id": 17097625666,
+    "artifact_name": "revenue-repository-catalog-31",
+    "artifact_sha256": "2c58a7013f9f56168a1f1c48251e2cc9c58c452a53296437fb585a53a50c1b6c",
+    "generated_at": "2026-12-17T08:37:53Z",
+    "workflow_completed_at": "2026-12-17T08:51:04Z",
+    "workflow_conclusion": "SUCCESS",
+    "regression_tests_passed": 46,
+    "query_families": 33,
+    "search_passes": 132,
+    "search_results_received": 8806,
+    "unique_repositories_seen": 4662,
+    "readmes_analyzed_this_run": 1500,
+    "catalog_records": 14780,
+    "readme_hash_verified": 6245,
+    "readme_hash_backlog": 8361,
+    "readme_unavailable": 174,
+    "current_classifier_version": "2.1-badge-and-readme-integrity-gated",
+    "current_classifier_readmes": 2917,
+    "classification_refresh_backlog": 3328,
+    "current_verified_candidate_leads": 2484,
+    "metadata_candidate_leads_pending_readme": 3041,
+    "actual_revenue_verified": 0,
+    "net_profit_verified": 0,
+    "note": "Run 31 predates the v2.2 classifier patch; Run 32 or later must verify the new profile filter."
+  }
+}
