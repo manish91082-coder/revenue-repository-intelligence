@@ -98,9 +98,19 @@
     {
       "id": "GRRI-PHASE-2B-022-CATALOG-SHARDING",
       "action": "Implement deterministic 128-shard JSONL catalogue with a checksummed manifest, migration fallback, atomic publication and record-for-record equivalence tests; address the 50.92 MB GitHub large-file warning.",
-      "status": "HIGH_PRIORITY_BEFORE_NEXT_MATERIAL_CATALOG_GROWTH",
+      "status": "IMPLEMENTATION_STAGED_BRANCH_LOCAL_VALIDATION_PASS_CI_PENDING",
       "source_run": 34,
-      "observed_jsonl_size_mb": 50.92
+      "observed_jsonl_size_mb": 50.92,
+      "branch": "grri/phase-2-catalogue-sharding",
+      "module": "src/catalogue_storage.py",
+      "storage_tests": 11,
+      "local_storage_tests": "PASS_11_OF_11",
+      "run34_baseline_migration": "PASS_16913_OF_16913_RECORDS",
+      "shortlist_equivalence": 1484,
+      "added_pr_ci_workflow": ".github/workflows/catalogue-storage-ci.yml",
+      "hosted_scan_complete": false,
+      "main_migrated": false,
+      "next_gate": "PR_CI_PASS_THEN_MERGE_THEN_VERIFY_FIRST_HOSTED_SHARDED_SCAN"
     },
     {
       "id": "GRRI-PHASE-2B-013-STATIC-AUDIT",
