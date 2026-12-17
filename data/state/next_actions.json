@@ -209,14 +209,15 @@
       "n8n-io/n8n": "HOLD_FOR_COMMERCIAL_USE_LICENSE; investigate compatible alternative",
       "api-evangelist/* profiles": "EXCLUDE_FROM_PRODUCT_INTEGRATION"
     },
-    "registry_records": 28,
+    "registry_records": 30,
     "component_candidates": 14,
     "manual_profile_exclusions": 3,
     "latest_scan_artifact_id": 17113375543,
     "latest_generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
-    "software_component_candidates": 24,
+    "software_component_candidates": 26,
     "workflow_template_asset_records": 1,
-    "profile_exclusions": 3
+    "profile_exclusions": 3,
+    "reference_only_paymenter_gateways": 2
   },
   "repository_audit_expansion": {
     "updated_at": "2026-12-17",
@@ -278,8 +279,8 @@
     "metadata_pending_count": 2,
     "machine_file": "data/ecosystem/repository_audit_intake.json",
     "human_file": "docs/AUDIT_INTAKE_QUEUE.md",
-    "registry_count": 28,
-    "software_component_candidates": 24,
+    "registry_count": 30,
+    "software_component_candidates": 26,
     "template_asset_records": 1,
     "profile_exclusions": 3,
     "priority_0": "recurso-dev/recurso",
@@ -298,7 +299,8 @@
       "added": "Paymenter/Paymenter",
       "asset_only": "Redsf/n8n-workflows"
     },
-    "note": "Exact Run #34 raw-artifact predicate recomputed and intake refreshed. Aimeos and Dokan remain metadata-only. Paymenter passes v2.3 and is a specialist hosting-billing candidate; Redsf is asset-only."
+    "note": "Exact Run #34 raw-artifact predicate recomputed and intake refreshed. Aimeos and Dokan remain metadata-only. Paymenter passes v2.3 and is a specialist hosting-billing candidate; Redsf is asset-only.",
+    "reference_only_paymenter_gateways": 2
   },
   "historical_classifier_v2_3_validation": {
     "run_number": 34,
