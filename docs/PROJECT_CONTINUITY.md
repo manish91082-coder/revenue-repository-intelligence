@@ -187,3 +187,8 @@ Every repository must record immutable source revision, README and license prove
 - Decision: both are **reference-only / rebuild required**. Do not deploy unchanged.
 - Hardened acceptance specification created: [INDIA_GATEWAY_ADAPTER_SPEC.md](INDIA_GATEWAY_ADAPTER_SPEC.md). It defines secure secrets, webhook inbox, amount/currency validation, monotonic state, refund operation idempotency, settlement and provisioning controls.
 - No candidate code, dependencies or tests executed; no merchant credentials used.
+
+
+## Integration registry reconciliation
+
+The canonical integration register now has **30 records**: 26 software/component or integration-reference rows (including 2 Paymenter India gateway adapters held as reference-only), one workflow-template asset, and three API-profile exclusions. This does not change the independently recomputed Run #34 catalogue shortlist (1,484) or its 14-row curated software audit cohort.
