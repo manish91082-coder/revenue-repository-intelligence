@@ -865,8 +865,8 @@
     {
       "full_name": "recurso-dev/recurso",
       "role": "INDIA_FIRST_SAAS_BILLING_USAGE_METERING_AND_LEDGER_CORE",
-      "decision": "PRIORITY_1_CONDITIONAL_BILLING_CORE",
-      "status": "STATIC_AUDIT_SUBSTANTIAL_WITH_ACCOUNTING_AND_STATUTORY_GATES",
+      "decision": "P0_CONDITIONAL_INDIA_BILLING_CORE_HOLD_FOR_P1_STATUTORY_AND_MONEY_INTEGRITY_GATES",
+      "status": "STATIC_AUDIT_EXPANDED_P1_GATES_OPEN",
       "revenue_pathways": [
         "Billing migration/setup and integration service",
         "Usage/subscription billing implementation",
@@ -897,17 +897,38 @@
         "residency_doc_blob_sha": "be6021a18649f2910c5a2cd485a8e2ecd6b009ad",
         "residency_guard_test_blob_sha": "6b1c8aba6ddcef44c4370c09b5d7ce3172305cc9",
         "webhook_source_blob_sha": "a796a54d49eda8718e47e9b3e0c7276a306c7cbb",
-        "license_declared": "MIT"
+        "license_declared": "MIT",
+        "current_source_revision": "f3eb050ff6d811031708d1da632dd631b9ade37b",
+        "currency_source_blob_sha": "2f4c85adbd86749bc13eff99a86b7f64b1c87a45",
+        "invoice_domain_blob_sha": "22a1d85236deffa733421152018849d7b7464d5d",
+        "ledger_domain_blob_sha": "5912b4306693e5dac90f74cbb4501e3c6c3b316b",
+        "ledger_service_blob_sha": "e86b408fee1ba20596a1627a584972c31509ca1e",
+        "adr010_blob_sha": "44b78583404f41d1b37c58fdca965e69e36c24f8",
+        "gstr1_service_blob_sha": "4981ce76f172544d5426c5c42ba718fc2b49a6c7",
+        "gstr1_mapper_blob_sha": "845a609e5b64ba99187d7a317ad5be9e29f65716",
+        "gstr1_domain_blob_sha": "a85331629ff60c2e28c54455ced0f7556b6c0989",
+        "gstr1_test_blob_sha": "466e3502a367b3634e0d8ca4595296b85f852d75",
+        "invoice_repository_blob_sha": "3bdefca264f48f9d47956b75cad7a340cf748a21",
+        "nic_adapter_blob_sha": "4816526d2bc765e1d3da26954441be0f54b934d5",
+        "einvoice_service_blob_sha": "fbcb9c92d7bbfd6e9fe9db5d4b139626c2afad7f",
+        "einvoice_test_blob_sha": "f90c91fe063f1c696144b20da4a206e416f05a07",
+        "stripe_webhook_blob_sha": "45bca2bac9ceaee53e98ccfd5d2f793f2f904656",
+        "razorpay_webhook_blob_sha": "ef423eaba473f71e7ff3a877bc108c2d50072692",
+        "inbound_webhook_repository_blob_sha": "99adcaa1285865b46ff6b1ee20425f33eb28ac7b",
+        "webhook_dedup_tests_blob_sha": "2479ab1d998b308b7dff68b9aa859711ca88f822",
+        "gstr1_export_does_not_filter_currency": true
       },
       "risks": [
-        "GSTR-3B ITC values are zero because purchase-side data is not modeled",
-        "GSTR-1 v1 omits CDNUR unregistered credit notes; omission is surfaced",
-        "GSTN Returns Offline Tool/schema validation and CA sign-off not evidenced",
-        "RESIDENCY_MODE=self_hosted selected egress guards and unit tests exist; external network-level verification not run",
-        "single-functional-currency design and KWD/3-decimal recognition test coverage require review",
-        "NIC CancelIRN identified in source evidence as partial/soft no-op",
-        "ledger-invariant CI configured but candidate test suite has not been executed by this audit",
-        "README MRR claim self-reported only"
+        "GSTR-1/GSTR-3B government export does not enforce/filter INR even though it maps minor units with /100; non-INR documents require conversion or exclusion.",
+        "GSTR-1 v1 omits CDNUR unregistered credit/debit notes; GSTR1 tests explicitly assert the omission.",
+        "GSTR-3B ITC remains zero because purchase-side source data is not modeled.",
+        "NICAdapter.CancelIRN is currently a no-op returning nil; EInvoiceService then marks the local invoice CANCELLED without IRP confirmation.",
+        "Single-functional-currency GL is documented but not enforced; RecordInvoice posts invoice.Total directly and code-keyed accounts can mix minor units.",
+        "Webhook dedup is non-atomic check-then-mark; concurrent duplicate events may repeat dunning/notification side effects; Razorpay event ID header is outside signed body.",
+        "E-invoice cancel cutoff uses invoice.CreatedAt rather than IRP AckDate.",
+        "GSTN current schema/Returns Offline Tool acceptance and CA sign-off are not evidenced.",
+        "Self-host egress code guards and unit tests exist; network-level egress proof not run.",
+        "README revenue/MRR statement remains self-reported; no independent cash evidence."
       ],
       "test_evidence": {
         "static": "README, MIT license, Go manifests, CI, ledger test, GSTR-1/3B source/mappers/tests/routes, residency docs/tests and webhook source inspected",
@@ -915,8 +936,144 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "INDEPENDENT_CA_GSTN_SCHEMA_EGRESS_CURRENCY_AND_SECURITY_REVIEW",
-      "integration_priority": 1
+      "next_gate": "CLOSE_P1_GST_CURRENCY_CDNUR_ITC_NIC_CANCELIRN_AND_FUNCTIONAL_CURRENCY; THEN ATOMIC_WEBHOOK_AND_RESIDENCY_TESTS; THEN CA_GSTN_VALIDATION",
+      "integration_priority": 1,
+      "phase_2b_004": {
+        "status": "STATIC_AUDIT_EXPANDED_P1_GATES_OPEN",
+        "source_revision": "f3eb050ff6d811031708d1da632dd631b9ade37b",
+        "source_last_commit_at": "2026-12-02T03:15:38Z",
+        "repo_last_pushed_at": "2026-12-11T00:00:00Z",
+        "source_license": "MIT",
+        "source_runtime_tests_executed": false,
+        "ci_configured_not_audited_as_run": true,
+        "full_report": "docs/RECURSO_PHASE_2B_004_AUDIT.md",
+        "findings": {
+          "P1": [
+            {
+              "id": "RECURSO-GST-INR-RETURN-CURRENCY",
+              "area": "GSTR-1/GSTR-3B",
+              "finding": "GetGSTR1Invoices does not select/filter invoice currency; government mapper converts raw minor units using /100 and model has no currency. Non-INR invoices in scope can be mislabeled as INR. The general GSTR export path must explicitly enforce INR or convert with auditable FX evidence.",
+              "evidence": [
+                "internal/adapter/db/invoice_repository.go@3bdefca264f48f9d47956b75cad7a340cf748a21",
+                "internal/service/gstr1_gov.go@845a609e5b64ba99187d7a317ad5be9e29f65716",
+                "internal/core/domain/invoice.go@22a1d85236deffa733421152018849d7b7464d5d"
+              ]
+            },
+            {
+              "id": "RECURSO-GSTR1-CDNUR-MISSING",
+              "area": "GSTR-1",
+              "finding": "GSTR-1 v1 explicitly skips unregistered-recipient credit notes (CDNUR); output model/mapper has no CDNUR. Official GST Portal describes Table 9B for unregistered credit/debit notes and refund vouchers.",
+              "evidence": [
+                "internal/service/gstr1.go@4981ce76f172544d5426c5c42ba718fc2b49a6c7",
+                "internal/core/domain/gstr1.go@a85331629ff60c2e28c54455ced0f7556b6c0989",
+                "internal/service/gstr1_gov.go@845a609e5b64ba99187d7a317ad5be9e29f65716",
+                "internal/service/gstr1_test.go@466e3502a367b3634e0d8ca4595296b85f852d75"
+              ]
+            },
+            {
+              "id": "RECURSO-GSTR3B-ITC-PLACEHOLDER",
+              "area": "GSTR-3B",
+              "finding": "Government mapper emits zero ITC net values because purchase-side input-credit data is not modelled. Current tests lock the zero schema but do not make it a complete return computation.",
+              "evidence": [
+                "internal/service/gstr3b.go@69e671aca4b03c9f9100ef84f7e1f1165867c5c2",
+                "internal/service/gstr3b_gov.go@ad57fd790bed5eef8bbe880583b778830d911fb0",
+                "internal/service/gstr3b_test.go@3441f01687f4f373d62b3a5c24255e05cfb3e421"
+              ]
+            },
+            {
+              "id": "RECURSO-NIC-CANCELIRN-NOOP",
+              "area": "E-invoice cancellation",
+              "finding": "NICAdapter.CancelIRN only logs and returns nil. EInvoiceService treats nil as remote success and persists local EInvoiceStatus=CANCELLED. It can falsely represent an active IRN as cancelled at IRP.",
+              "evidence": [
+                "internal/adapter/gsp/nic.go@4816526d2bc765e1d3da26954441be0f54b934d5",
+                "internal/service/einvoice.go@fbcb9c92d7bbfd6e9fe9db5d4b139626c2afad7f",
+                "internal/service/einvoice_test.go@f90c91fe063f1c696144b20da4a206e416f05a07"
+              ]
+            },
+            {
+              "id": "RECURSO-LEDGER-FUNCTIONAL-CURRENCY-UNENFORCED",
+              "area": "Ledger / multi-currency",
+              "finding": "ADR-010 documents single-functional-currency books but explicitly says the guard is not implemented. RecordInvoice posts invoice.Total directly; ledger account identity is tenant/entity+code and ledger transactions have no currency field. Cross-currency minor units can mix while debit/credit equality still passes.",
+              "evidence": [
+                "docs/decisions/ADR-010-multi-currency-general-ledger.md@44b78583404f41d1b37c58fdca965e69e36c24f8",
+                "internal/service/ledger.go@e86b408fee1ba20596a1627a584972c31509ca1e",
+                "internal/core/domain/ledger.go@5912b4306693e5dac90f74cbb4501e3c6c3b316b",
+                "internal/core/domain/invoice.go@22a1d85236deffa733421152018849d7b7464d5d"
+              ]
+            }
+          ],
+          "P2": [
+            {
+              "id": "RECURSO-WEBHOOK-ATOMIC-DEDUPE",
+              "area": "Inbound webhook idempotency",
+              "finding": "WasProcessed SELECT and MarkProcessed INSERT occur around handler side effects, not as an atomic claim. Concurrent duplicate Stripe events can both run failure dunning/notification side effects. Razorpay event ID header is outside the signed body; body-hash fallback only covers the missing-header case.",
+              "evidence": [
+                "internal/adapter/handler/webhook.go",
+                "internal/adapter/db/inbound_webhook_repository.go@99adcaa1285865b46ff6b1ee20425f33eb28ac7b",
+                "internal/adapter/handler/webhook_stripe.go@45bca2bac9ceaee53e98ccfd5d2f793f2f904656",
+                "internal/adapter/handler/webhook_razorpay.go@ef423eaba473f71e7ff3a877bc108c2d50072692",
+                "internal/adapter/handler/webhook_dedup_test.go@2479ab1d998b308b7dff68b9aa859711ca88f822"
+              ]
+            },
+            {
+              "id": "RECURSO-EINVOICE-CANCEL-TIME-BASE",
+              "area": "E-invoice cancellation window",
+              "finding": "CancelEInvoice checks 24h from invoice.CreatedAt although IRP AckDate is available; delayed IRN generation can cause premature refusal. GSTN specifies the 24-hour window from reporting to IRP.",
+              "evidence": [
+                "internal/service/einvoice.go@fbcb9c92d7bbfd6e9fe9db5d4b139626c2afad7f",
+                "internal/core/domain/invoice.go@22a1d85236deffa733421152018849d7b7464d5d"
+              ]
+            },
+            {
+              "id": "RECURSO-GST-OFFLINE-CA-VALIDATION",
+              "area": "GSTN return validation",
+              "finding": "Mapper code comments state current GSTN schema/Returns Offline Tool validation is the objective format gate. Local golden JSON tests are not official schema acceptance or CA sign-off.",
+              "evidence": [
+                "internal/service/gstr1_gov.go@845a609e5b64ba99187d7a317ad5be9e29f65716",
+                "internal/service/gstr3b_gov.go@ad57fd790bed5eef8bbe880583b778830d911fb0",
+                "internal/service/gstr3b_test.go@3441f01687f4f373d62b3a5c24255e05cfb3e421"
+              ]
+            },
+            {
+              "id": "RECURSO-SELFHOST-EGRESS-PROOF",
+              "area": "Data residency",
+              "finding": "Self-hosted mode has documented code guards and focused unit tests, but no network-level egress test was run by this audit.",
+              "evidence": [
+                "docs/india-data-residency.md@be6021a18649f2910c5a2cd485a8e2ecd6b009ad",
+                "internal/adapter/telemetry/telemetry.go@4d475117957c78639042d26bc09b10c0d55fcdfb"
+              ]
+            }
+          ]
+        },
+        "superseded_findings": [
+          {
+            "old": "Broad KWD/three-decimal currency support missing",
+            "status": "SUPERSEDED_BY_CURRENT_SOURCE",
+            "reason": "current currency.go implements zero-, two- and three-decimal exponents. The remaining blocker is that GST exports lack INR enforcement and ledger postings lack functional-currency enforcement."
+          }
+        ],
+        "positive_findings": [
+          "MIT license declared.",
+          "Current currency helper implements zero-, two- and three-decimal exponent maps.",
+          "CI config includes PostgreSQL/Redis, migration up/down/up, race-enabled tests, coverage and a non-skipped randomized ledger invariant test.",
+          "Tenant-scoped routes and BYO webhook tenant binding tests exist.",
+          "Stripe signature verification and Razorpay raw-body HMAC verification use constant-time comparison.",
+          "Self-hosted residency mode disables selected telemetry, SaaS accounting sync and external tax-provider paths; focused egress unit tests exist."
+        ],
+        "official_evidence_urls": {
+          "gstr1_unregistered_credit_notes": "https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm",
+          "irn_cancel_window": "https://www.gstn.org.in/faqs-category-details",
+          "gstn_offline_tool_validation": "https://tutorial.gst.gov.in/offlineutilities/gsterrorandresolution/gstissuesandsuggestedsolutions.pdf"
+        },
+        "next_gate": "CLOSE_P1_GST_CURRENCY_CDNUR_ITC_NIC_CANCELIRN_AND_FUNCTIONAL_CURRENCY; THEN ATOMIC_WEBHOOK_AND_RESIDENCY_TESTS; THEN CA_GSTN_VALIDATION",
+        "runtime_tests_executed": 0,
+        "source_execution_performed": false,
+        "dependencies_installed": false,
+        "production_credentials_used": false,
+        "production_approved": false,
+        "actual_revenue_verified": false,
+        "net_profit_verified": false
+      }
     },
     {
       "full_name": "saleor/saleor",
