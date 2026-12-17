@@ -4,9 +4,9 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **The public target repository now exists on GitHub (`main`, initial commit `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`). The 41-record research catalogue and scanner package are locally validated and queued for first publication; hosted Actions execution remains pending until the full source tree is committed. TinyFish is not used.**  
-Current checkpoint: `GRRI-BOOTSTRAP-003`  
-Last updated: 2026-12-16
+Project status: **LIVE. The full scanner, 29 query families, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Actions run #15 succeeded, producing 7,879 records and 4,261 full-byte README hashes. The current quality gate holds unclassified repository types out of the commercial shortlist and prioritizes their README classification. TinyFish is excluded.**  
+Current checkpoint: `GRRI-PHASE-1-003`  
+Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
 
@@ -56,13 +56,13 @@ The long-term objective is to identify reusable, maintained, legally usable and 
 | Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
 | GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
 | Tests | PASS | 20 unit tests passed locally; workflow YAML and JSON configs parsed successfully |
-| Latest hosted scan | PASS — run #13 | 116 queries; 7,199 results; 3,628 unique repositories seen; 1,500 README analyses in the run |
+| Latest hosted scan | PASS — run #15 | 116 queries; 7,206 results; 3,542 unique repositories seen; 1,500 README analyses in the run |
 | GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
-| Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; current remote tree contains the initial README only. |
-| Source/catalogue publication | **IN PROGRESS** | Complete source tree is packaged; first publish commit is the immediate next step. |
-| Hosted first scan | Pending | The full source tree and workflow must be committed; then dispatch the scan with `pages_per_query=1` and `readme_limit=500`. |
-| First GitHub Actions execution | Not yet observed | No claim of hosted execution is made until run logs and generated outputs are inspected. |
-| Local research catalog | **Populated: 41 records** | Connector-assisted metadata + README evidence; independent earnings remain unverified |
+| Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; preserved in Git history. |
+| Source/catalogue publication | **COMPLETE** | Full source tree, scanner, tests, workflow, taxonomy, research seed and generated exports are published on `main`. |
+| Hosted first scan | **COMPLETE** | Run #15 succeeded; [workflow result](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), catalogue commit `356de3ac`. |
+| Latest generated catalogue | **7,879 records** | 4,261 README SHA-256 verified; 3,498 pending; 120 unavailable. |
+| Independent revenue verification | **0 / 0** | Actual revenue and net profit remain unverified for every record. |
 
 ## 4. Fast execution model
 
@@ -227,7 +227,7 @@ Do not confuse gross merchandise value, payment volume, order value, subscribers
 
 ---
 
-**Current operational truth (2026-12-17):** the public repository, full source tree and daily/manual Actions workflow are live on `main`. Run #13 completed successfully and produced a 6,244-record catalogue with 3,186 valid full-byte README SHA-256 digests, 2,952 pending README fetches and 106 unavailable README files. An audit found 102 explicitly filtered reference/security-research records still counted as revenue-relevant because a metadata merge could restore their old high score. The next patch clamps those exclusions and applies one rankability predicate consistently to the category index and summary; its Actions validation is pending.
+**Current operational truth (2026-12-17):** the public repository, scanner and daily/manual Actions workflow are live on `main`. Run #15 completed successfully and committed catalogue head `356de3ac`. Its report contains 7,879 records, 4,261 full-byte README SHA-256 hashes, 3,498 pending README fetches and 120 unavailable README files. The first ranking-integrity correction now excludes explicit reference/resource/security types from the shortlist. A second audit found 1,008 legacy records with unknown repository type, including 555 that pass the old score threshold. The next patch requires an explicit software/infrastructure type for ranking and prioritizes unknown types for README reclassification. No record has independently verified revenue or net profit.
 
 ### Search coverage note
 

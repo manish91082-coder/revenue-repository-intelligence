@@ -1,70 +1,69 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-002",
+  "checkpoint": "GRRI-PHASE-1-003",
   "updated_at": "2026-12-17",
   "latest_verified_run": {
-    "run_number": 13,
-    "run_id": 49865913303,
+    "run_number": 15,
+    "run_id": 49952656541,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49865913303",
-    "artifact_id": 17034395868,
-    "artifact_name": "revenue-repository-catalog-13",
-    "report_generated_at": "2026-12-16T18:09:52Z",
-    "catalog_records": 6244,
-    "readme_sha256_verified": 3186,
-    "readme_backlog": 2952,
-    "readme_unavailable": 106,
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541",
+    "artifact_id": 17071122302,
+    "artifact_name": "revenue-repository-catalog-15",
+    "generated_data_commit": "356de3ac460943b0d0ff6823e31500454bc47e47",
+    "report_generated_at": "2026-12-17T01:50:18Z",
+    "catalog_records": 7879,
+    "readme_sha256_verified": 4261,
+    "readme_backlog": 3498,
+    "readme_unavailable": 120,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0
   },
-  "audit_finding": {
-    "type": "RANKING_INTEGRITY",
-    "status": "REGRESSION_TESTS_PASSED_SCAN_IN_PROGRESS",
-    "excluded_reference_directories_with_stale_high_score": 98,
-    "excluded_security_research_collections_with_stale_high_score": 4,
-    "cause": "merge_record preserved excluded repository type but then restored the prior high score through max(old_score,new_score).",
-    "impact": "102 explicitly excluded records could appear in the revenue-relevant count, top-candidate shortlist and category index."
+  "quality_audits": {
+    "explicit_type_exclusion": {
+      "status": "IMPLEMENTED_AND_RUN15_PASSED",
+      "excluded_records": 581
+    },
+    "unclassified_type": {
+      "status": "FAIL_CLOSED_PATCH_AWAITING_ACTIONS",
+      "unknown_records": 1008,
+      "above_threshold_records": 555,
+      "strict_typed_software_shortlist_estimate": 3318
+    },
+    "publish_race": {
+      "status": "VERIFIED_FIXED_IN_RUN15",
+      "workflow_commit": "efc837a3402594d60c62c1f253b3eac8434dc733"
+    }
   },
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-002-VALIDATE",
-      "action": "Validate ranking-integrity patch in Actions: regression tests, scan output, type-exclusion counts and generated artifact",
-      "status": "SCANNER_RUNNING_TESTS_PASSED"
+      "id": "GRRI-PHASE-1-003-VALIDATE",
+      "action": "Validate fail-closed type gate, unknown-type README requeue and prioritized bounded queue in Actions; inspect updated outputs",
+      "status": "IN_PROGRESS"
     },
     {
-      "id": "GRRI-PHASE-1-003-README",
-      "action": "Continue bounded full-byte README SHA-256 verification for pending records",
+      "id": "GRRI-PHASE-1-004-README",
+      "action": "Continue full-byte README SHA-256 verification for pending records after unknown-type classification",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-002-VALIDATE"
+      "depends_on": "GRRI-PHASE-1-003-VALIDATE"
     },
     {
-      "id": "GRRI-PHASE-1-004-QUALITY",
-      "action": "Audit top revenue candidates for repository type, licence, maintenance, source/security, setup cost and buyer/payment pathway",
+      "id": "GRRI-PHASE-1-005-QUALITY",
+      "action": "Audit typed software candidates for licence, maintenance, source/security, deployment costs, buyer and payment pathways",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-002-VALIDATE"
+      "depends_on": "GRRI-PHASE-1-003-VALIDATE"
     },
     {
-      "id": "GRRI-PHASE-1-005-EXPANSION",
-      "action": "Expand search families only after ranking quality and GitHub rate-limit controls are validated",
+      "id": "GRRI-PHASE-1-006-EXPANSION",
+      "action": "Expand query coverage and depth only after ranking quality, deduplication and rate-limit gates pass",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-004-QUALITY"
+      "depends_on": "GRRI-PHASE-1-005-QUALITY"
     },
     {
       "id": "GRRI-PHASE-2-001-DOWNSTREAM",
-      "action": "Prepare a separate evidence-based integration shortlist for Mission AI / Nexus; do not execute discovered code",
+      "action": "Prepare separate integration shortlist for Mission AI / Nexus; never execute discovered code in GRRI",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-004-QUALITY"
+      "depends_on": "GRRI-PHASE-1-005-QUALITY"
     }
-  ],
-  "latest_execution": {
-    "run_number": 14,
-    "run_id": 49952335294,
-    "status": "in_progress",
-    "regression_tests": "success",
-    "scanner": "in_progress",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952335294",
-    "head_sha": "6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e",
-    "checked_at": "2026-12-17T01:39:16Z"
-  }
+  ]
 }

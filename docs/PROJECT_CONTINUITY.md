@@ -2,8 +2,8 @@
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
 **Target repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Project version:** `0.9.0-ranking-integrity-hardening`  
-**Checkpoint:** `GRRI-PHASE-1-002`  
+**Project version:** `1.0.0-fail-closed-repository-type-gate`  
+**Checkpoint:** `GRRI-PHASE-1-003`  
 **Last continuity update:** 2026-12-17  
 **Execution mode:** GitHub Actions; public GitHub repositories only  
 **Storage:** Git-managed JSONL, CSV, Markdown and JSON  
@@ -16,38 +16,34 @@ Discover and classify public GitHub repositories that can directly generate reve
 
 This repository is a scanner and intelligence registry only. It does not run discovered repositories, send outreach, publish content, trade, operate stores or move money.
 
-## 2. Verified remote state
+## 2. Verified remote and Actions state
 
-- Repository: https://github.com/manish91082-coder/revenue-repository-intelligence
-- Visibility: public; default branch: `main`; connected permission snapshot: admin/push.
-- Full project source, workflow, tests, docs and generated catalogue are published on `main`; the initial README-only commit was preserved in history.
-- Previous verified scan head: `63d2efbd2d39984d99bc8d2bff7b36f04fea6781`. Ranking-integrity patch commit: `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e`.
-- Actions workflow `Revenue Repository Intelligence Scan` is active.
-- Run #13: [49865913303](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49865913303), event push, conclusion SUCCESS, completed 2026-12-16T18:21:02Z.
-- Run #13 regression tests, scanner, artifact upload and generated-data commit all completed successfully. Artifact: `revenue-repository-catalog-13`, artifact ID `17034395868`.
-- Run #11 failed; run #12 was cancelled. They are historical attempts, not the latest status.
+- Repository is public on `main`; full source, tests, workflow, docs and catalogue are published. The initial README-only commit is preserved.
+- Workflow `Revenue Repository Intelligence Scan` is active; daily schedule is 02:20 UTC (07:50 IST).
+- Run #13 succeeded. Run #14's scanner and artifact succeeded but its old direct push failed on a concurrent branch update. Run #15 succeeded after the fetch/rebase/retry safeguard.
+- Run #15: [49952656541](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), completed 2026-12-17T02:01:03Z. Tests, scan, artifact upload and generated-data publication all passed.
+- Artifact: `revenue-repository-catalog-15`, ID `17071122302`. Generated-data commit: `356de3ac460943b0d0ff6823e31500454bc47e47`.
 
-## 3. Latest verified scan data (run #13)
+## 3. Latest verified scan data (run #15)
 
-Report: `data/reports/latest_summary.json`  
-Generated: `2026-12-16T18:09:52Z`  
-Scan ID: `20261216T180952Z`
+Report generated 2026-12-17T01:50:18Z; scan ID `20261217T015018Z`.
 
 | Metric | Value |
 |---|---:|
-| Total unique catalogue records | 6,244 |
-| Revenue-relevant by pre-audit score rule | 3,081 |
-| Search queries attempted | 116 |
-| Search result rows received | 7,199 |
-| Unique repositories seen in run | 3,628 |
-| README analyses in run | 1,500 |
-| Valid full raw-byte SHA-256 README records | 3,186 |
-| README fetch backlog | 2,952 |
-| README unavailable/not found | 106 |
-| Independently verified actual revenue | 0 |
-| Independently verified net profit | 0 |
+| Catalogue records | 7,879 |
+| Score-based revenue-relevant count before unknown-type gate | 3,873 |
+| Explicit reference/resource exclusions | 581 |
+| Software/infrastructure type | 6,290 |
+| Unknown/missing repository type | 1,008 |
+| Unknown-type records above threshold | 555 |
+| Typed software records above threshold (artifact audit) | 3,318 |
+| Search requests / results / unique seen | 116 / 7,206 / 3,542 |
+| README analyses this run | 1,500 |
+| Full raw-byte README hashes | 4,261 |
+| README pending / unavailable | 3,498 / 120 |
+| Independently verified revenue / net profit | 0 / 0 |
 
-Integrity reconciliation: 3,186 SHA-256-verified + 2,952 pending + 106 unavailable = 6,244 records. All 6,244 financial verification flags remain false.
+README integrity reconciles: 4,261 verified + 3,498 pending + 120 unavailable = 7,879. All financial verification flags remain false. Relevance scores are heuristics, not earnings or success probabilities.
 
 ## 4. Audit finding and corrective change
 
@@ -74,14 +70,13 @@ Corrective implementation committed in `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e
 
 ## 6. Immediate next execution point
 
-**Resume at `GRRI-PHASE-1-002`: run the Actions workflow on the ranking-integrity patch.**
+**Resume at `GRRI-PHASE-1-003`: validate the fail-closed repository-type gate.**
 
-1. Regression tests: PASS in run #14.
-2. Await run #14 scanner completion and generated artifact.
-3. Confirm reference/resource/security types are excluded from revenue-relevant counts, top candidates and category index even when stale records contain high scores.
-4. Reconcile report and catalogue counts, verify actual-revenue/net-profit flags remain 0/0, and inspect the run artifact.
-4. If successful, record the new run ID, commit SHA, counts and next checkpoint here.
-5. Continue bounded README SHA-256 verification for the remaining backlog of 2,952; do not increase search depth until quality gates pass.
+1. Require the new regression tests to pass.
+2. Confirm only explicitly classified software/infrastructure projects can enter the shortlist, summary count or category index.
+3. Confirm already-hashed records with unknown type are re-queued, and unknown types receive priority in the bounded README batch.
+4. Reconcile the next run's catalogue, type counts, README buckets and 0/0 financial verification.
+5. Continue README SHA-256 verification and commercial diligence only after quality gates pass.
 
 ## 7. Recurring operation
 

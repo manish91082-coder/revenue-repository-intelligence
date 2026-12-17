@@ -1,34 +1,33 @@
 # Current Project Status
 
 **As of:** 2026-12-17  
-**Checkpoint:** `GRRI-PHASE-1-002`  
-**Overall:** LIVE REPOSITORY + LIVE ACTIONS SCANNER; RUN #13 SUCCESSFUL; RANKING-INTEGRITY PATCH COMMITTED; RUN #14 REGRESSION TESTS PASS AND SCAN IN PROGRESS
+**Checkpoint:** `GRRI-PHASE-1-003`  
+**Overall:** LIVE SCANNER; RUN #15 SUCCESSFUL; PUBLICATION-RACE SAFEGUARD VERIFIED; FAIL-CLOSED UNKNOWN-TYPE GATE IMPLEMENTED AND AWAITING ACTIONS VALIDATION
 
 | Area | Current state | Evidence |
 |---|---|---|
 | Mission and no-drift rules | COMPLETE | `docs/PROJECT_RULES.md` |
 | Search taxonomy | COMPLETE — 29 query families | `config/search_queries.json` |
 | Category taxonomy | COMPLETE — 26 categories | `src/scanner.py`, `docs/CLASSIFICATION_TAXONOMY.md` |
-| Scanner and raw README SHA-256 | LIVE | `src/scanner.py`; full response bytes hashed |
-| GitHub Actions workflow | ACTIVE | `.github/workflows/revenue-repository-scan.yml` |
-| Full source tree and catalogue publication | COMPLETE | GitHub `main` tree |
-| Latest completed Actions run | SUCCESS — run #13 | [Run 49865913303](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49865913303) |
-| Run #13 regression tests | PASS | GitHub Actions step 4 |
-| Run #13 scan | SUCCESS | GitHub Actions step 5 |
-| Run #13 artifact | UPLOADED | `revenue-repository-catalog-13`, artifact ID `17034395868` |
-| Ranking-integrity patch | COMMITTED | `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e` |
-| Run #14 regression tests | PASS | GitHub Actions step 4 completed successfully |
-| Run #14 discovery scan | IN PROGRESS | [Run 49952335294](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952335294); final artifact pending |
-| Canonical records | 6,244 | Run #13 report and artifact |
-| README full-byte hashes verified | 3,186 | 64-character lowercase SHA-256 digests |
-| README backlog | 2,952 | `data/reports/latest_summary.json` |
-| README unavailable | 106 | `NOT_FOUND_OR_UNAVAILABLE` |
-| Actual revenue / net profit independently verified | 0 / 0 | All financial flags false |
-| Ranking-integrity audit | FINDING CONFIRMED | 98 reference directories + 4 security-research collections had stale high scores |
-| Merge score-clamping fix | IMPLEMENTED | Committed; regression tests pass in run #14 |
-| Single rankability gate | IMPLEMENTED | Summary, shortlist and category index now use same predicate |
-| Regression coverage | ADDED + PASSING | Two tests cover merge reinflation and excluded types; run #14 step 4 passed |
+| Scanner and raw README SHA-256 | LIVE | Full raw response bytes hashed |
+| GitHub Actions workflow | ACTIVE | Daily + manual scan |
+| Full source tree and catalogue publication | COMPLETE | Public `main` branch |
+| Latest completed Actions run | SUCCESS — run #15 | [Run 49952656541](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541) |
+| Run #15 tests, scan and catalogue commit | PASS | All workflow steps succeeded |
+| Run #15 artifact | UPLOADED | `revenue-repository-catalog-15`, artifact ID `17071122302` |
+| Generated-data commit | VERIFIED | `356de3ac460943b0d0ff6823e31500454bc47e47` |
+| Catalogue records | 7,879 | Run #15 artifact and report |
+| README SHA-256 verified | 4,261 | Full raw-byte hashes |
+| README pending / unavailable | 3,498 / 120 | Run #15 report |
+| Explicit excluded types | 581 | Reference/resource/opportunity/security collections |
+| Unknown repository types | 1,008 | 555 also pass old score threshold |
+| Strict typed-software shortlist estimate | 3,318 | Independent artifact audit; next run must publish authoritative count |
+| Independently verified actual revenue / net profit | 0 / 0 | All financial flags false |
+| Explicit exclusion score-clamp | COMPLETE | Previous correction; run #15 passed |
+| Unknown-type fail-closed gate | IMPLEMENTED | Awaiting Actions validation |
+| Unknown-type README reclassification priority | IMPLEMENTED | Awaiting Actions validation |
+| Additional regression tests | ADDED | Awaiting Actions validation |
 
 ## Immediate next action
 
-Run #14 has passed tests and is still scanning. Inspect its completed report/artifact; verify explicit excluded types are absent from shortlist/category index, reconcile metrics, then advance to README backlog processing.
+Validate the fail-closed type gate in GitHub Actions. Require tests to pass, unknown types to be absent from all candidate exports, and the README queue to prioritize their classification. Then inspect the artifact and update the canonical counts.

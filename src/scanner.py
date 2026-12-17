@@ -192,10 +192,14 @@ def apply_repository_type(classification: dict[str, Any], text: str, full_name: 
     return result
 
 
+def is_unclassified_repository_type(record: dict[str, Any]) -> bool:
+    """True when repository type is missing and must not be promoted to the shortlist."""
+    return record.get("repository_type") in (None, "", "UNKNOWN")
+
+
 def is_rankable_candidate(record: dict[str, Any]) -> bool:
-    """Return true only for revenue-capable software, not reference/resource collections."""
-    excluded = EXCLUDED_REFERENCE_TYPES | {"REFERENCE_OR_RESOURCE_DIRECTORY"}
-    if record.get("repository_type") in excluded:
+    """Only classified software projects may enter the revenue-candidate shortlist."""
+    if record.get("repository_type") != "SOFTWARE_OR_INFRASTRUCTURE_PROJECT":
         return False
     if record.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY":
         return False
@@ -601,14 +605,27 @@ def has_valid_readme_sha256(record: dict[str, Any]) -> bool:
 
 
 def needs_readme_analysis(record: dict[str, Any]) -> bool:
-    """Return true when README evidence is absent, stale, or not content-hashed yet."""
+    """Return true when README evidence is absent, stale, unhashed, or needed for type classification."""
     if record.get("readme_status") in (None, "NOT_ATTEMPTED"):
         return True
     if record.get("pushed_at") and record.get("analyzed_pushed_at") != record.get("pushed_at"):
         return True
-    # Connector-imported research records retain excerpts, but must be fetched by the
-    # hosted scanner to calculate a byte-level SHA-256 before they leave the backlog.
-    return record.get("readme_status") == "FETCHED_AND_ANALYZED" and not has_valid_readme_sha256(record)
+    if record.get("readme_status") == "FETCHED_AND_ANALYZED":
+        # Re-fetch connector-imported records without a raw-byte digest, and legacy records
+        # whose already-hashed README has not yet been used to classify repository type.
+        return (not has_valid_readme_sha256(record)) or is_unclassified_repository_type(record)
+    # Unavailable READMEs are not retried every day solely because their type is unknown.
+    return False
+
+
+def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, str, int]:
+    """Prioritize unknown repository types, then preserve oldest-first README processing."""
+    type_priority = 0 if is_unclassified_repository_type(record) else 1
+    return (
+        type_priority,
+        record.get("first_discovered_at") or "",
+        -int(record.get("stars") or 0),
+    )
 
 
 def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
@@ -761,6 +778,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "catalog_total_records": len(rows),
         "revenue_relevant_records": sum(1 for r in rows if is_rankable_candidate(r)),
         "excluded_reference_records": sum(1 for r in rows if r.get("repository_type") in EXCLUDED_REFERENCE_TYPES or r.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY"),
+        "unclassified_repository_type_records": sum(1 for r in rows if is_unclassified_repository_type(r)),
+        "unclassified_above_threshold_records": sum(1 for r in rows if is_unclassified_repository_type(r) and int(r.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])),
         "readme_analyzed_records": readme_hash_verified,
         "readme_hash_verified_records": readme_hash_verified,
         "readme_research_reviewed_records": readme_research_reviewed,
@@ -795,8 +814,10 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- README hash-verified in catalogue: {summary['readme_hash_verified_records']}",
         f"- Connector research README reviews: {summary['readme_research_reviewed_records']}",
         f"- Total catalog records: {len(rows)}",
-        f"- Revenue-relevant records (after type exclusions): {summary['revenue_relevant_records']}",
+        f"- Revenue-relevant records (classified software only): {summary['revenue_relevant_records']}",
         f"- Excluded reference/resource records: {summary['excluded_reference_records']}",
+        f"- Unclassified repository types held for review: {summary['unclassified_repository_type_records']}",
+        f"- Unclassified records above the score threshold, held out of shortlist: {summary['unclassified_above_threshold_records']}",
         f"- README backlog: {summary['readme_backlog_records']}",
         f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
         f"- Independently verified net-profit records: {summary['net_profit_verified_records']}",
@@ -822,7 +843,9 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "actual_revenue_verified_records": summary["actual_revenue_verified_records"],
         "net_profit_verified_records": summary["net_profit_verified_records"],
         "next_action": (
-            f"Continue README SHA-256 verification for {summary['readme_backlog_records']} pending records; then triage repository type, license, source/security, buyer demand and independent commercial evidence."
+            f"Classify {summary['unclassified_repository_type_records']} records with unknown repository type first, using the bounded README queue; {summary['readme_backlog_records']} README records remain pending overall."
+            if summary["unclassified_repository_type_records"] > 0 else
+            f"Continue README SHA-256 verification for {summary['readme_backlog_records']} pending records, then audit source, license, security, buyer demand and unit economics."
             if summary["readme_backlog_records"] > 0 else
             "Begin evidence-first commercial diligence on the highest-ranked candidates: inspect source, license, deployment/security, buyer demand, payment settlement and net unit economics."
         ),
@@ -916,7 +939,7 @@ def main() -> int:
         for key, row in records.items():
             if needs_readme_analysis(row):
                 backlog.append((key, row))
-        backlog.sort(key=lambda pair: (pair[1].get("first_discovered_at") or "", -int(pair[1].get("stars") or 0)))
+        backlog.sort(key=lambda pair: readme_backlog_sort_key(pair[1]))
         selected = backlog[:args.readme_limit]
         print(f"[README] backlog={len(backlog)} selected={len(selected)} workers={CONFIG['readme_workers']}")
         if selected:

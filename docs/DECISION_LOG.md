@@ -83,3 +83,14 @@
 - Added a hard exclusion precedence and score clamp; introduced one eligibility predicate for the summary, top-candidate shortlist and category index.
 - Added two regression tests. The new GitHub Actions run is the acceptance gate; do not mark the fix complete until tests and generated outputs are inspected.
 - Run #13 remains the latest verified successful hosted scan: 6,244 records; 3,186 valid README hashes; 2,952 pending; 106 unavailable; zero independently verified revenue/profit.
+
+
+## 2026-12-17 — GRRI-PHASE-1-003 — fail-closed unknown repository types
+
+- Run #15 completed successfully: 7,879 records; 4,261 full-byte README SHA-256 verified; 3,498 pending; 120 unavailable; 0 independently verified revenue and 0 net profit.
+- Audited artifact `revenue-repository-catalog-15` (artifact ID `17071122302`).
+- Found 1,008 records with missing repository type; 555 also passed the keyword-score threshold. These were legacy/untagged records and must not be presented as vetted commercial candidates.
+- Independent artifact count: 3,318 records are typed as software/infrastructure and pass the configured threshold. The next hosted report is the authoritative count after applying the new gate.
+- Require `SOFTWARE_OR_INFRASTRUCTURE_PROJECT` explicitly for shortlist/category eligibility. Keep unclassified records in the registry but out of candidate counts/top candidates/category index.
+- Re-queue successfully hashed records whose type remains unknown; prioritize unknown types ahead of ordinary README backlog. Do not repeatedly retry unavailable README records solely due to unknown type.
+- Added regression coverage for fail-closed ranking, README requeue after hashing, and unknown-type queue priority. Run #16 is the acceptance gate.

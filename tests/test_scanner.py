@@ -135,6 +135,19 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(merged["business_model_candidates"], [])
         self.assertFalse(scanner.is_rankable_candidate(merged))
 
+    def test_rankable_candidate_fails_closed_for_unclassified_types(self):
+        for record in (
+            {"revenue_relevance_score": 100, "revenue_relevance": "DIRECT_MONETIZATION"},
+            {"repository_type": None, "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 100},
+            {"repository_type": "UNKNOWN", "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 100},
+        ):
+            self.assertFalse(scanner.is_rankable_candidate(record))
+        self.assertTrue(scanner.is_rankable_candidate({
+            "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "revenue_relevance": "DIRECT_MONETIZATION",
+            "revenue_relevance_score": 42,
+        }))
+
     def test_rankable_candidate_excludes_reference_types_even_when_score_is_high(self):
         for repo_type in ("REFERENCE_OR_RESOURCE_DIRECTORY", "OPPORTUNITY_DIRECTORY", "SECURITY_RESEARCH_COLLECTION"):
             self.assertFalse(scanner.is_rankable_candidate({
@@ -147,6 +160,23 @@ class PersistenceTests(unittest.TestCase):
             "revenue_relevance": "DIRECT_MONETIZATION",
             "revenue_relevance_score": 42,
         }))
+
+    def test_verified_readme_with_unknown_repository_type_is_requeued(self):
+        row = {
+            "repository_type": None,
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "a" * 64,
+            "pushed_at": "2026-12-16T00:00:00Z",
+            "analyzed_pushed_at": "2026-12-16T00:00:00Z",
+        }
+        self.assertTrue(scanner.needs_readme_analysis(row))
+        row["repository_type"] = "SOFTWARE_OR_INFRASTRUCTURE_PROJECT"
+        self.assertFalse(scanner.needs_readme_analysis(row))
+
+    def test_unknown_repository_types_are_prioritized_in_readme_backlog(self):
+        unknown = {"repository_type": None, "first_discovered_at": "2025-01-01T00:00:00Z", "stars": 1}
+        classified = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "first_discovered_at": "2020-01-01T00:00:00Z", "stars": 999999}
+        self.assertLess(scanner.readme_backlog_sort_key(unknown), scanner.readme_backlog_sort_key(classified))
 
     def test_merge_preserves_first_discovered_and_never_verifies_revenue(self):
         old = {
