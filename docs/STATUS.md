@@ -207,3 +207,12 @@ Two Paymenter-specific community repositories were found and statically inspecte
 
 
 **Latest integration registry size:** 30 records (26 software/component or integration-reference rows, including 2 reference-only Paymenter India gateway adapters; 1 template asset; 3 API-profile exclusions). The 14-row current Run #34 software audit cohort is unchanged; the two gateway-reference repositories are not members of the catalogue shortlist.
+
+
+## Catalogue sharding — implementation staged, hosted gate pending
+
+- Branch: `grri/phase-2-catalogue-sharding` (not yet merged).
+- Deterministic 128-shard storage, manifest/checksum verification, legacy migration fallback and generation-specific gzip export are implemented in the branch.
+- Local storage-specific suite: **11/11 passed**. Full Run #34 baseline: **16,913/16,913 records** reloaded identically; exact 1,484 shortlist and README accounting remain unchanged.
+- A separate PR CI workflow runs scanner and storage tests without running discovery on pull requests.
+- Current `main` still uses Run #34's legacy monolithic JSONL. Do not mark sharding complete until PR CI passes, the merge lands and the first hosted sharded scan publishes a valid manifest plus all shards.

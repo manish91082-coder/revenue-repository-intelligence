@@ -192,3 +192,13 @@ Every repository must record immutable source revision, README and license prove
 ## Integration registry reconciliation
 
 The canonical integration register now has **30 records**: 26 software/component or integration-reference rows (including 2 Paymenter India gateway adapters held as reference-only), one workflow-template asset, and three API-profile exclusions. This does not change the independently recomputed Run #34 catalogue shortlist (1,484) or its 14-row curated software audit cohort.
+
+
+## Catalogue sharding implementation — staged branch, 17 December 2026
+
+- Implementation branch: [`grri/phase-2-catalogue-sharding`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-catalogue-sharding), based on current `main` at `11abcf7bd66d9ae8ef0acd8539f822ad7ff787d1`.
+- New module: `src/catalogue_storage.py`; scanner integration: `src/scanner.py`; new storage suite: `tests/test_catalogue_storage.py` (11 tests).
+- Architecture: immutable generations under `data/catalog/shards/generations/gen-<scan-id>/`, 128 deterministic repository-ID buckets, checksummed `CATALOG_MANIFEST.json`, generation-specific gzip export, legacy fallback only without manifest, fail-closed corruption handling, current + previous generation retention.
+- Local storage suite: **11/11 passed**. Full Run #34 artifact migration: **16,913/16,913 records preserved**, 1,484 exact shortlist members preserved, 5,783 README hashes, 10,951 pending, 179 unavailable, all repository-type counts and verification fields unchanged.
+- Dedicated PR workflow added: `.github/workflows/catalogue-storage-ci.yml`. It runs compile + all unit tests only and does not start the repository discovery scanner on pull requests.
+- **Not yet merged or hosted:** current `main` and its live catalogue remain unchanged; wait for the PR CI gate and first hosted sharded run before marking migration complete.
