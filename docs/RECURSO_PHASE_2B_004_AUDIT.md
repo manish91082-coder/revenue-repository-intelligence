@@ -3,7 +3,7 @@
 **Checkpoint:** GRRI-PHASE-2-004  
 **Audit date:** 17 December 2026  
 **Candidate:** [recurso-dev/recurso](https://github.com/recurso-dev/recurso)  
-**Source revision inspected:** `f3eb050ff6d811031708d1da632dd631b9ade37b` (main; latest observed commit 2 December 2026, pushed 11 December 2026)  
+**Source revision inspected:** `f3eb050ff6d811031708d1da632dd631b9ade37b` (main; commit date 2 December 2026; repository `pushed_at` metadata verified as `2026-12-11T06:25:55Z`)  
 **License declared:** MIT  
 **Catalogue evidence:** Run #34 / classifier v2.3; the repository remains a README-qualified candidate with self-reported revenue evidence only.  
 **Decision:** **P0 CONDITIONAL INDIA BILLING CORE — HOLD FOR STATUTORY, CURRENCY AND MONEY-INTEGRITY GATES.**
