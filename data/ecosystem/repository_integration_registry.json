@@ -29,7 +29,7 @@
       "full_name": "aimeos/aimeos-laravel",
       "role": "COMMERCE_AND_MARKETPLACE_CORE",
       "decision": "CONDITIONAL_PRIMARY_CANDIDATE",
-      "status": "STATIC_AUDIT_EXPANDED_CI_MATRIX_GREEN_DEPENDENCY_REPRODUCIBILITY_P1_OPEN",
+      "status": "DEPENDENCY_PIN_INVENTORY_RECORDED_TAG_PROVENANCE_AND_CONSUMING_APP_LOCK_PENDING",
       "revenue_pathways": [
         "Marketplace implementation fees",
         "Merchant SaaS subscription after a service is operated",
@@ -66,14 +66,22 @@
           "minimum_stability": "dev",
           "internal_dev_master_packages": 10,
           "composer_lock_present": false,
-          "ci_install": "composer update -n --prefer-dist"
+          "ci_install": "composer update -n --prefer-dist",
+          "direct_mutable_internal_packages": 10,
+          "transitive_mutable_internal_packages": 1,
+          "total_mutable_packages": 11,
+          "pin_manifest": "data/ecosystem/aimeos_dependency_pins.json",
+          "plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
+          "lockfile_semantics": "Aimeos is a Composer library. Its own lockfile does not constrain downstream consumers; the consuming Laravel app must own the authoritative composer.lock.",
+          "composer_inline_reference_warning": "Temporary root-only dev-branch#SHA references have solver-metadata limitations; not a production pinning substitute.",
+          "stable_tag_provenance": "not verified"
         }
       },
       "risks": [
-        "10 mutable dev-master internal dependencies; no composer.lock; minimum-stability dev",
         "CI resolves mutable tree via composer update",
         "Four CircleCI PHP8.2-8.5/MySQL8 contexts passed; Scrutinizer errored",
-        "India payments/refunds/payouts/settlement not audited"
+        "India payments/refunds/payouts/settlement not audited",
+        "10 direct plus one transitive internal Aimeos dev-master refs remain mutable; consuming-app lock and SBOM not yet generated."
       ],
       "test_evidence": {
         "static": "README, LICENSE and composer.json inspected",
@@ -81,8 +89,8 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "PIN_ALL_INTERNAL_DEPENDENCIES_COMMIT_LOCKFILE_SBOM_AND_LOCKED_CI",
-      "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
+      "next_gate": "VERIFY_STABLE_TAG_PROVENANCE_CREATE_CONSUMING_APP_LOCK_AND_SBOM_RUN_LOCKED_CI",
+      "catalogue_shortlist_state": "RUN35_EXACT_PREDICATE_SHORTLIST_QUALIFIED_README_HASH_V2_3",
       "integration_priority": 1,
       "catalogue_snapshot_run33": {
         "repository_id": "31541210",
@@ -1816,6 +1824,17 @@
     "saleor": "CROSS_STACK_COMPARATOR",
     "active_audit_cohort_count": 15,
     "production_approvals": 0,
-    "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md",
+    "aimeos_dependency_pin_plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
+    "aimeos_dependency_pin_manifest": "data/ecosystem/aimeos_dependency_pins.json",
+    "aimeos_mutable_dependencies": 11
+  },
+  "sharded_catalogue_stability": {
+    "status": "VERIFIED_TWO_CONSECUTIVE_HOSTED_SHARDED_SUCCESSES",
+    "run35": 50057862732,
+    "run36": 50074550088,
+    "current_generation": "gen-20261217T142156Z",
+    "previous_generation": "gen-20261217T125604Z",
+    "integrity_errors": 0
   }
 }
