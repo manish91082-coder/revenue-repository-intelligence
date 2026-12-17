@@ -141,9 +141,25 @@
     {
       "id": "GRRI-PHASE-2B-023-PAYMENTER",
       "action": "Complete Paymenter hosting billing source audit for provider integrations, signed webhooks, idempotency, refund/dispute, settlement and service provisioning.",
-      "status": "ACTIVE",
+      "status": "STATIC_SOURCE_REVIEW_PARTIAL_HIGH_RISK_GATES_OPEN",
       "scope": "SPECIALIZED_HOSTING_BILLING_ONLY",
-      "candidate_runtime_tests_executed": 0
+      "candidate_runtime_tests_executed": 0,
+      "source_revision": "e36ffddff4a713a9a3a9b7cfddf0eb924a275791",
+      "india_domestic_payment_fit": "NOT_APPROVED",
+      "findings_p1": 4,
+      "findings_p2": 3,
+      "runtime_tests_executed": 0,
+      "production_approved": false,
+      "next_gate": "CUSTOM_GATEWAY_INDIA_PROVIDER_AND_REFUND_EVENT_CONTRACT_AUDIT; DEPENDENCY_SBOM_SECURITY_REVIEW; ISOLATED_TESTS_ONLY_AFTER_GATES"
+    },
+    {
+      "id": "GRRI-PHASE-2B-024-INDIA-GATEWAY-FIT",
+      "action": "Audit feasibility of Cashfree/Razorpay custom Paymenter gateway adapters, including signatures, idempotency, refunds, settlement, merchant KYC and webhook contract tests.",
+      "status": "PENDING",
+      "candidate": "Paymenter/Paymenter",
+      "depends_on": [
+        "GRRI-PHASE-2B-023-PAYMENTER"
+      ]
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
