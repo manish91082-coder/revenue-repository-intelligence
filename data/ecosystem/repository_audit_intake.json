@@ -589,5 +589,27 @@
       "repo": "razorpay/razorpay-php",
       "issue": "Score 16 below shortlist threshold 18; keep as provider adapter research lane, not shortlist candidate."
     }
-  ]
+  ],
+  "current_catalogue_snapshot": {
+    "run": 34,
+    "workflow_run_id": 50046660376,
+    "classifier": "2.3-workflow-template-collection-gated",
+    "catalogue_records": 16913,
+    "reported_readme_verified_relevance_candidates": 1484,
+    "metadata_leads_waiting_readme": 3854,
+    "readme_hash_verified": 5783,
+    "readme_hash_pending": 10951,
+    "readme_unavailable": 179,
+    "actual_revenue_verified": 0,
+    "net_profit_verified": 0
+  },
+  "intake_reconciliation": {
+    "selected_cohort_remains_frozen_from_run": 33,
+    "selected_cohort_count": 14,
+    "current_source_run": 34,
+    "exact_v2_3_shortlist_recomputation_required": true,
+    "workflow_template_asset_must_not_be_treated_as_runtime": true,
+    "candidate_runtime_tests_executed": 0,
+    "production_approval_count": 0
+  }
 }
