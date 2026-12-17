@@ -119,6 +119,26 @@
       "id": "GRRI-PHASE-2B-006-VERTICAL-SLICE",
       "action": "Build and contract-test lead/CRM -> offer/quote -> payment -> fulfilment -> settlement ledger",
       "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-007-ERP-SELECTION",
+      "action": "Select ERPNext or Dolibarr after use-case and license/runtime comparison",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-008-ORCHESTRATOR",
+      "action": "Prototype synthetic workflow matrix for Activepieces Community vs Kestra; exclude enterprise-only capabilities",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-009-CUSTOMER-SUPPORT",
+      "action": "Review Chatwoot channel integrations, enterprise boundary, security and operations",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-010-PAYMENT-SDK",
+      "action": "Verify Cashfree/Razorpay current API docs, fees, KYC, refunds, dispute and settlement behavior, then sandbox contract tests",
+      "status": "PENDING"
     }
   ],
   "scanner_target_version": "2.2-third-party-api-profile-gated",
@@ -145,5 +165,47 @@
       "n8n-io/n8n": "HOLD_FOR_COMMERCIAL_USE_LICENSE; investigate compatible alternative",
       "api-evangelist/* profiles": "EXCLUDE_FROM_PRODUCT_INTEGRATION"
     }
+  },
+  "repository_audit_expansion": {
+    "updated_at": "2026-12-17",
+    "status": "STATIC_AUDIT_PARTIAL_NO_RUNTIME_TESTS",
+    "added_repositories": [
+      "Dolibarr/dolibarr",
+      "frappe/erpnext",
+      "chatwoot/chatwoot",
+      "activepieces/activepieces",
+      "kestra-io/kestra",
+      "cashfree/cashfree-pg-sdk-php",
+      "razorpay/razorpay-php"
+    ],
+    "total_registry_records": 15,
+    "candidate_components": 12,
+    "explicit_profile_exclusions": 3,
+    "decisions": {
+      "erp": "ERPNext and Dolibarr are alternatives; one finance/inventory system of record only",
+      "orchestration": "Activepieces Community core primary candidate; Kestra secondary for heavier event/data workloads; n8n held pending commercial licensing",
+      "support": "Chatwoot conditional candidate; enterprise area requires separate license",
+      "payments": "Cashfree primary SDK candidate and Razorpay alternative, both require current merchant/API and sandbox validation"
+    },
+    "new_findings": [
+      "Cashfree generated API test source inspected for order and reconciliation endpoints includes TODO/incomplete test cases; do not treat test files as proof of robust coverage.",
+      "Activepieces license explicitly excludes enterprise/cloud directories from MIT Community core.",
+      "Dolibarr copyright inventory identifies GPL-3+ core, third-party dependency licenses, CC BY 4.0 images and trademark usage rules.",
+      "ERPNext current pyproject requires Python >=3.14 and Frappe >=17.0.0-dev,<18.0.0.",
+      "Chatwoot enterprise directory is subject to separate subscription terms; the rest of core is MIT."
+    ],
+    "runtime_tests_executed": 0,
+    "source_execution_performed": false,
+    "production_ready_integrations": 0
+  },
+  "current_execution": {
+    "run_number": 33,
+    "run_id": 50037618256,
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
+    "status": "IN_PROGRESS",
+    "regression_test_step": "SUCCESS",
+    "discovery_step": "IN_PROGRESS",
+    "artifact_published": false,
+    "catalogue_commit_published": false
   }
 }
