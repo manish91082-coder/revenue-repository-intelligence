@@ -167,6 +167,89 @@
       "next_gate": "AGPL_MONOREPO_SBOM_SECURITY_AND_TEST_AUDIT"
     },
     {
+      "id": "1864233",
+      "repo": "frappe/erpnext",
+      "priority": "P1",
+      "score": 74,
+      "stars": 42205,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "c7d12496fddc6771a44d9c84dcaa6868eea52ef32aca5a6a68d5b59d88a7022b",
+      "role": "ERP finance, inventory and manufacturing",
+      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_DOLIBARR",
+      "revenue": [
+        "ERP implementation/migration",
+        "manufacturing/inventory customization",
+        "managed support"
+      ],
+      "connects": [
+        "commerce -> sales order/SKU",
+        "billing -> invoices/settlements",
+        "ERPNext -> stock/purchase/GL if selected"
+      ],
+      "evidence_urls": [
+        "https://github.com/frappe/erpnext/blob/develop/README.md",
+        "https://github.com/frappe/erpnext/blob/develop/license.txt",
+        "https://github.com/frappe/erpnext/blob/develop/pyproject.toml",
+        "https://github.com/frappe/erpnext/blob/develop/.github/workflows/server-tests-mariadb.yml"
+      ],
+      "risks": [
+        "GPL distribution duties",
+        "Python >=3.14 and Frappe >=17 dev dependency need released version confirmation",
+        "not alongside Dolibarr as second finance/stock master"
+      ],
+      "next_gate": "RELEASE_COMPATIBILITY_GPL_AND_SBOM"
+    },
+    {
+      "id": "1957456",
+      "repo": "Dolibarr/dolibarr",
+      "priority": "P1",
+      "score": 95,
+      "stars": 7980,
+      "license": "GPL-3.0",
+      "language": "PHP",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "dcdfa05f3133340f151c42f8bfdd13f0a0bdf13228b7da66862c0ea180efc830",
+      "role": "SMB ERP, CRM, invoicing and stock",
+      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_ERPNEXT",
+      "revenue": [
+        "ERP installation/migration/customization",
+        "managed ERP support"
+      ],
+      "connects": [
+        "CRM/commerce -> customer/order/SKU/stock",
+        "billing -> invoice/settlement summary",
+        "Dolibarr -> stock/finance master only if chosen"
+      ],
+      "evidence_urls": [
+        "https://github.com/Dolibarr/dolibarr/blob/develop/README.md",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYRIGHT"
+      ],
+      "risks": [
+        "GPL-3+ distribution obligations",
+        "third party libraries and CC-BY images and trademark rules",
+        "not alongside ERPNext as a duplicate ERP master"
+      ],
+      "next_gate": "GPL_COMPONENT_LICENSE_AND_TEST_INVENTORY"
+    },
+    {
+      "id": "31541210",
+      "repo": "aimeos/aimeos-laravel",
+      "priority": "P1",
+      "score": 57,
+      "stars": 8716,
+      "license": "MIT",
+      "language": "PHP",
+      "readme_sha256": "eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f",
+      "classification_version": "2.3-workflow-template-collection-gated",
+      "role": "Laravel-native commerce core",
+      "decision": "CONDITIONAL_PRIMARY_CANDIDATE; COMPARE_WITH_SALEOR",
+      "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
+      "next_gate": "PIN_INTERNAL_DEPENDENCIES_LOCKFILE_SBOM"
+    },
+    {
       "id": "593558875",
       "repo": "polarsource/polar",
       "priority": "P2",
@@ -409,41 +492,6 @@
       "next_gate": "FULL_SOURCE_SBOM_SECURITY_DEPLOYMENT_AND_BUYER"
     },
     {
-      "id": "1864233",
-      "repo": "frappe/erpnext",
-      "priority": "P1",
-      "score": 74,
-      "stars": 42205,
-      "license": "GPL-3.0",
-      "language": "Python",
-      "evidence": "CAPABILITY_DOCUMENTED",
-      "readme_sha256": "c7d12496fddc6771a44d9c84dcaa6868eea52ef32aca5a6a68d5b59d88a7022b",
-      "role": "ERP finance, inventory and manufacturing",
-      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_DOLIBARR",
-      "revenue": [
-        "ERP implementation/migration",
-        "manufacturing/inventory customization",
-        "managed support"
-      ],
-      "connects": [
-        "commerce -> sales order/SKU",
-        "billing -> invoices/settlements",
-        "ERPNext -> stock/purchase/GL if selected"
-      ],
-      "evidence_urls": [
-        "https://github.com/frappe/erpnext/blob/develop/README.md",
-        "https://github.com/frappe/erpnext/blob/develop/license.txt",
-        "https://github.com/frappe/erpnext/blob/develop/pyproject.toml",
-        "https://github.com/frappe/erpnext/blob/develop/.github/workflows/server-tests-mariadb.yml"
-      ],
-      "risks": [
-        "GPL distribution duties",
-        "Python >=3.14 and Frappe >=17 dev dependency need released version confirmation",
-        "not alongside Dolibarr as second finance/stock master"
-      ],
-      "next_gate": "RELEASE_COMPATIBILITY_GPL_AND_SBOM"
-    },
-    {
       "id": "202291859",
       "repo": "chatwoot/chatwoot",
       "priority": "P2",
@@ -476,39 +524,6 @@
         "file-level dependency rights remain"
       ],
       "next_gate": "FILE_LEVEL_LICENSE_CHANNEL_AND_TENANT_SECURITY"
-    },
-    {
-      "id": "1957456",
-      "repo": "Dolibarr/dolibarr",
-      "priority": "P1",
-      "score": 95,
-      "stars": 7980,
-      "license": "GPL-3.0",
-      "language": "PHP",
-      "evidence": "CAPABILITY_DOCUMENTED",
-      "readme_sha256": "dcdfa05f3133340f151c42f8bfdd13f0a0bdf13228b7da66862c0ea180efc830",
-      "role": "SMB ERP, CRM, invoicing and stock",
-      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_ERPNEXT",
-      "revenue": [
-        "ERP installation/migration/customization",
-        "managed ERP support"
-      ],
-      "connects": [
-        "CRM/commerce -> customer/order/SKU/stock",
-        "billing -> invoice/settlement summary",
-        "Dolibarr -> stock/finance master only if chosen"
-      ],
-      "evidence_urls": [
-        "https://github.com/Dolibarr/dolibarr/blob/develop/README.md",
-        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
-        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYRIGHT"
-      ],
-      "risks": [
-        "GPL-3+ distribution obligations",
-        "third party libraries and CC-BY images and trademark rules",
-        "not alongside ERPNext as a duplicate ERP master"
-      ],
-      "next_gate": "GPL_COMPONENT_LICENSE_AND_TEST_INVENTORY"
     },
     {
       "id": "547094968",
@@ -613,8 +628,8 @@
     "historical_run33_cohort_count": 14,
     "exact_v2_3_shortlist_recomputation_required": false,
     "exact_v2_3_shortlist_count": 2754,
-    "current_software_audit_cohort_count": 14,
-    "current_software_cohort_membership": "Frozen Run #34 cohort; Run #35 qualifies Aimeos/Dokan but membership awaits prioritised audit review.",
+    "current_software_audit_cohort_count": 15,
+    "current_software_cohort_membership": "Original Run34 14 plus Aimeos candidate #15; Saleor comparator; Dokan alternative/watch-only.",
     "current_template_asset_count": 1,
     "moved_to_template_asset_lane": [
       "Redsf/n8n-workflows"
@@ -622,7 +637,6 @@
     "metadata_pending_readme_count": 0,
     "metadata_pending": [],
     "newly_qualified_run35": [
-      "aimeos/aimeos-laravel",
       "getdokan/dokan"
     ],
     "candidate_runtime_tests_executed": 0,
@@ -630,7 +644,12 @@
     "independently_verified_revenue": 0,
     "independently_verified_net_profit": 0,
     "refresh_required": true,
-    "note": "Run #35 exact predicate independently returns 2,754. Aimeos and Dokan are README/hash/current-v2.3 verified but remain outside the frozen 14-row cohort pending prioritisation. Paymenter remains in cohort; Redsf remains an asset."
+    "note": "Run #35 exact predicate independently returns 2,754. Aimeos and Dokan are README/hash/current-v2.3 verified but remain outside the frozen 14-row cohort pending prioritisation. Paymenter remains in cohort; Redsf remains an asset.",
+    "promoted_to_active_cohort_run35": [
+      "aimeos/aimeos-laravel"
+    ],
+    "dokan_decision": "ALTERNATIVE_WATCH_ONLY_NOT_COSELECTED",
+    "commerce_delta_audit_report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
   },
   "historical_source_run33": {
     "run": 33,
@@ -1163,8 +1182,8 @@
     "reference_only_paymenter_gateway_adapters": 2,
     "workflow_template_assets": 1,
     "api_profile_exclusions": 3,
-    "current_verified_shortlist_cohort": 14,
-    "note": "Integration registry includes two manually inspected India gateway extension references. They are not added to the 14-row current catalogue shortlist cohort."
+    "current_verified_shortlist_cohort": 15,
+    "note": "Aimeos promoted as audit candidate #15; Dokan remains separate watch/alternative. This is not production approval."
   },
   "recurso_audit_phase_2b_004": {
     "report": "docs/RECURSO_PHASE_2B_004_AUDIT.md",
@@ -1223,6 +1242,23 @@
       }
     ],
     "candidate_runtime_tests_executed": 0,
-    "production_approval_count": 0
+    "production_approval_count": 0,
+    "commerce_delta_decision": {
+      "run": 35,
+      "aimeos": {
+        "selected": true,
+        "score": 57,
+        "priority": "P1"
+      },
+      "dokan": {
+        "selected": false,
+        "score": 48,
+        "watch_only": true
+      },
+      "saleor": {
+        "comparator": true
+      },
+      "active_audit_cohort_count": 15
+    }
   }
 }

@@ -311,7 +311,7 @@
     {
       "id": "GRRI-PHASE-2B-032-RUN35-AUDIT-INTAKE-DELTA",
       "action": "Prioritise the Run #35 shortlist delta against the frozen 14-row audit cohort; do not auto-promote every lead.",
-      "status": "PENDING_PRIORITIZATION",
+      "status": "COMPLETED_AIMEOS_PROMOTED_DOKAN_WATCH_ONLY",
       "source_run": 35,
       "exact_rankable_candidate_count": 2754,
       "run34_baseline_candidate_count": 1484,
@@ -322,7 +322,53 @@
         "getdokan/dokan"
       ],
       "candidate_runtime_tests_executed": 0,
-      "production_approval_count": 0
+      "production_approval_count": 0,
+      "completed_at": "2026-12-17",
+      "active_audit_cohort_count": 15,
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-033-AIMEOS-LOCKED-DEPENDENCY-RELEASE",
+      "priority": "P1",
+      "status": "BLOCKED_DEPENDENCY_REPRODUCIBILITY",
+      "action": "Pin 10 internal dev-master dependencies, commit composer.lock, create SBOM and run locked CI.",
+      "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-034-DOKAN-STRIPE-BLOCK-CHECKOUT",
+      "priority": "P1",
+      "status": "VALIDATION_BLOCKED_NOT_PROVEN_PRODUCT_DEFECT",
+      "action": "Reproduce Stripe Payment Element mount in clean isolated sandbox with test credentials; test guest/login/coupon/error/order flows.",
+      "source_revision": "e9451f1955e98431f9ba370cea410fdbc654a07b",
+      "workflow_run_id": 50053020271,
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-035-DOKAN-PHPUNIT-WP-WOO-MATRIX",
+      "priority": "P2",
+      "status": "CI_ENVIRONMENT_MISMATCH_REQUIRES_CORRECTION",
+      "action": "Pair WP>=7.1 with WooCommerce10.8.2 or pin compatible WooCommerce; rerun PHPUnit.",
+      "workflow_run_id": 50052849378,
+      "phpunit_started": false,
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-036-DOKAN-E2E-TEST-CONTRACT",
+      "priority": "P2",
+      "status": "TEST_FIXTURE_AND_ASSERTION_DRIFT_IDENTIFIED",
+      "action": "Update requireds assertion; seed vendor resubmit with vendor-owned media; validate permissions with REST/capability contract.",
+      "source_revision": "e9451f1955e98431f9ba370cea410fdbc654a07b",
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-037-DOKAN-REFUND-LEDGER-PARITY",
+      "priority": "P2",
+      "status": "FIX_PRESENT_PHPUNIT_GREEN_PENDING",
+      "action": "Run refund re-credit tests; add partial-refund, duplicate-event idempotency and balance parity coverage.",
+      "source_revision": "e9451f1955e98431f9ba370cea410fdbc654a07b",
+      "refund_test_cases": 3,
+      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
@@ -447,7 +493,12 @@
     "newly_qualified_leads_run35": [
       "aimeos/aimeos-laravel",
       "getdokan/dokan"
-    ]
+    ],
+    "active_cohort_count": 15,
+    "aimeos_promoted": true,
+    "dokan_watch_only": true,
+    "saleor_retained_comparator": true,
+    "commerce_delta_audit_report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
   },
   "historical_classifier_v2_3_validation": {
     "run_number": 34,

@@ -29,7 +29,7 @@
       "full_name": "aimeos/aimeos-laravel",
       "role": "COMMERCE_AND_MARKETPLACE_CORE",
       "decision": "CONDITIONAL_PRIMARY_CANDIDATE",
-      "status": "STATIC_AUDIT_PARTIAL",
+      "status": "STATIC_AUDIT_EXPANDED_CI_MATRIX_GREEN_DEPENDENCY_REPRODUCIBILITY_P1_OPEN",
       "revenue_pathways": [
         "Marketplace implementation fees",
         "Merchant SaaS subscription after a service is operated",
@@ -52,14 +52,28 @@
         "manifest_blob_sha": "c67d425e930bf3c8f327fa8c2154cb816d4eb03d",
         "license_declared": "MIT",
         "requirements_observed": "Laravel ^10.0 || ^11.0 || ^12.0 || ^13.0; Composer runtime API ^2.1",
-        "feature_claims": "README describes multi-vendor, multi-channel, multi-warehouse, subscription, REST/GraphQL and multiple payment gateway capabilities. Claims not independently tested."
+        "feature_claims": "README describes multi-vendor, multi-channel, multi-warehouse, subscription, REST/GraphQL and multiple payment gateway capabilities. Claims not independently tested.",
+        "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
+        "readme_sha256": "eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f",
+        "upstream_ci": {
+          "php82_mysql80": "success",
+          "php83_mysql80": "success",
+          "php84_mysql80": "success",
+          "php85_mysql80": "success",
+          "scrutinizer": "error"
+        },
+        "dependency_reproducibility": {
+          "minimum_stability": "dev",
+          "internal_dev_master_packages": 10,
+          "composer_lock_present": false,
+          "ci_install": "composer update -n --prefer-dist"
+        }
       },
       "risks": [
-        "composer.json references multiple Aimeos dependencies at dev-master",
-        "composer.lock not found at inspected repository path",
-        "Test/CI workflow and complete test inventory not reviewed",
-        "Required India payment rails, refund, payout and settlement behavior not tested",
-        "MIT on this repository does not clear every dependency or asset"
+        "10 mutable dev-master internal dependencies; no composer.lock; minimum-stability dev",
+        "CI resolves mutable tree via composer update",
+        "Four CircleCI PHP8.2-8.5/MySQL8 contexts passed; Scrutinizer errored",
+        "India payments/refunds/payouts/settlement not audited"
       ],
       "test_evidence": {
         "static": "README, LICENSE and composer.json inspected",
@@ -67,7 +81,7 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "DEPENDENCY_REPRODUCIBLE_AND_TEST_INVENTORY",
+      "next_gate": "PIN_ALL_INTERNAL_DEPENDENCIES_COMMIT_LOCKFILE_SBOM_AND_LOCKED_CI",
       "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
       "integration_priority": 1,
       "catalogue_snapshot_run33": {
@@ -250,7 +264,7 @@
       "full_name": "getdokan/dokan",
       "role": "WORDPRESS_WOOCOMMERCE_MARKETPLACE_ALTERNATIVE",
       "decision": "ALTERNATIVE_CANDIDATE_NOT_COSELECTED_WITH_AIMEOS",
-      "status": "STATIC_AUDIT_PARTIAL",
+      "status": "STATIC_AUDIT_EXPANDED_E2E_STRIPE_AND_MONEY_PATH_GATES_OPEN",
       "revenue_pathways": [
         "Marketplace transaction commission",
         "Merchant subscription or paid extension revenue where separate commercial rights exist",
@@ -272,14 +286,41 @@
         "plugin_entrypoint_blob_sha": "50378914380aa9c83343fe0a7f31ed8644650060",
         "license_declared": "GPLv2 or later in WordPress plugin readme and plugin header; root LICENSE path was not found",
         "runtime_observed": "Requires WordPress and WooCommerce; readme states WordPress 7.0+, WooCommerce 8.5.0+, PHP 7.4+; development instructions require Node 20+ and Composer",
-        "version_observed": "WordPress readme stable tag 5.3.9"
+        "version_observed": "WordPress readme stable tag 5.3.9",
+        "source_revision": "e9451f1955e98431f9ba370cea410fdbc654a07b",
+        "readme_sha256": "06758170c3b8ec70185cf6c1cab47c136e8781114a0672fb975fe9dda77f7e9d",
+        "workflow": {
+          "e2e_run": 50053020271,
+          "result": "environment_failure_before_tests",
+          "jobs": {
+            "success": 10,
+            "failure": 5,
+            "cancelled": 4
+          },
+          "phpunit_pr_run": 50052849378
+        },
+        "licence": "GPL-2.0-or-later",
+        "refund_fix": {
+          "revision": "e9451f1955e98431f9ba370cea410fdbc654a07b",
+          "tests": 3,
+          "phpunit_green": false
+        },
+        "test_findings": {
+          "stripe": "Stripe Express Payment Element mount timeouts; validation gate only.",
+          "vendor_resubmit": "Test uses payloads.adminAuth to seed prior document; page object requires vendor-owned media.",
+          "requireds": "Test expected undefined; REST returned {simple:true}; stale assertion.",
+          "permission": "WordPress 404; no evidence of settings exposure.",
+          "phpunit": "WP7.0.3 with WooCommerce10.8.2 requiring WP7.1; PHPUnit did not start."
+        }
       },
       "risks": [
-        "No root LICENSE file found at inspected path; review complete distributed file set and applicable GPL scope",
-        "Requires WordPress and WooCommerce; keep plugin and WooCommerce compatibility current",
-        "Dokan commercial PRO add-ons are separate products and rights are not included by this source repository",
-        "README scale/install statements are self-reported and not independent revenue evidence",
-        "Duplicates Aimeos marketplace role; choose one platform for first vertical slice"
+        "GPL-2.0-or-later; Dokan Pro is separate and not fully present in public source",
+        "Five E2E shards fail; Stripe block checkout mount unresolved P1",
+        "PHPUnit PR run fails environment setup before tests (WP/Woo matrix mismatch)",
+        "Vendor resubmit fixture uses admin-owned attachment contrary to vendor media scope",
+        "requireds test assertion stale; current REST response includes {simple:true}",
+        "permission test returns 404; not proof of settings exposure",
+        "Refund re-credit fix and three focused tests present, but no green PHPUnit on exact revision; partial refunds/idempotency/balance parity open"
       ],
       "test_evidence": {
         "static": "README, readme.txt and plugin entrypoint inspected",
@@ -287,7 +328,7 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "LICENSE_SCOPE_AND_WOOCOMMERCE_COMPATIBILITY_AUDIT",
+      "next_gate": "CLEAN_STRIPE_SANDBOX_TEST_FIX_WP_WOO_MATRIX_FIX_E2E_FIXTURES_AND_VERIFY_REFUND_LEDGER",
       "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
       "integration_priority": 3,
       "catalogue_snapshot_run33": {
@@ -1767,5 +1808,14 @@
     ],
     "decision": "Do not deploy either community extension unchanged; rebuild against current Paymenter gateway contract.",
     "candidate_code_executed": false
+  },
+  "commerce_delta_decision": {
+    "run": 35,
+    "aimeos": "ACTIVE_P1_CONDITIONAL_LARAVEL_COMMERCE",
+    "dokan": "ALTERNATIVE_WATCH_ONLY",
+    "saleor": "CROSS_STACK_COMPARATOR",
+    "active_audit_cohort_count": 15,
+    "production_approvals": 0,
+    "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
   }
 }

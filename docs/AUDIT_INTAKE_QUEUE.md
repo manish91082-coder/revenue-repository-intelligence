@@ -1,12 +1,12 @@
 # Prioritized Repository Audit Intake
 
-**Checkpoint:** GRRI-PHASE-2-004
-**Cohort origin:** Run #34, classifier v2.3 (14 curated software candidates: 13 retained from Run #33 + Paymenter)
+**Checkpoint:** GRRI-PHASE-2-004 · Run #35 commerce delta audited
+**Cohort origin:** Run #34 original 14 plus Aimeos as active audit candidate #15
 **Current curated software cohort:** 14 repositories from the exact Run #34 v2.3 shortlist  
 **Workflow-template asset lane:** 1 (Redsf/n8n-workflows; not deployable software)  
-**Separate README-pending leads:** 0; Aimeos and Dokan qualified in Run #35
-**Current catalogue:** Run #35, classifier v2.3 (17,804 records; exact rankable shortlist 2,754)
-**Frozen cohort source:** Run #34, classifier v2.3; Run #35 delta review pending before cohort promotion
+**Run #35 delta:** Aimeos promoted; Dokan alternative/watch-only
+**Current catalogue:** Run #35 v2.3; 17,804 records; 2,754 exact candidates
+**Cohort evolution:** Run #34 14-row baseline plus Aimeos; no production approval
 **Candidate runtime tests:** 0  
 **Production-approved integrations:** 0
 
@@ -71,14 +71,13 @@ Current source inspection confirms the following exists:
 
 - [Redsf/n8n-workflows](https://github.com/Redsf/n8n-workflows): classified by Run #34 as `WORKFLOW_TEMPLATE_COLLECTION`, score 17, reference/resource relevance. It remains a manual-review asset, not an executable runtime or software integration. Do not count it among the 14 software audit candidates.
 
-## Newly README-qualified Run #35 leads awaiting audit selection
+## Run #35 commerce delta decision
 
-These leads pass the v2.3 eight-condition predicate but are **not yet members of the frozen 14-row curated audit cohort**:
+- **Aimeos** (ID 31541210, score 57, MIT, PHP) is active audit candidate #15 and conditional Laravel-native commerce core. Four CircleCI PHP8.2–8.5/MySQL8 contexts passed; Scrutinizer errored. Ten internal packages use `dev-master`, no lockfile committed, CI uses composer update. P1: pin, lock, SBOM, locked CI.
+- **Dokan** (ID 80500715, score 48, GPL-2.0-or-later) remains WordPress/Woo alternative/watch-only. E2E dispatch cancelled with five failed shards. Product assertion is stale; resubmit fixture uses admin-owned media; permission route returns 404. Stripe block-checkout mount timeout is unresolved P1 validation. Refund re-credit fix awaits green PHPUnit and idempotency/partial-refund coverage.
+- **Saleor** remains a cross-stack comparator. Do not co-select two marketplace cores.
 
-| Repository | Run #35 evidence | Next action |
-|---|---|---|
-| [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | ID 31541210; score 57; SHA-256 eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f | Pin dev-master dependencies; inspect reproducibility/SBOM/security; compare with Saleor |
-| [getdokan/dokan](https://github.com/getdokan/dokan) | ID 80500715; score 48; SHA-256 06758170c3b8ec70185cf6c1cab47c136e8781114a0672fb975fe9dda77f7e9d | Verify full GPL scope, WooCommerce compatibility, dependencies and security |
+Full evidence: [AIMEOS_DOKAN_DELTA_AUDIT.md](AIMEOS_DOKAN_DELTA_AUDIT.md).
 
 ## Architecture choice rules
 

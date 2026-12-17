@@ -285,3 +285,6 @@ The Run #33 shortlist was independently recomputed at **1,464** using the exact 
 Recurso is the P0 conditional India-first billing candidate. Current source contains GSTR-1/GSTR-3B builders, government JSON mappers and authenticated routes, plus PostgreSQL ledger-invariant CI. ITC data, CDNUR, CA/GSTN validation, network egress proof, currency coverage and NIC IRN cancellation remain unresolved.
 
 Classifier **v2.3** adds `WORKFLOW_TEMPLATE_COLLECTION` for JSON workflow portfolios such as Redsf/n8n-workflows; the n8n runtime remains a separate software candidate. v2.3 is merged and Actions-verified in Runs #34 and #35. Run #35's first hosted sharded generation is verified; Run #36 remains the second-success stability gate.
+
+
+**Aimeos vs Dokan delta audit (17 Dec 2026):** Aimeos promoted as active audit candidate #15 and conditional Laravel-native commerce core; ten internal dev-master dependencies and missing lockfile remain P1 reproducibility gate despite four green CircleCI PHP/MySQL contexts. Dokan remains alternative/watch-only; E2E is not green and Stripe block-checkout validation remains open. See [Aimeos/Dokan audit](docs/AIMEOS_DOKAN_DELTA_AUDIT.md).

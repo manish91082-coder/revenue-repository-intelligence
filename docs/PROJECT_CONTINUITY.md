@@ -24,6 +24,13 @@
 - Independently verified actual revenue: 0; net profit: 0. Candidate runtime tests: 0; production-approved integrations: 0.
 - Run #35 is generation one. Run #36 must pass as the second consecutive hosted sharded scan before storage stability is declared.
 - Full audit: [RUN35_SHARDED_MIGRATION_AUDIT.md](RUN35_SHARDED_MIGRATION_AUDIT.md).
+## Commerce delta decision — Aimeos and Dokan
+
+Run #35 promotes Aimeos (ID31541210, score57, MIT) as active audit candidate #15 and conditional Laravel-native core. P1: ten internal dev-master packages, no composer.lock, composer update CI; four CircleCI contexts passed but Scrutinizer errored.
+
+Dokan (ID80500715, score48, GPL-2.0-or-later) remains alternative/watch-only. E2E run50053020271 cancelled (10 pass, 5 fail, 4 cancelled). Product requireds assertion is stale, vendor resubmit fixture uses admin-owned media, permission path 404; Stripe block-checkout mount remains unresolved. Latest develop has refund re-credit fix with three tests; green PHPUnit exact-revision not verified.
+
+Saleor remains comparator. Full audit: [AIMEOS_DOKAN_DELTA_AUDIT.md](AIMEOS_DOKAN_DELTA_AUDIT.md). Candidate runtime tests0; revenue/net profit0/0.
 ## Historical execution — Run #34 (2026-12-17)
 
 Run #34 was superseded by the verified Run #35 snapshot above.

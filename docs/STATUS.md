@@ -47,6 +47,9 @@ All 16,913 Run #34 IDs were preserved; 891 new IDs were added and none lost. Aim
 - Main Git tree contains manifest/all shards; old monolithic JSONL is absent.
 - Run #35 is generation one. Run #36 remains the second-success stability gate.
 - Full audit: [RUN35_SHARDED_MIGRATION_AUDIT.md](RUN35_SHARDED_MIGRATION_AUDIT.md).
+## Commerce candidate delta — Aimeos vs Dokan
+
+Aimeos is active P1 audit candidate #15, conditional Laravel-native commerce core: four CircleCI PHP/MySQL contexts passed; dependency reproducibility P1 remains open (ten internal dev-master dependencies, no lockfile, composer update CI). Dokan stays alternative/watch-only: E2E run 50053020271 cancelled with five failing shards; stale assertion and fixture defects separated; Stripe block-checkout mount validation remains open. Saleor is comparator. See [AIMEOS_DOKAN_DELTA_AUDIT.md](AIMEOS_DOKAN_DELTA_AUDIT.md). Active cohort 15; production approvals 0.
 ## Historical execution — Run #34
 
 | Item | Verified result |
