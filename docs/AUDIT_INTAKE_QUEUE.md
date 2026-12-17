@@ -2,7 +2,7 @@
 
 **Checkpoint:** GRRI-PHASE-2-004 · Run #35 commerce delta audited
 **Cohort origin:** Run #34 original 14 plus Aimeos as active audit candidate #15
-**Current curated software cohort:** 14 repositories from the exact Run #34 v2.3 shortlist  
+**Current active software audit cohort:** 15 repositories (Run #34 curated 14 + Aimeos candidate #15)  
 **Workflow-template asset lane:** 1 (Redsf/n8n-workflows; not deployable software)  
 **Run #35 delta:** Aimeos promoted; Dokan alternative/watch-only
 **Current catalogue:** Run #35 v2.3; 17,804 records; 2,754 exact candidates
@@ -12,7 +12,7 @@
 
 ## Exact shortlist predicate
 
-The Run #33 baseline cohort (14 rows) is retained for history. Run #34's v2.3 predicate returned 1,484 candidates. Run #35's raw artifact returned **2,754 / 2,754** under the same eight-condition predicate. The curated software audit cohort remains 14; do not automatically promote all leads. Aimeos and Dokan newly qualify and await audit prioritisation. Redsf remains a template asset. The admission predicate requires:
+The Run #33 cohort is historical. Run #34's v2.3 predicate returned 1,484 candidates; Run #35's raw artifact returned **2,754 / 2,754** under the same eight-condition predicate. The active cohort is Run #34's curated 14 plus Aimeos as audit candidate #15. Dokan remains alternative/watch-only and is not co-selected. Redsf remains a template asset. Audit admission is not production approval. The admission predicate requires:
 
 1. Repository type `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
 2. Not a superseded owner/name identity.
@@ -30,6 +30,7 @@ This proves discovery evidence integrity only. It does not prove source safety, 
 |---|---|---|---|
 | P0 | [recurso-dev/recurso](https://github.com/recurso-dev/recurso) | India-first SaaS billing, metering and ledger | Conditional billing core only; P1 GST INR/CDNUR/ITC, NIC CancelIRN and functional-currency gates remain open |
 | P1 | [saleor/saleor](https://github.com/saleor/saleor) | Headless commerce and order API | Commerce alternative; heavy Python/Postgres/Valkey stack |
+| P1 | [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | Laravel-native commerce and marketplace engine | Active candidate #15; conditional; 10 direct + 1 transitive dev-master refs; consuming-app lock + SBOM pending |
 | P1 | [getlago/lago](https://github.com/getlago/lago) | Usage billing and subscriptions | AGPL comparison hold; not co-selected with Recurso |
 | P2 | [polarsource/polar](https://github.com/polarsource/polar) | Hosted Merchant-of-Record provider | External provider only; India seller eligibility not confirmed |
 | P2 | [Paymug/paymug](https://github.com/Paymug/paymug) | Digital-product storefront and subscriptions | Mixed Apache/Commercial license and Cloudflare dependency hold |
@@ -73,7 +74,7 @@ Current source inspection confirms the following exists:
 
 ## Run #35 commerce delta decision
 
-- **Aimeos** (ID 31541210, score 57, MIT, PHP) is active audit candidate #15 and conditional Laravel-native commerce core. Four CircleCI PHP8.2–8.5/MySQL8 contexts passed; Scrutinizer errored. Ten internal packages use `dev-master`, no lockfile committed, CI uses composer update. P1: pin, lock, SBOM, locked CI.
+- **Aimeos** (ID 31541210, score 57, MIT, PHP) is active audit candidate #15 and conditional Laravel-native commerce core. Four CircleCI PHP8.2–8.5/MySQL8 contexts passed; Scrutinizer errored. Ten direct plus one transitive internal Aimeos packages use `dev-master`. The library's missing lockfile does not constrain consumers; the consuming Laravel app must own the authoritative lock. P1: stable tag provenance, root lock, SBOM and locked CI.
 - **Dokan** (ID 80500715, score 48, GPL-2.0-or-later) remains WordPress/Woo alternative/watch-only. E2E dispatch cancelled with five failed shards. Product assertion is stale; resubmit fixture uses admin-owned media; permission route returns 404. Stripe block-checkout mount timeout is unresolved P1 validation. Refund re-credit fix awaits green PHPUnit and idempotency/partial-refund coverage.
 - **Saleor** remains a cross-stack comparator. Do not co-select two marketplace cores.
 
@@ -166,3 +167,8 @@ The current-source review supersedes the earlier high-level note. Detailed file 
 **Currency correction:** the current `CurrencyExponent` helper supports 0-, 2- and 3-decimal currencies. This is not the outstanding risk. The outstanding issue is that the GST return mapper assumes INR paise and the ledger does not enforce its documented functional-currency boundary.
 
 Official references checked: [GST Portal GSTR-1 guide, including Table 9B CDNUR](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm); [GSTN FAQ, including IRN cancellation through Cancel API within 24 hours and active e-way-bill restriction](https://www.gstn.org.in/faqs-category-details).
+
+
+## Run #36 sharded storage stability gate — VERIFIED
+
+[Run #36](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50074550088) succeeded. Artifact 17126848271, SHA-256 `767691d93a9b8a09ae6841bf9f54dfd01a6f6481fa2ec8c8190a96853d4796a7`. 18,844 records, 128/128 shards, 18,844 immutable repository IDs, zero fallback identities. Shard/gzip digests and record equivalence verified; Run #35 previous generation retained; legacy monolith absent. PR #9 merged; PR CI Run #6 and main CI Run #7 passed 65/65 tests, including 14 storage tests. Full [Run #36 audit](RUN36_SHARDED_SCAN_AUDIT.md).
