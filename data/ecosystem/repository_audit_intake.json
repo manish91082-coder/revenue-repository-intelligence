@@ -1,29 +1,32 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-2-003",
+  "checkpoint": "GRRI-PHASE-2-004",
   "updated_at": "2026-12-17",
   "source": {
-    "run": 33,
-    "workflow_run_id": 50037618256,
-    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
-    "classifier": "2.2-third-party-api-profile-gated",
-    "catalogue_records": 16040,
-    "exact_verified_shortlist": 1464,
-    "metadata_leads_waiting_readme": 3924,
-    "artifact_id": 17107299125,
-    "artifact_sha256": "6bd3d33cf9a075d10cd777c6a9f77b37c13c6ad9c9271efe697be1c50f6e9cb7",
-    "generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
+    "run": 34,
+    "workflow_run_id": 50046660376,
+    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376",
+    "classifier": "2.3-workflow-template-collection-gated",
+    "catalogue_records": 16913,
+    "exact_verified_shortlist": 1484,
+    "metadata_leads_waiting_readme": 3854,
+    "artifact_id": 17113375543,
+    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3",
+    "generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
+    "scanner_head_sha": "54948aa46f5e90acf50d1a01ecb03848359a66fd",
     "exact_predicate": [
       "repository_type=SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
       "repository_lifecycle_state is not SUPERSEDED_NAME_REUSE",
       "revenue_relevance not in REFERENCE_OR_RESOURCE_DIRECTORY or REVIEW_REQUIRED",
-      "score >= 18",
-      "README fetched and analysed with a valid full raw-byte SHA-256",
-      "classification_version=2.2-third-party-api-profile-gated",
+      "revenue_relevance_score >= 18",
+      "readme_status=FETCHED_AND_ANALYZED",
+      "readme_sha256 is a full valid 64-character lowercase hexadecimal digest",
+      "classification_version=2.3-workflow-template-collection-gated",
       "analyzed_pushed_at matches pushed_at when pushed_at exists"
     ],
-    "independently_recomputed_count": 1464
+    "independently_recomputed_count": 1484,
+    "recomputation_method": "Run #34 raw JSONL artefact; exact predicate applied record-by-record."
   },
   "rules": {
     "shortlist_is_not_deployment_approval": true,
@@ -47,6 +50,617 @@
     ]
   },
   "selected_cohort": [
+    {
+      "id": "1303625215",
+      "repo": "recurso-dev/recurso",
+      "priority": "P0",
+      "score": 95,
+      "stars": 10,
+      "license": "MIT",
+      "language": "Go",
+      "evidence": "SELF_REPORTED_REVENUE_CLAIM",
+      "readme_sha256": "ba667211ad9d870b0ca264ed0fcee6344d560244f88e9be247d36d9e3e0d8ac6",
+      "role": "India-first SaaS billing, usage metering and ledger",
+      "decision": "CONDITIONAL_FIRST_BILLING_CORE",
+      "revenue": [
+        "billing migration/setup",
+        "usage and subscription billing implementation",
+        "managed billing/reconciliation service"
+      ],
+      "connects": [
+        "CRM -> customers/subscriptions",
+        "commerce -> quotes/orders/invoices",
+        "Razorpay/Stripe -> signed deduplicated webhook + settlement",
+        "NIC/IRP -> operator-configured e-invoice",
+        "ERP/BI -> export/read-only"
+      ],
+      "evidence_urls": [
+        "https://github.com/recurso-dev/recurso/blob/main/.github/workflows/ci.yml",
+        "https://github.com/recurso-dev/recurso/blob/main/internal/service/ledger_invariant_pg_test.go",
+        "https://github.com/recurso-dev/recurso/blob/main/internal/service/gstr3b.go",
+        "https://github.com/recurso-dev/recurso/blob/main/internal/service/gstr3b_gov.go",
+        "https://github.com/recurso-dev/recurso/blob/main/internal/service/gstr3b_test.go",
+        "https://github.com/recurso-dev/recurso/blob/main/internal/adapter/handler/gst.go",
+        "https://github.com/recurso-dev/recurso/blob/main/cmd/api/routes_v1.go",
+        "https://github.com/recurso-dev/recurso/blob/main/docs/india-data-residency.md"
+      ],
+      "risks": [
+        "GSTR-3B ITC values zero without purchase-side source data",
+        "GSTR-1 CDNUR unregistered credit notes omitted in v1",
+        "GSTN Returns Offline Tool validation and CA sign-off not verified",
+        "self-host egress unit tests exist but no network-level proof",
+        "single functional currency and exponent gaps need review",
+        "NIC CancelIRN is documented partial/soft no-op"
+      ],
+      "next_gate": "CA_GSTN_SCHEMA_EGRESS_CURRENCY_AND_SECURITY_AUDIT"
+    },
+    {
+      "id": "8162715",
+      "repo": "saleor/saleor",
+      "priority": "P1",
+      "score": 71,
+      "stars": 23669,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "6b285440fe799c8620470efc081157777636d822be759aa8bd812a9855548944",
+      "role": "Headless commerce and order API",
+      "decision": "CONDITIONAL_COMMERCE_ALTERNATIVE",
+      "revenue": [
+        "commerce implementation",
+        "managed headless storefront and integrations"
+      ],
+      "connects": [
+        "CRM -> customer",
+        "Saleor -> catalogue/cart/checkout/order master",
+        "payment adapter -> signed payment/refund events",
+        "ERP -> inventory/fulfilment"
+      ],
+      "evidence_urls": [
+        "https://github.com/saleor/saleor/blob/main/pyproject.toml",
+        "https://github.com/saleor/saleor/blob/main/uv.lock",
+        "https://github.com/saleor/saleor/blob/main/.github/workflows/tests.yaml",
+        "https://github.com/saleor/saleor/blob/main/CONTRIBUTING.md"
+      ],
+      "risks": [
+        "Python >=3.12,<3.13 and Django/Postgres/Valkey deployment profile",
+        "large dependency and plugin license inventory remains",
+        "contributor policy prohibits autonomous AI contributions/maintainer communications",
+        "one of Saleor/Aimeos/Dokan only"
+      ],
+      "next_gate": "DEPENDENCY_SBOM_TEST_CI_AND_DEPLOYMENT_COST_AUDIT"
+    },
+    {
+      "id": "464415161",
+      "repo": "getlago/lago",
+      "priority": "P1",
+      "score": 94,
+      "stars": 11000,
+      "license": "AGPL-3.0",
+      "language": "Go",
+      "evidence": "SELF_REPORTED_REVENUE_CLAIM",
+      "readme_sha256": "34b072f1122efd70b0f18287ecdb385ed50a765db1c5c16b10213226b29baf9d",
+      "role": "Usage metering and subscription billing alternative",
+      "decision": "AGPL_COMPARISON_HOLD",
+      "revenue": [
+        "metering migration",
+        "billing implementation and operations if license permits"
+      ],
+      "connects": [
+        "usage events -> pricing",
+        "subscriptions -> invoices/credits",
+        "provider -> collection/settlement"
+      ],
+      "evidence_urls": [
+        "https://github.com/getlago/lago/blob/main/README.md",
+        "https://github.com/getlago/lago/blob/main/LICENSE",
+        "https://github.com/getlago/lago/blob/main/docker-compose.yml"
+      ],
+      "risks": [
+        "AGPLv3 network copyleft review",
+        "README metrics are self-reported",
+        "compose contains development placeholder credentials",
+        "overlaps with Recurso and Meteroid"
+      ],
+      "next_gate": "AGPL_MONOREPO_SBOM_SECURITY_AND_TEST_AUDIT"
+    },
+    {
+      "id": "593558875",
+      "repo": "polarsource/polar",
+      "priority": "P2",
+      "score": 74,
+      "stars": 10562,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "54386497b1f28cd5bce73d63fc7ec9a092095875dcb49d2ca9d725f5ad7afad4",
+      "role": "Hosted Merchant-of-Record provider option",
+      "decision": "EXTERNAL_PROVIDER_ONLY_COUNTRY_ELIGIBILITY_PENDING",
+      "revenue": [
+        "checkout and MoR service subject to provider fees"
+      ],
+      "connects": [
+        "storefront -> hosted checkout",
+        "signed webhook -> order/payment",
+        "payout report -> ledger/bank reconciliation"
+      ],
+      "evidence_urls": [
+        "https://github.com/polarsource/polar/blob/main/README.md",
+        "https://github.com/polarsource/polar/blob/main/LICENSE"
+      ],
+      "risks": [
+        "not a self-host payment gateway",
+        "India seller eligibility and payout destination unverified",
+        "fees/refunds/tax coverage and provider contract not reviewed"
+      ],
+      "next_gate": "OFFICIAL_MERCHANT_ELIGIBILITY_FEES_PAYOUT_AND_TERMS"
+    },
+    {
+      "id": "1337346410",
+      "repo": "Paymug/paymug",
+      "priority": "P2",
+      "score": 95,
+      "stars": 94,
+      "license": "NOASSERTION",
+      "language": "TypeScript",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "6459b096c61f48e3538ce995310eb8418d6a61b66df2b8568ccba74ee9171941",
+      "role": "Digital product store and subscriptions",
+      "decision": "MIXED_LICENSE_CLOUDFLARE_INFRA_HOLD",
+      "revenue": [
+        "digital product checkout setup",
+        "store migration/support if licensed"
+      ],
+      "connects": [
+        "CRM -> customer",
+        "Paymug -> product/order",
+        "PayPal/Stripe/SEPay -> provider events",
+        "billing ledger -> invoice/refund"
+      ],
+      "evidence_urls": [
+        "https://github.com/Paymug/paymug/blob/main/README.md",
+        "https://github.com/Paymug/paymug/blob/main/LICENSE",
+        "https://github.com/Paymug/paymug/blob/main/LICENSE-PRO",
+        "https://github.com/Paymug/paymug/blob/main/package.json",
+        "https://github.com/Paymug/paymug/blob/main/package-lock.json"
+      ],
+      "risks": [
+        "Pro features under separate paid Paymug Commercial License",
+        "commercial hosting/redistribution restricted absent explicit permission",
+        "Cloudflare D1/Workers specific; email path references Workers Paid plan",
+        "demo credentials are demo-only"
+      ],
+      "next_gate": "FILE_LEVEL_LICENSE_DEPLOYMENT_PROVIDER_AND_SECURITY_REVIEW"
+    },
+    {
+      "id": "666069735",
+      "repo": "meteroid-oss/meteroid",
+      "priority": "P2",
+      "score": 88,
+      "stars": 1390,
+      "license": "AGPL-3.0",
+      "language": "Rust",
+      "evidence": "SELF_REPORTED_REVENUE_CLAIM",
+      "readme_sha256": "5fa6061c30731e0831ac3a2d645f8da5a0bfaebd19795d2de57aad233864bfb6",
+      "role": "Usage billing alternative",
+      "decision": "AGPL_COMPARISON_ONLY_NOT_COSELECTED_WITH_RECURSO",
+      "revenue": [
+        "usage metering migration",
+        "billing operations if legal model fits"
+      ],
+      "connects": [
+        "usage -> pricing/entitlement",
+        "billing -> invoices/subscriptions",
+        "provider -> settlement"
+      ],
+      "evidence_urls": [
+        "https://github.com/meteroid-oss/meteroid/blob/main/README.md",
+        "https://github.com/meteroid-oss/meteroid/blob/main/LICENSE",
+        "https://github.com/meteroid-oss/meteroid/blob/main/Cargo.toml",
+        "https://github.com/meteroid-oss/meteroid/blob/main/Cargo.lock"
+      ],
+      "risks": [
+        "large Rust multi-crate workspace",
+        "AGPL network copyleft",
+        "README claims self-reported",
+        "direct overlap with Recurso/Lago"
+      ],
+      "next_gate": "AGPL_WORKSPACE_SECURITY_AND_TEST_AUDIT"
+    },
+    {
+      "id": "1203556545",
+      "repo": "velobase/velobase-harness",
+      "priority": "P2",
+      "score": 92,
+      "stars": 616,
+      "license": "MIT",
+      "language": "TypeScript",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "74d5892c4cefed6daae5a4bd5772b490f5be6aab13b180a76b32940d8af3e343",
+      "role": "AI SaaS starter boilerplate",
+      "decision": "CONDITIONAL_STARTER_NOT_FINANCIAL_SYSTEM_OF_RECORD",
+      "revenue": [
+        "accelerate a validated paid AI SaaS build",
+        "setup/connectors/support"
+      ],
+      "connects": [
+        "identity -> customer/tenant",
+        "usage -> dedicated billing core",
+        "payment -> signed provider events",
+        "ledger -> authoritative reconciliation"
+      ],
+      "evidence_urls": [
+        "https://github.com/velobase/velobase-harness/blob/main/README.md",
+        "https://github.com/velobase/velobase-harness/blob/main/LICENSE",
+        "https://github.com/velobase/velobase-harness/blob/main/package.json",
+        "https://github.com/velobase/velobase-harness/blob/main/pnpm-lock.yaml"
+      ],
+      "risks": [
+        "not an independent accounting ledger",
+        "Node >=22.13, pnpm, PostgreSQL, Redis",
+        "large lockfile and infrastructure costs to review"
+      ],
+      "next_gate": "SOURCE_BOUNDARY_TEST_COVERAGE_TENANT_SECURITY_AND_COST"
+    },
+    {
+      "id": "70271182",
+      "repo": "eracle/OpenOutreach",
+      "priority": "P2",
+      "score": 80,
+      "stars": 4054,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "4d7f19de82419ba4eceba1916fcfd51ac09500d4f0145f5b705428ae9e27175d",
+      "role": "B2B lead discovery and outreach CLI",
+      "decision": "HUMAN_APPROVAL_PROVIDER_COST_PRIVACY_HOLD",
+      "revenue": [
+        "qualified lead research",
+        "CRM enrichment",
+        "human-reviewed outreach service"
+      ],
+      "connects": [
+        "licensed lead data -> provenance logged prospect",
+        "human review -> CRM",
+        "CRM -> outreach with suppression",
+        "paid client -> reconciled ledger"
+      ],
+      "evidence_urls": [
+        "https://github.com/eracle/OpenOutreach/blob/main/README.md",
+        "https://github.com/eracle/OpenOutreach/blob/main/LICENCE.md",
+        "https://github.com/eracle/OpenOutreach/blob/main/pyproject.toml"
+      ],
+      "risks": [
+        "paid lead-provider/email credit usage",
+        "can send email; no autonomous outreach",
+        "lawful basis, suppression and provider terms mandatory",
+        "separate openoutfind/openoutsend packages need license/cost review",
+        "no uv.lock at inspected path"
+      ],
+      "next_gate": "PROVIDER_COST_PRIVACY_ANTI_SPAM_AND_HUMAN_APPROVAL"
+    },
+    {
+      "id": "332880689",
+      "repo": "coollabsio/coolify",
+      "priority": "P2",
+      "score": 60,
+      "stars": 68371,
+      "license": "Apache-2.0",
+      "language": "PHP",
+      "evidence": "CAPABILITY_SIGNAL_IN_README",
+      "readme_sha256": "505d04af1d1dcf65a85478bd078223d6917ea2c05035b53a20b0b44878017c3e",
+      "role": "Self-hosted deployment platform",
+      "decision": "INTERNAL_INFRASTRUCTURE_OPTION_NOT_REVENUE_ENGINE",
+      "revenue": [
+        "reduce infrastructure/ops work",
+        "future managed deployment service if buyer exists"
+      ],
+      "connects": [
+        "build artifacts -> deployment",
+        "monitoring/backups/secrets -> ops",
+        "no financial record authority"
+      ],
+      "evidence_urls": [
+        "https://github.com/coollabsio/coolify/blob/main/README.md",
+        "https://github.com/coollabsio/coolify/blob/main/LICENSE"
+      ],
+      "risks": [
+        "does not generate demand or revenue directly",
+        "full server hardening/backup/restore/upgrade operations audit remains"
+      ],
+      "next_gate": "INFRA_SECURITY_BACKUP_AND_OPERATIONS_COST"
+    },
+    {
+      "id": "847006986",
+      "repo": "theopenlane/core",
+      "priority": "P2",
+      "score": 95,
+      "stars": 357,
+      "license": "Apache-2.0",
+      "language": "Go",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "a15c342114e35b1c4a23fdb44051adc47dc29a466b3c68674cac522ce21fadca",
+      "role": "B2B compliance automation vertical",
+      "decision": "CONDITIONAL_VERTICAL_SERVICE_OPTION",
+      "revenue": [
+        "compliance evidence implementation",
+        "managed SOC2/ISO/NIST readiness service"
+      ],
+      "connects": [
+        "CRM -> client/vendor",
+        "Openlane -> controls/evidence",
+        "cloud systems -> source evidence",
+        "billing core -> invoices"
+      ],
+      "evidence_urls": [
+        "https://github.com/theopenlane/core/blob/main/README.md",
+        "https://github.com/theopenlane/core/blob/main/LICENSE",
+        "https://github.com/theopenlane/core/blob/main/go.mod",
+        "https://github.com/theopenlane/core/blob/main/go.sum"
+      ],
+      "risks": [
+        "core behind hosted cloud product, not turnkey",
+        "large AWS/Azure/GCP/Cloudflare dependency surface",
+        "Go 1.27.5 and infra costs",
+        "buyer need must be validated"
+      ],
+      "next_gate": "FULL_SOURCE_SBOM_SECURITY_DEPLOYMENT_AND_BUYER"
+    },
+    {
+      "id": "1864233",
+      "repo": "frappe/erpnext",
+      "priority": "P1",
+      "score": 74,
+      "stars": 42205,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "c7d12496fddc6771a44d9c84dcaa6868eea52ef32aca5a6a68d5b59d88a7022b",
+      "role": "ERP finance, inventory and manufacturing",
+      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_DOLIBARR",
+      "revenue": [
+        "ERP implementation/migration",
+        "manufacturing/inventory customization",
+        "managed support"
+      ],
+      "connects": [
+        "commerce -> sales order/SKU",
+        "billing -> invoices/settlements",
+        "ERPNext -> stock/purchase/GL if selected"
+      ],
+      "evidence_urls": [
+        "https://github.com/frappe/erpnext/blob/develop/README.md",
+        "https://github.com/frappe/erpnext/blob/develop/license.txt",
+        "https://github.com/frappe/erpnext/blob/develop/pyproject.toml",
+        "https://github.com/frappe/erpnext/blob/develop/.github/workflows/server-tests-mariadb.yml"
+      ],
+      "risks": [
+        "GPL distribution duties",
+        "Python >=3.14 and Frappe >=17 dev dependency need released version confirmation",
+        "not alongside Dolibarr as second finance/stock master"
+      ],
+      "next_gate": "RELEASE_COMPATIBILITY_GPL_AND_SBOM"
+    },
+    {
+      "id": "202291859",
+      "repo": "chatwoot/chatwoot",
+      "priority": "P2",
+      "score": 63,
+      "stars": 41566,
+      "license": "NOASSERTION",
+      "language": "Ruby",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "00b1867b3e486325ff35a8d5194e937974a02cab39cbbc0a0d9846e3c1ff1ac7",
+      "role": "Customer support and retention",
+      "decision": "CONDITIONAL_SUPPORT_LICENSE_RECONCILIATION_REQUIRED",
+      "revenue": [
+        "support desk setup",
+        "managed customer support/retention"
+      ],
+      "connects": [
+        "CRM -> customer identity",
+        "commerce -> order context",
+        "orchestrator -> approved notifications",
+        "BI -> support/retention"
+      ],
+      "evidence_urls": [
+        "https://github.com/chatwoot/chatwoot/blob/develop/README.md",
+        "https://github.com/chatwoot/chatwoot/blob/develop/LICENSE",
+        "https://github.com/chatwoot/chatwoot/blob/develop/enterprise/LICENSE"
+      ],
+      "risks": [
+        "catalog NOASSERTION; root MIT outside enterprise folder, separate enterprise commercial license",
+        "messaging providers separate terms/costs",
+        "file-level dependency rights remain"
+      ],
+      "next_gate": "FILE_LEVEL_LICENSE_CHANNEL_AND_TENANT_SECURITY"
+    },
+    {
+      "id": "1957456",
+      "repo": "Dolibarr/dolibarr",
+      "priority": "P1",
+      "score": 95,
+      "stars": 7980,
+      "license": "GPL-3.0",
+      "language": "PHP",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "dcdfa05f3133340f151c42f8bfdd13f0a0bdf13228b7da66862c0ea180efc830",
+      "role": "SMB ERP, CRM, invoicing and stock",
+      "decision": "CONDITIONAL_ERP_ALTERNATIVE_TO_ERPNEXT",
+      "revenue": [
+        "ERP installation/migration/customization",
+        "managed ERP support"
+      ],
+      "connects": [
+        "CRM/commerce -> customer/order/SKU/stock",
+        "billing -> invoice/settlement summary",
+        "Dolibarr -> stock/finance master only if chosen"
+      ],
+      "evidence_urls": [
+        "https://github.com/Dolibarr/dolibarr/blob/develop/README.md",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/COPYRIGHT"
+      ],
+      "risks": [
+        "GPL-3+ distribution obligations",
+        "third party libraries and CC-BY images and trademark rules",
+        "not alongside ERPNext as a duplicate ERP master"
+      ],
+      "next_gate": "GPL_COMPONENT_LICENSE_AND_TEST_INVENTORY"
+    },
+    {
+      "id": "547094968",
+      "repo": "Paymenter/Paymenter",
+      "priority": "P2",
+      "score": 67,
+      "stars": 2895,
+      "license": "MIT (LICENSE file manually inspected; GitHub catalogue SPDX metadata is null)",
+      "language": "PHP",
+      "evidence": "CAPABILITY_DOCUMENTED",
+      "readme_sha256": "0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2",
+      "classification_version": "2.3-workflow-template-collection-gated",
+      "pushed_at": "2026-12-10T19:34:32Z",
+      "analyzed_pushed_at": "2026-12-10T19:34:32Z",
+      "role": "Hosting subscription billing and service provisioning",
+      "decision": "SPECIALIZED_HOSTING_BILLING_CANDIDATE_NOT_GENERAL_COMMERCE_OR_BILLING_CORE",
+      "revenue": [
+        "hosting subscriptions",
+        "provisioned software-service subscriptions",
+        "managed hosting setup and support"
+      ],
+      "connects": [
+        "CRM -> account/customer identity",
+        "Offer catalogue -> hosting plans/add-ons",
+        "Paymenter -> invoice/subscription/customer portal",
+        "Provisioning adapter -> create/suspend/renew service",
+        "Payment adapter -> signed provider status",
+        "Settlement ledger -> refunds/fees/payout reconciliation"
+      ],
+      "evidence_urls": [
+        "https://github.com/Paymenter/Paymenter/blob/master/README.md",
+        "https://github.com/Paymenter/Paymenter/blob/master/LICENSE",
+        "https://github.com/Paymenter/Paymenter/blob/master/composer.json",
+        "https://github.com/Paymenter/Paymenter/blob/master/phpunit.xml",
+        "https://github.com/Paymenter/Paymenter/blob/master/package.json"
+      ],
+      "risks": [
+        "Specialist hosting/service subscription billing, not a general multi-vendor commerce engine or universal billing core",
+        "Actual payment integrations, webhook signatures/idempotency, refunds and settlement need further source audit",
+        "PHP 8.3+ and Laravel 13 narrow deployment compatibility; MariaDB operations required",
+        "MIT LICENSE was manually inspected, but dependency, security and operational obligations remain",
+        "Unit and Feature suites are declared in phpunit.xml but have not been executed"
+      ],
+      "next_gate": "PAYMENT_ADAPTER_AND_PROVISIONING_SOURCE_AUDIT"
+    }
+  ],
+  "metadata_pending_readme": [
+    {
+      "id": "31541210",
+      "repo": "aimeos/aimeos-laravel",
+      "priority": "P1",
+      "score": 36,
+      "license": "MIT",
+      "readme_status": "NOT_ATTEMPTED",
+      "next": "Fetch/hash README and current-classify; pin dev-master dependencies; compare with Saleor before choosing."
+    },
+    {
+      "id": "80500715",
+      "repo": "getdokan/dokan",
+      "priority": "P2",
+      "score": 44,
+      "license": "NOASSERTION",
+      "readme_status": "NOT_ATTEMPTED",
+      "next": "Fetch/hash README and current-classify; complete full GPL scope and WooCommerce compatibility review."
+    }
+  ],
+  "other_existing_register_followups": [
+    {
+      "repo": "twentyhq/twenty",
+      "issue": "Readme/classifier record stale; catalogue SPDX NOASSERTION despite manual AGPL/Enterprise boundary audit; refresh first."
+    },
+    {
+      "repo": "knadh/listmonk",
+      "issue": "Catalogue classifier is v2.1, not current v2.2; refresh README and license before admission."
+    },
+    {
+      "repo": "activepieces/activepieces",
+      "issue": "Manual license split audit exists but current catalogue row absent from selected run snapshot; re-discover/confirm."
+    },
+    {
+      "repo": "apache/superset",
+      "issue": "Defer until a paid reporting use-case and read-only data mart exist."
+    },
+    {
+      "repo": "cashfree/cashfree-pg-sdk-php",
+      "issue": "SDK test placeholders and merchant terms/fees/KYC/payout/settlement still need review."
+    },
+    {
+      "repo": "razorpay/razorpay-php",
+      "issue": "Score 16 below shortlist threshold 18; keep as provider adapter research lane, not shortlist candidate."
+    }
+  ],
+  "current_catalogue_snapshot": {
+    "run": 34,
+    "workflow_run_id": 50046660376,
+    "classifier": "2.3-workflow-template-collection-gated",
+    "catalogue_records": 16913,
+    "reported_readme_verified_relevance_candidates": 1484,
+    "independently_recomputed_shortlist": 1484,
+    "metadata_leads_waiting_readme": 3854,
+    "readme_hash_verified": 5783,
+    "readme_hash_pending": 10951,
+    "readme_unavailable": 179,
+    "current_classifier_readmes": 1498,
+    "actual_revenue_verified": 0,
+    "net_profit_verified": 0,
+    "artifact_id": 17113375543,
+    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3"
+  },
+  "intake_reconciliation": {
+    "historical_run33_cohort_preserved": true,
+    "historical_run33_cohort_count": 14,
+    "exact_v2_3_shortlist_recomputation_required": false,
+    "exact_v2_3_shortlist_count": 1484,
+    "current_software_audit_cohort_count": 14,
+    "current_software_cohort_membership": "13 continuing verified software candidates from the Run #33 cohort + Paymenter/Paymenter newly admitted",
+    "current_template_asset_count": 1,
+    "moved_to_template_asset_lane": [
+      "Redsf/n8n-workflows"
+    ],
+    "metadata_pending_readme_count": 2,
+    "metadata_pending": [
+      "aimeos/aimeos-laravel",
+      "getdokan/dokan"
+    ],
+    "candidate_runtime_tests_executed": 0,
+    "production_approval_count": 0,
+    "independently_verified_revenue": 0,
+    "independently_verified_net_profit": 0,
+    "note": "The exact Run #34 raw-artifact predicate was independently recomputed. Paymenter now qualifies; Aimeos and Dokan remain metadata-only; Redsf is kept as an asset, not a software candidate."
+  },
+  "historical_source_run33": {
+    "run": 33,
+    "workflow_run_id": 50037618256,
+    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
+    "classifier": "2.2-third-party-api-profile-gated",
+    "catalogue_records": 16040,
+    "exact_verified_shortlist": 1464,
+    "metadata_leads_waiting_readme": 3924,
+    "artifact_id": 17107299125,
+    "artifact_sha256": "6bd3d33cf9a075d10cd777c6a9f77b37c13c6ad9c9271efe697be1c50f6e9cb7",
+    "generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
+    "exact_predicate": [
+      "repository_type=SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+      "repository_lifecycle_state is not SUPERSEDED_NAME_REUSE",
+      "revenue_relevance not in REFERENCE_OR_RESOURCE_DIRECTORY or REVIEW_REQUIRED",
+      "score >= 18",
+      "README fetched and analysed with a valid full raw-byte SHA-256",
+      "classification_version=2.2-third-party-api-profile-gated",
+      "analyzed_pushed_at matches pushed_at when pushed_at exists"
+    ],
+    "independently_recomputed_count": 1464
+  },
+  "historical_selected_cohort_run33": [
     {
       "id": "1303625215",
       "repo": "recurso-dev/recurso",
@@ -535,81 +1149,18 @@
       "next_gate": "V2_3_TEMPLATE_TYPE_AND_MANUAL_REVIEW"
     }
   ],
-  "metadata_pending_readme": [
+  "selected_template_assets": [
     {
-      "id": "31541210",
-      "repo": "aimeos/aimeos-laravel",
-      "priority": "P1",
-      "score": 36,
-      "license": "MIT",
-      "readme_status": "NOT_ATTEMPTED",
-      "next": "Fetch/hash README; pin dev-master dependencies; compare with Saleor before choosing."
-    },
-    {
-      "id": "547094968",
-      "repo": "Paymenter/Paymenter",
-      "priority": "P2",
-      "score": 45,
-      "license": "MIT",
-      "readme_status": "NOT_ATTEMPTED",
-      "next": "Fetch/hash README; complete provisioner/payment/refund/settlement audit; hosting billing only."
-    },
-    {
-      "id": "80500715",
-      "repo": "getdokan/dokan",
-      "priority": "P2",
-      "score": 44,
-      "license": "NOASSERTION",
-      "readme_status": "NOT_ATTEMPTED",
-      "next": "Fetch/hash README; full GPL scope and WooCommerce compatibility; compare only with Saleor/Aimeos."
+      "id": "1270822619",
+      "repo": "Redsf/n8n-workflows",
+      "priority": "ASSET_ONLY",
+      "repository_type": "WORKFLOW_TEMPLATE_COLLECTION",
+      "score": 17,
+      "license": "MIT (prior static README/LICENSE inspection)",
+      "readme_sha256": "7b36c660cbc7c468c47b70d0eecf3d5c0dd66b6886f95cfefe2eb130c2a769a0",
+      "classification_version": "2.3-workflow-template-collection-gated",
+      "decision": "TEMPLATE_ASSET_ONLY_NOT_DEPLOYABLE_RUNTIME",
+      "next_gate": "MANUAL_TEMPLATE_LICENSE_SECURITY_AND_CREDENTIAL_REVIEW"
     }
-  ],
-  "other_existing_register_followups": [
-    {
-      "repo": "twentyhq/twenty",
-      "issue": "Readme/classifier record stale; catalogue SPDX NOASSERTION despite manual AGPL/Enterprise boundary audit; refresh first."
-    },
-    {
-      "repo": "knadh/listmonk",
-      "issue": "Catalogue classifier is v2.1, not current v2.2; refresh README and license before admission."
-    },
-    {
-      "repo": "activepieces/activepieces",
-      "issue": "Manual license split audit exists but current catalogue row absent from selected run snapshot; re-discover/confirm."
-    },
-    {
-      "repo": "apache/superset",
-      "issue": "Defer until a paid reporting use-case and read-only data mart exist."
-    },
-    {
-      "repo": "cashfree/cashfree-pg-sdk-php",
-      "issue": "SDK test placeholders and merchant terms/fees/KYC/payout/settlement still need review."
-    },
-    {
-      "repo": "razorpay/razorpay-php",
-      "issue": "Score 16 below shortlist threshold 18; keep as provider adapter research lane, not shortlist candidate."
-    }
-  ],
-  "current_catalogue_snapshot": {
-    "run": 34,
-    "workflow_run_id": 50046660376,
-    "classifier": "2.3-workflow-template-collection-gated",
-    "catalogue_records": 16913,
-    "reported_readme_verified_relevance_candidates": 1484,
-    "metadata_leads_waiting_readme": 3854,
-    "readme_hash_verified": 5783,
-    "readme_hash_pending": 10951,
-    "readme_unavailable": 179,
-    "actual_revenue_verified": 0,
-    "net_profit_verified": 0
-  },
-  "intake_reconciliation": {
-    "selected_cohort_remains_frozen_from_run": 33,
-    "selected_cohort_count": 14,
-    "current_source_run": 34,
-    "exact_v2_3_shortlist_recomputation_required": true,
-    "workflow_template_asset_must_not_be_treated_as_runtime": true,
-    "candidate_runtime_tests_executed": 0,
-    "production_approval_count": 0
-  }
+  ]
 }
