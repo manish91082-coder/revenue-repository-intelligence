@@ -199,3 +199,8 @@ These are catalogue classification counts, not deployable products or evidence o
 Paymenter is now admitted to the 14-row software audit cohort, but the focused static review supports only a **conditional hosting-billing component** decision. Its built-in Stripe/PayPal/Mollie adapters do not establish domestic India collection; four P1 findings remain around India provider eligibility, refund idempotency/atomicity, Stripe event replay and Mollie invoice matching. Three P2 findings remain around fees/settlement, provisioning state and provider-specific test coverage. The full evidence and source SHAs are recorded in the registry and [audit queue](AUDIT_INTAKE_QUEUE.md).
 
 No candidate project runtime tests were executed and production approval remains 0. Next: audit custom Cashfree/Razorpay gateway feasibility and the refund/webhook contracts, while catalogue sharding remains the next repository engineering gate.
+
+
+## India gateway adapter discovery — reference-only
+
+Two Paymenter-specific community repositories were found and statically inspected: Cashfree-Paymenter and Razorpay-Paymenter. Both are MIT but stale (last pushed April 2025), claim Paymenter v1.x compatibility, have no tests/CI in the inspected repository trees, do not mark secret settings encrypted, do not implement refunds, and lack durable event-dedup/complete invoice reconciliation. The exact findings and source SHAs are in the registry. **Neither should be deployed unchanged.** A hardened rebuild specification is now committed at [INDIA_GATEWAY_ADAPTER_SPEC.md](INDIA_GATEWAY_ADAPTER_SPEC.md).
