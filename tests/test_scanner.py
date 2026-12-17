@@ -49,7 +49,9 @@ The official AWS SDK for Ruby helps developers integrate with AWS services.
         self.assertNotIn("AWS Marketplace", overview)
         self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
         self.assertLess(result["revenue_relevance_score"], scanner.CONFIG["minimum_revenue_relevance_score"])
-        self.assertIn("payment_infrastructure", result["categories"])
+        # Full-document category tags are not generated from rows dropped by the overview extractor.
+        self.assertIn("saas_billing", result["categories"])
+        self.assertNotIn("payment_infrastructure", result["categories"])
 
     def test_official_plugin_catalog_is_reference_directory(self):
         text = "Official Cursor plugins for popular developer tools. Each plugin is a standalone directory at the repository root with its own plugin manifest."
