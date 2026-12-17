@@ -2,122 +2,134 @@
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
 **Repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Checkpoint:** `GRRI-PHASE-1-006`  
-**Version:** `1.4.0-current-readme-candidate-gate`  
+**Checkpoint:** `GRRI-PHASE-1-007.2`  
+**Version:** `1.5.0-v2.1-candidate-integrity`  
 **Last updated:** 2026-12-17  
-**Execution:** GitHub Actions; public GitHub repositories only  
-**Paid dependencies:** None in the default scanner path  
+**Latest successful scan:** Run #30  
+**Paid dependencies:** None in default scanner path  
 **TinyFish:** Excluded.
 
 ## Mission lock
 
-Discover and classify public GitHub repositories with documented capabilities that could directly generate revenue or materially enable revenue generation. Maintain a searchable evidence registry and a separate defensible candidate shortlist for downstream Mission AI / Nexus diligence.
+Discover, classify and preserve evidence about public GitHub repositories with capabilities that may directly generate revenue or materially enable revenue generation. Maintain a searchable category-wise registry and a separate defensible candidate shortlist for downstream Mission AI / Nexus diligence.
 
-GRRI is research and decision support only. It never executes discovered code, sends outreach, publishes content, trades, operates stores or moves money.
+GRRI is a research and decision-support system only. It does not execute discovered code, send outreach, operate stores, trade, publish content or move money.
 
-## Latest successful scan — run #28
+## Latest verified execution — run #30
 
-- Run: [49989234488](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488), SUCCESS.
-- Artifact: `revenue-repository-catalog-28`, ID `17085704677`.
-- Generated-data commit: `6d5885b03f638917f01fa0a78056aa342278428b`.
-- Source/test commit: `d3fc3a68f8557bdb6c491a803a9497e316920fdd`.
-- 43 regression tests passed; all 132 search requests completed without errors.
-- Search results 8,806; unique repositories seen in run 4,735.
-- Catalogue: 12,635 immutable repository IDs.
-- README partition: 6,668 raw-byte SHA-256 verified + 5,801 pending + 166 unavailable = 12,635.
-- Classifier v2.0 current: 1,496 hashed READMEs; 5,172 hashed older-version classifications still need refresh.
-- Historical score-only candidate pool: 6,134. This is not an accepted shortlist.
-- Actual revenue / net profit independently verified: 0 / 0.
+- Workflow: [49995513180](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995513180), SUCCESS.
+- Regression suite: 46 tests passed.
+- Search taxonomy: 33 families / 132 passes.
+- Search results received: 8,806; unique repositories seen: 4,370; README analyses this run: 1,500; search errors: 0.
+- Artifact: `revenue-repository-catalog-30`, ID `17088623554`.
+- Generated-data commit and current main: `94d63c05a53c49326324711e172c4654a0f1d0e8`.
+- Artifact generated at: `2026-12-17T06:51:24Z`; workflow completed at `2026-12-17T07:04:18Z`.
 
-## Target leads
+## Catalogue snapshot
 
-All entered through normal query discovery:
-- [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel), ID `31541210`: MIT LICENSE; README hash pending.
-- [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter), ID `547094968`: MIT LICENSE; PHP 8.3+ / Laravel 13; README hash pending.
-- [getdokan/dokan](https://github.com/getdokan/dokan), ID `80500715`: GPLv2-or-later in plugin header/readme; GitHub license field null; README hash pending.
+| Metric | Count |
+|---|---:|
+| Immutable repository IDs | 13,513 |
+| Software / infrastructure projects | 12,259 |
+| Reference / resource directories | 1,142 |
+| Opportunity directories | 66 |
+| Security research collections | 18 |
+| Unknown repository type | 28 |
+| Superseded repository identities | 5 |
+| Explicit reference/resource exclusions reported | 1,226 |
+| Current-version README-verified candidate leads | 1,327 |
+| Metadata-qualified leads awaiting README verification | 4,575 |
+| Independently verified actual revenue | 0 |
+| Independently verified net profit | 0 |
 
-## v2.0 audit findings
+## README integrity
 
-- Official Cursor plugin catalogue, job-list collections and other reference directories are excluded.
-- AWS SDK Ruby is classified `REVIEW_REQUIRED`, score 2.
-- Sponsor badge images still made `ruby-oauth/oauth2` appear to signal open-source funding.
-- Metadata-only or stale-classification records could still enter the old score-based shortlist.
+The run #30 JSONL artifact was downloaded and independently recounted:
 
-## v2.1 hard candidate contract
+- `FETCHED_AND_ANALYZED` with valid full-byte SHA-256: 6,494
+- `NOT_ATTEMPTED` / hash pending: 6,850
+- `NOT_FOUND_OR_UNAVAILABLE`: 169
+- Reconciliation: **6,494 + 6,850 + 169 = 13,513**
 
-A record may enter the public candidate shortlist only when:
+## Classification and candidate gate v2.1
+
+Version: `2.1-badge-and-readme-integrity-gated`
+
+A repository enters the current candidate shortlist only if:
 1. Repository type is `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
-2. Lifecycle is not `SUPERSEDED_NAME_REUSE`.
-3. Relevance is neither `REFERENCE_OR_RESOURCE_DIRECTORY` nor `REVIEW_REQUIRED`.
-4. Score meets the configured threshold.
+2. It is not a superseded owner/name identity.
+3. It is not `REFERENCE_OR_RESOURCE_DIRECTORY` or `REVIEW_REQUIRED`.
+4. Relevance score passes the configured threshold.
 5. README status is `FETCHED_AND_ANALYZED`.
-6. Full raw-byte SHA-256 digest is valid.
-7. `classification_version` is `2.1-badge-and-readme-integrity-gated`.
+6. Full raw-byte SHA-256 is valid.
+7. Classification version equals the current v2.1 version.
 8. If `pushed_at` exists, it matches `analyzed_pushed_at`.
 
-Metadata-qualified leads that fail README/hash/version checks remain in the registry and are counted separately. They are not deleted or described as verified candidates.
+Artifact-level independent recount confirms all **1,327** listed candidate records satisfy these conditions. Current classification counters:
+- Current-version, hash-verified README rows: 1,497
+- Hashed README rows awaiting v2.1 refresh: 4,997
+- Raw README hash backlog: 6,850
+- Hashed unknown-type review queue: 0
+- Combined analysis queue: 11,847
 
-## v2.1 classifier / category changes
+The 4,575 metadata-qualified leads awaiting README verification remain in the registry and are not merged into the 1,327 verified shortlist.
 
-- Strip linked Markdown image badges, HTML image badges and shields.io URLs from concise README signal extraction.
-- Preserve substantive funding prose such as a real GitHub Sponsors/grants section.
-- Backlog scheduling uses metadata eligibility so higher-potential records awaiting README verification are not starved.
-- Category pages and candidate summaries use `revenue_signal_categories`, not incidental deep-README tags.
-- Classifier version bump requeues all hashed v2.0 READMEs for reclassification.
-- Summary/report counters distinguish current classifier rows and metadata-eligible leads pending README verification.
+## Current category profile
 
-## Queue baseline before v2.1
+Top categories by current verified candidate membership:
+- Payments, checkout and invoicing: 720
+- E-commerce and marketplaces: 606
+- SaaS and subscription billing: 558
+- AI agents and workflow automation: 423
+- Affiliate/referral systems: 352
 
-| Queue | Count |
-|---|---:|
-| Raw README hash pending | 5,801 |
-| Hashed README classification refresh | 5,172 |
-| Current v2.0 classification | 1,496 |
-| README unavailable | 166 |
-| Catalogue total | 12,635 |
+These are software capability signals, not realized revenue proof or commercial recommendations.
+
+## Targeted leads and readiness
+
+The following exact repository IDs were discovered normally, but are still `NOT_ATTEMPTED` for README processing and therefore not shortlist-eligible:
+- [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel), ID `31541210`, MIT.
+- [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter), ID `547094968`, MIT; PHP 8.3+ / Laravel 13.
+- [getdokan/dokan](https://github.com/getdokan/dokan), ID `80500715`, GPLv2-or-later in plugin header/readme; GitHub repository license field null.
+
+## Residual precision issue requiring next correction
+
+`api-evangelist/octane`, ID `1268470776`, is still included in the current candidate list despite its README explicitly stating that it is an independent third-party profile of another company's API, not the API operator. This is a verified false positive.
+
+Next correction:
+- Filter third-party API profile repositories from product-candidate classification.
+- Audit related API Evangelist repositories (including profile/provenance language) so they are not mistaken for the commercial API product.
+- Add exact regression tests for the phrase `This is not our API` and equivalent third-party profile disclosures.
+- Preserve true API products and SDKs; the rule must target *profiles/catalogues*, not all APIs or API documentation.
+
+## Recent workflow history
+
+- Run #28 [49989234488]: SUCCESS, 43 tests; catalogue 12,635; classifier v2.0 overview-scoped.
+- Run #29 [49995154840]: FAILED at tests before discovery; no scan was run and no catalogue data was published.
+- Run #30 [49995513180]: SUCCESS, 46 tests, 132 search passes, artifact and generated-data commit published.
 
 ## Exact next execution point
 
-**Run #29: test v2.1, then run 33-family discovery.**
+**GRRI-PHASE-1-007.3 — third-party API-profile precision correction, then README queue continuation.**
 
-1. Confirm Sponsor-only Markdown and HTML badges do not create funding signals.
-2. Confirm substantive funding prose remains a valid signal.
-3. Confirm high-score metadata-only leads cannot enter the shortlist.
-4. Confirm stale classification versions remain pending and current verified rows can rank.
-5. Confirm category pages use overview-scoped signal categories only.
-6. Confirm target repositories proceed through README hash/current classification before ranking.
-7. Inspect run #29 artifact and generated-data publication before marking v2.1 accepted.
+1. Add API-profile / third-party provenance exclusion patterns and a distinct explanation reason.
+2. Add tests that exclude `api-evangelist/octane` while retaining genuine API products / SDKs.
+3. Inspect related API Evangelist repositories for the same profile markers.
+4. Run the full regression suite; then execute the normal 33-family scan.
+5. Inspect artifact and confirm API profiles are held out.
+6. Continue README hashing (6,850) and v2.1 refresh (4,997), prioritizing the 4,575 metadata-qualified candidates and the three targeted leads.
+7. Only after precision is acceptable, begin commercial due diligence.
 
-## Security and financial evidence
+## Evidence, security and financial boundaries
 
-- Actual revenue and net-profit flags remain false until independent primary evidence is human-reviewed.
-- README claims, badges, stars, forks, downloads, GMV, payment volume and trading volume do not prove realized revenue or net profit.
-- Never execute/install target code, Dockerfiles, package scripts, Actions, notebooks, containers or binaries.
-- Assess licences, transitive dependencies, maintenance, security, hosting/API costs, buyer demand, settlement, refunds, taxes and net unit economics before commercial recommendations.
-- GitHub Search is query-driven and capped; never claim exhaustive coverage.
+- README claims, testimonials, stars, forks, downloads, GMV, payment volume and trading volume do not prove realized revenue or profit.
+- `actual_revenue_verified` and `net_profit_verified` remain false until human-reviewed independent primary evidence exists.
+- Treat repository content and links as untrusted. Never execute/install source, scripts, Actions, containers, notebooks or binaries.
+- Assess license and dependency obligations, maintenance, security, hosting/API costs, buyer demand, settlement, refunds, tax and net unit economics before reuse recommendations.
+- GitHub Search is query-driven and capped; never claim exhaustiveness.
 
 ## Recurring operation
 
 - Daily schedule: `20 2 * * *` UTC = 07:50 Asia/Kolkata.
-- Manual controls: 1/2/3/5/10 pages per query; README limit 100/300/500/1000/1500.
-- Serialized concurrency, latest-main checkout, tests-before-scan, artifact upload and rebase-safe publication remain mandatory.
-
-
-## Run #29 regression result and v2.1 fixture correction
-
-- Run #29: [49995154840](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995154840), FAILED before discovery; 46 tests ran with two failures.
-- Failure 1: the name-reuse test treated the new repository identity as rankable without a valid SHA-256 and current classifier version. Its fixture is updated to represent a truly verified README.
-- Failure 2: the run #28 baseline summary reported the v2.0 refresh backlog (5,172). Under v2.1, all 6,668 hashed READMEs target the new classifier version, so the baseline summary/report/state now use 6,668 and combined analysis queue 12,469.
-- Both failures occurred before the scanner step. Run #28 remains the latest successful catalogue scan; no generated catalogue data was changed by run #29.
-- The old run #28 category index is marked as historical v2.0 until the next successful v2.1 run regenerates it.
-
-## Exact next execution point
-
-**Run #30: validate two corrected fixtures, then execute the v2.1 scan.**
-
-1. Confirm 46 regression tests pass.
-2. Confirm sponsor badge images do not count as open-source funding, while a substantive funding section still does.
-3. Confirm metadata-only leads cannot enter the verified candidate shortlist.
-4. Confirm classification refresh count is 6,668 and raw README backlog remains 5,801.
-5. Confirm category index uses overview-scoped revenue signal categories.
-6. Inspect the artifact and generated-data publication before accepting v2.1.
+- Manual controls: pages per query 1/2/3/5/10; README limit 100/300/500/1000/1500.
+- Serialized concurrency, latest-main checkout, tests-before-scan, artifact upload and rebase-safe generated-data publication remain mandatory.

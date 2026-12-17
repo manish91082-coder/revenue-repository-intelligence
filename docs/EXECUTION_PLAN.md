@@ -3,80 +3,71 @@
 ## Phase 0 — Bootstrap — COMPLETE
 
 - [x] Define mission, scope and no-drift boundary.
-- [x] Define revenue capability and evidence-verification taxonomy.
-- [x] Build JSONL canonical store plus CSV/Markdown/JSON exports.
-- [x] Implement scanner and GitHub Actions workflow.
-- [x] Publish source, tests, configuration and operating documentation.
-- [x] Create public repository and preserve initial commit.
-- [x] Verify hosted scans and rebase-safe data publication.
+- [x] Define revenue capability and evidence taxonomy.
+- [x] Build JSONL canonical store and CSV/Markdown/JSON exports.
+- [x] Implement scanner, regression suite and GitHub Actions.
+- [x] Publish operating documentation and continuity records.
+- [x] Establish latest-main checkout, serialized concurrency, artifact upload and rebase-safe publication.
 
-## Phase 1 — Discovery engine — LIVE
+## Phase 1 — Discovery engine — OPERATIONAL
 
-- [x] Run 33 query families × 4 bounded search passes, one page per pass.
-- [x] Run tests before discovery.
+- [x] 33 query families × 4 bounded search passes = 132 search requests.
+- [x] Search public GitHub metadata and README content without executing source.
 - [x] Deduplicate by immutable GitHub repository ID.
-- [x] Maintain complete raw-byte README SHA-256.
-- [x] Fail closed for unknown/excluded repository types.
-- [x] Reconcile owner/name reuse while preserving historical IDs.
-- [x] Publish run #24 successfully with 11,136 records.
-- [ ] Validate overview-scoped relevance classifier and hard REVIEW_REQUIRED exclusion in run #26.
-- [ ] Confirm versioned refresh reduces false positive/saturated scores in run #26.
-- [ ] Verify targeted repository README SHA-256 completion.
+- [x] Track owner/name reuse and superseded historical identities.
+- [x] Track full raw-byte README SHA-256 coverage.
+- [x] Separate unknown, directory, opportunity and software repository types.
+- [x] Run #30 completed with 13,513 repository IDs and no search errors.
 
-## Phase 2 — Evidence-led catalogue quality
+## Phase 1.5 — Candidate integrity — OPERATIONAL, PRECISION REVIEW CONTINUES
 
-- [ ] Continue raw-byte README hashing; retain unavailable files separately.
-- [ ] Complete classification-version refresh for existing 7,313 hashed records.
-- [ ] Review unknown-type records with accessible metadata or newly available README evidence.
-- [ ] Add source-path and dependency metadata for high-priority leads without executing target code.
-- [ ] Track release/commit cadence, CI status, issue/PR health and known vulnerabilities.
-- [ ] Maintain human review queue for license, deployment, security and business-model assumptions.
-- [ ] Add independent revenue-evidence records with reviewer provenance; never auto-promote flags.
+- [x] Use overview-scoped relevance signals instead of incidental full README tables.
+- [x] Exclude Sponsor image badges as substantive open-source funding evidence.
+- [x] Hold REVIEW_REQUIRED, excluded repository types and superseded identities out of candidate ranking.
+- [x] Require current classifier version, fetched README and valid full raw-byte SHA-256.
+- [x] Require analysed repository revision to match current pushed revision when available.
+- [x] Independently recount run #30 artifact: all 1,327 candidate rows pass the current admission contract.
+- [ ] Filter third-party API profiles such as `api-evangelist/octane` without excluding genuine API products and SDKs.
 
-## Phase 3 — Commercial reuse diligence
+## Phase 2 — Evidence-led catalogue quality — LIVE
 
-- [ ] Build a reuse score distinct from revenue relevance and actual revenue evidence.
-- [ ] Audit full licence and transitive dependency obligations.
-- [ ] Estimate deployment, hosting, model/API, payment, support and maintenance costs.
-- [ ] Validate buyer demand, distribution path, settlement, refunds, tax and net unit economics.
-- [ ] Produce reuse / fork / integrate / reject decisions with testable rationale.
+- [ ] Complete raw README hashing: 6,850 remain pending; 169 are unavailable.
+- [ ] Complete classifier v2.1 refresh: 4,997 hashed records remain on older versions.
+- [ ] Process the 4,575 metadata-qualified leads awaiting README verification.
+- [ ] Prioritize README processing for Aimeos, Paymenter and Dokan.
+- [ ] Review unknown repository types and newly discovered reference/profile patterns.
+- [ ] Track release cadence, CI, issues/PR health, security disclosures and dependency risk without executing candidate code.
+- [ ] Keep human-review provenance for license, security and business-model checks.
 
-## Phase 4 — Mission AI / Nexus integration intelligence
+## Phase 3 — Commercial reuse diligence — NOT STARTED
 
-- [ ] Map vetted candidates to orchestration, billing, commerce, acquisition and operations capabilities.
-- [ ] Identify overlap, dependency chains and licence conflicts.
-- [ ] Prepare integration plans only. No automatic deployment, outreach or transaction from GRRI.
+- [ ] Separate reuse/implementation fit from revenue relevance and actual revenue evidence.
+- [ ] Audit full license text and transitive dependency obligations.
+- [ ] Assess source architecture, build process, security posture, maintenance and support burden.
+- [ ] Estimate hosting, model/API, payment, support, refunds, tax and operating costs.
+- [ ] Validate buyer demand, distribution, payment settlement and net unit economics.
+- [ ] Produce reuse / fork / integrate / reject decisions with evidence and testable rationale.
+- [ ] Independently verify realized revenue only when primary corroboration is available.
 
-## Phase 5 — Scale only when justified
+## Phase 4 — Mission AI / Nexus integration intelligence — NOT STARTED
 
-- [ ] Increase pages per query only after deduplication, precision and rate-limit checks.
-- [ ] Introduce query rotation/date windows where evidence shows additional recall.
-- [ ] Migrate from Git-managed files only when repository size or access patterns justify it.
-- [ ] Add a searchable UI only after data quality and volume justify it.
+- [ ] Map vetted candidates to orchestration, billing, commerce, customer acquisition and operations capabilities.
+- [ ] Identify overlaps, dependency chains, license conflicts and integration effort.
+- [ ] Prepare integration plans only; GRRI does not automatically deploy or transact.
+
+## Phase 5 — Scale — GATED BY QUALITY
+
+- [ ] Increase pages per query only after false-positive, recall, deduplication and rate-limit reviews.
+- [ ] Add query rotation/date windows when measurable recall gains justify it.
+- [ ] Migrate storage or add a searchable UI only when repository scale warrants it.
 
 ## Acceptance criteria
 
-- All tests pass before network discovery.
-- Search provenance, caps and failures are recorded.
-- JSONL, CSV, category index, reports and state update together.
-- README verified + hash pending + unavailable reconciles exactly to catalogue total.
-- Classification refresh backlog is separately reported from hash backlog.
-- Only explicitly typed software with a non-REVIEW_REQUIRED relevance enters the candidate ranking.
-- `actual_revenue_verified` and `net_profit_verified` never auto-promote.
-- No discovered code is executed.
-
-
-## Phase 1 quality gate — v2.1
-
-- [ ] Require a full raw-byte README SHA-256 and current classifier version before candidate ranking.
-- [ ] Keep metadata-qualified but unverified leads in a separate queue.
-- [ ] Strip Sponsor/image badges from overview signals but retain substantive funding descriptions.
-- [ ] Use overview-scoped revenue-signal categories in category pages.
-- [ ] Validate all changes in run #29 before accepting the new candidate shortlist.
-
-
-## v2.1 acceptance correction
-
-- [ ] Validate the current README/hash/version fixture in repository-name-reuse regression.
-- [ ] Validate baseline refresh count of 6,668 and combined queue of 12,469.
-- [ ] Run #30: tests first, then 33-family discovery, artifact inspection and generated-data publication.
+- Tests pass before any discovery scan.
+- Search provenance and errors are recorded.
+- JSONL, CSV, category indexes, reports and state update together.
+- README verified + pending + unavailable reconciles exactly to catalogue total.
+- Raw README hash backlog and classifier-refresh backlog remain separate.
+- Only current-version, full-byte-verified records enter the candidate shortlist.
+- Actual revenue and net-profit verification are never auto-promoted.
+- No discovered repository code is executed.

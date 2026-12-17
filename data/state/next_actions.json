@@ -1,187 +1,101 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-006.1",
+  "checkpoint": "GRRI-PHASE-1-007.2",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 28,
-    "run_id": 49989234488,
+    "run_number": 30,
+    "run_id": 49995513180,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488",
-    "artifact_id": 17085704677,
-    "generated_data_commit": "6d5885b03f638917f01fa0a78056aa342278428b",
-    "scan_id": "20261217T060740Z",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995513180",
+    "artifact_id": 17088623554,
+    "artifact_name": "revenue-repository-catalog-30",
+    "generated_data_commit": "94d63c05a53c49326324711e172c4654a0f1d0e8",
+    "scan_id": "20261217T065124Z",
+    "classification_version": "2.1-badge-and-readme-integrity-gated",
+    "regression_tests_passed": 46,
     "query_families": 33,
     "search_passes": 132,
     "search_results_received": 8806,
-    "unique_repositories_seen": 4735,
-    "catalog_records": 12635,
-    "readme_hash_verified": 6668,
-    "readme_hash_backlog": 5801,
-    "readme_unavailable": 166,
-    "classification_version": "2.0-overview-scoped",
-    "classification_current_records": 1496,
-    "classification_refresh_backlog": 5172,
-    "historical_score_only_candidate_count": 6134,
+    "unique_repositories_seen": 4370,
+    "readmes_analyzed_this_run": 1500,
+    "search_errors": 0,
+    "catalog_records": 13513,
+    "readme_hash_verified": 6494,
+    "readme_hash_backlog": 6850,
+    "readme_unavailable": 169,
+    "current_classifier_readmes": 1497,
+    "classification_refresh_backlog": 4997,
+    "current_verified_candidate_leads": 1327,
+    "metadata_candidate_leads_pending_readme": 4575,
+    "excluded_reference_records": 1226,
+    "unknown_repository_types": 28,
+    "superseded_name_reuse_records": 5,
     "actual_revenue_verified": 0,
-    "net_profit_verified": 0,
-    "classification_refresh_backlog_v2_1": 6668,
-    "combined_analysis_queue": 12469
+    "net_profit_verified": 0
   },
-  "latest_executions": [
-    {
-      "run_number": 21,
-      "run_id": 49964674582,
-      "status": "failure_before_scan",
-      "reason": "Regression test used len() on a generator",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964674582"
-    },
-    {
-      "run_number": 22,
-      "run_id": 49964751114,
-      "status": "failure_before_scan",
-      "reason": "Unavailable list assertion ran before local list assignment",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964751114"
-    },
-    {
-      "run_number": 23,
-      "run_id": 49964827714,
-      "status": "failure_before_scan",
-      "reason": "Run #20 summary fixture lacked unavailable metric",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964827714"
-    },
-    {
-      "run_number": 24,
-      "run_id": 49965253506,
-      "status": "success",
-      "query_families": 33,
-      "search_passes": 132,
-      "artifact_id": 17075903642,
-      "generated_data_commit": "15dfafb244a9ed755e51bf8f5af1d46d6a096777",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49965253506"
-    },
-    {
-      "run_number": 25,
-      "run_id": 49988215892,
-      "status": "failure_before_scan",
-      "reason": "Missing CLASSIFICATION_VERSION/helper and old candidate gate remained in executed scanner; 43 tests yielded 5 errors and 4 failures",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988215892"
-    },
-    {
-      "run_number": 26,
-      "run_id": 49988716272,
-      "status": "failure_before_scan",
-      "reason": "Two stale tests: table-only payment category expected to survive; classifier version marker omitted in requeue fixture",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988716272"
-    },
-    {
-      "run_number": 27,
-      "run_id": 49989076785,
-      "status": "failure_before_scan",
-      "reason": "One stale AWS SDK table-noise assertion remained at test line 52",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989076785"
-    },
-    {
-      "run_number": 28,
-      "run_id": 49989234488,
-      "status": "in_progress",
-      "regression_tests": "success_43_of_43",
-      "scanner": "in_progress",
-      "head_sha": "d3fc3a68f8557bdb6c491a803a9497e316920fdd",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488"
-    },
-    {
-      "run_number": 29,
-      "run_id": 49995154840,
-      "status": "failure_before_scan",
-      "reason": "Two regression fixture mismatches: name reuse row lacked current README evidence; baseline classification refresh count still reflected v2.0 target",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995154840"
-    }
-  ],
-  "search_taxonomy": {
-    "families": 33,
-    "passes": 132,
-    "broadened_families": [
-      "Laravel ecommerce",
-      "Paymenter hosting",
-      "WooCommerce marketplace",
-      "Razorpay / UPI payment India"
-    ]
-  },
-  "quality_corrections": {
-    "directory_false_positives": [
-      "vanshb03/Summer2027-Internships",
-      "perixtar/Tech-OA-Interview-Questions"
-    ],
-    "revenue_claim_precision": "Generic profit/earnings/GMV/trading-volume tokens removed; contextual revenue/monetary phrases required.",
-    "readme_accounting": "6160 verified + 3236 pending + 157 unavailable = 9553",
-    "test_baseline": "Run #20 summary, dated report and scan state reconciled with 157 unavailable README rows."
-  },
-  "targeted_leads": [
+  "target_leads": [
     {
       "full_name": "aimeos/aimeos-laravel",
       "repository_id": "31541210",
-      "catalogue_status": "pending run #24 confirmation"
+      "license": "MIT",
+      "readme_status": "NOT_ATTEMPTED",
+      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
     },
     {
       "full_name": "Paymenter/Paymenter",
       "repository_id": "547094968",
-      "catalogue_status": "pending run #24 confirmation"
+      "license": "MIT",
+      "runtime_note": "PHP 8.3+ / Laravel 13",
+      "readme_status": "NOT_ATTEMPTED",
+      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
     },
     {
       "full_name": "getdokan/dokan",
       "repository_id": "80500715",
-      "catalogue_status": "pending run #24 confirmation"
+      "license": "GPL-2.0-or-later based on plugin header/readme; GitHub license field null",
+      "readme_status": "NOT_ATTEMPTED",
+      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
     }
   ],
+  "known_precision_gap": {
+    "repo": "api-evangelist/octane",
+    "repository_id": "1268470776",
+    "issue": "Third-party profile of another company's API is still ranked as DIRECT_MONETIZATION.",
+    "source_disclosure": "README states this is not its API and is an independent third-party profile.",
+    "next_action": "Add profile/provenance exclusion and regression tests; audit related API Evangelist repositories."
+  },
+  "queues": {
+    "raw_readme_hash_pending": 6850,
+    "classification_refresh_pending": 4997,
+    "current_classifier_verified_readmes": 1497,
+    "metadata_candidates_awaiting_readme": 4575,
+    "unavailable_readmes": 169,
+    "combined_readme_analysis_queue": 11847
+  },
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-006-RUN30",
-      "action": "Run corrected v2.1 regression suite, execute 33-family scan, inspect candidate gate, artifact and publication",
-      "status": "READY_FOR_WORKFLOW"
+      "id": "GRRI-PHASE-1-007.3-API-PROFILE",
+      "action": "Filter third-party API profiles such as api-evangelist/octane; keep genuine API products and SDKs eligible",
+      "status": "NEXT"
     },
     {
-      "id": "GRRI-PHASE-1-007-README",
-      "action": "Continue raw README hashing and v2.1 classification refresh as separate queues",
+      "id": "GRRI-PHASE-1-008-README",
+      "action": "Continue raw README hashing and v2.1 refresh as independent queues; prioritize metadata candidates and Aimeos/Paymenter/Dokan",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-006-RUN30"
+      "depends_on": "GRRI-PHASE-1-007.3-API-PROFILE"
     },
     {
-      "id": "GRRI-PHASE-1-008-COMMERCIAL",
-      "action": "Audit source, licences, dependencies, maintenance, security, deployment costs, buyer path, settlement and net unit economics",
+      "id": "GRRI-PHASE-1-009-DILIGENCE",
+      "action": "Audit license, dependencies, architecture, maintenance, security, deployment costs, buyers, settlement and net unit economics",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-007-README"
+      "depends_on": "GRRI-PHASE-1-008-README"
+    },
+    {
+      "id": "GRRI-PHASE-2-001-NEXUS",
+      "action": "Create evidence-led Mission AI / Nexus integration shortlist after commercial diligence",
+      "status": "PENDING",
+      "depends_on": "GRRI-PHASE-1-009-DILIGENCE"
     }
-  ],
-  "phase_1_005": {
-    "classification_version": "2.0-overview-scoped",
-    "targeted_leads": [
-      {
-        "full_name": "aimeos/aimeos-laravel",
-        "repository_id": "31541210",
-        "license": "MIT",
-        "readme_status": "NOT_ATTEMPTED"
-      },
-      {
-        "full_name": "Paymenter/Paymenter",
-        "repository_id": "547094968",
-        "license": "MIT",
-        "readme_status": "NOT_ATTEMPTED"
-      },
-      {
-        "full_name": "getdokan/dokan",
-        "repository_id": "80500715",
-        "license": "GPL-2.0-or-later per plugin header/readme; repository license field null",
-        "readme_status": "NOT_ATTEMPTED"
-      }
-    ],
-    "false_positive_examples": [
-      "cursor/plugins",
-      "vanshb03/New-Grad-2027",
-      "maurobonfietti/remote-jobs",
-      "jobright-ai/2026-Software-Engineer-New-Grad",
-      "aws/aws-sdk-ruby"
-    ]
-  },
-  "classifier_target_version": "2.1-badge-and-readme-integrity-gated"
+  ]
 }

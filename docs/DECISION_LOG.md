@@ -200,3 +200,18 @@
 - Recomputed queue semantics for classifier v2.1: all 6,668 hashed README rows require refresh; raw hash backlog remains 5,801; unavailable README count remains 166; combined queue is 12,469.
 - The old run #28 category index is marked as a historical v2.0 snapshot until run #30 regenerates v2.1 category pages.
 - Run #30 is the acceptance gate; run #28 remains the latest successful scan.
+
+
+## 2026-12-17 — GRRI-PHASE-1-007.2 — Run #30 candidate integrity accepted with residual profile gap
+
+- Run #30 [49995513180] completed successfully. All 46 regression tests passed; all 132 discovery passes completed without search errors. It received 8,806 search results and saw 4,370 unique repositories during this scan.
+- Artifact `revenue-repository-catalog-30` (ID `17088623554`) and generated-data commit `94d63c05a53c49326324711e172c4654a0f1d0e8` were published.
+- Catalogue total is 13,513 immutable repository IDs.
+- Artifact-level README partition: 6,494 full-byte SHA-256 verified + 6,850 pending + 169 unavailable = 13,513.
+- Current classifier `2.1-badge-and-readme-integrity-gated`: 1,497 current-version hashed README records; 4,997 hashed old-version records remain for refresh.
+- Verified candidate shortlist: 1,327; metadata-qualified records awaiting README verification: 4,575. Independently recounted all 1,327 shortlisted rows and confirmed fetched README, valid 64-character SHA-256, current classifier version, current pushed revision (when present), software type, non-superseded identity, score threshold and non-review relevance.
+- Category counts in the verified shortlist are led by payments (720), e-commerce (606), SaaS billing (558), AI automation (423) and affiliate/referral (352).
+- Aimeos ID 31541210, Paymenter ID 547094968 and Dokan ID 80500715 are present in the catalogue but remain `NOT_ATTEMPTED` for README hashing; they are not in the verified shortlist.
+- Residual known false positive: `api-evangelist/octane` (ID 1268470776) remains a current candidate even though its README explicitly discloses it is an independent third-party profile of another company's API, not the API operator. Add provenance/profile exclusion and audit related profiles.
+- Actual revenue / net profit independently verified remains 0 / 0.
+- Candidate integrity gate is operational; full commercial diligence and revenue verification have not begun.

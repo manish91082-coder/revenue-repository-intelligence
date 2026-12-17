@@ -4,8 +4,8 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #28 succeeded with 12,635 catalogue records and 6,668 raw-byte README hashes. The v2.1 candidate gate now requires current-version classification and a valid README hash; metadata-only leads remain separate. Sponsor badges are excluded from funding signals, and category pages use overview-scoped revenue signals. Run #29 is the acceptance gate.**  
-Current checkpoint: `GRRI-PHASE-1-005.3`  
+Project status: **LIVE. Run #30 succeeded: 13,513 catalogue records, 6,494 raw-byte README hashes, 1,497 classifier v2.1 records and 1,327 current-version, README-verified candidate leads. All 46 regression tests passed; 33 query families / 132 search passes completed without errors. The next quality gate addresses third-party API profile false positives and continues the separate README hash/classification queues.**  
+Current checkpoint: `GRRI-PHASE-1-007.2`  
 Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
