@@ -253,3 +253,8 @@ Run #31 used classifier v2.1. A v2.2 correction is staged on [grri/phase-2-ecosy
 The integration register now covers 12 software/component candidates plus 3 explicit third-party API profile exclusions. Added static audit records for Dolibarr, ERPNext, Chatwoot, Activepieces, Kestra, Cashfree PHP SDK and Razorpay PHP SDK. See [the detailed registry](data/ecosystem/repository_integration_registry.json) for source hashes, proposed connections, revenue pathways, licensing, dependency risks and next gates.
 
 Architecture decisions: ERPNext vs Dolibarr are alternatives for the single finance/inventory source of truth; Activepieces Community is the first workflow-orchestration candidate and Kestra is the heavier event/data alternative; Chatwoot is conditional for support/retention; Cashfree and Razorpay SDKs are payment adapters, not revenue generators. No candidate code or tests have been run. Run #33 regression tests have passed and catalogue discovery is still in progress.
+
+
+## Analytics and customer lifecycle layers
+
+Registry expanded with Apache Superset (read-only BI/reporting) and Listmonk (consent-based email acquisition/retention). The integration register now has 17 records. Superset's heavy test/runtime profile makes it a later-stage reporting layer; Listmonk requires AGPL and email-consent/deliverability controls. Neither has been installed or executed.
