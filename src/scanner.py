@@ -36,7 +36,7 @@ STATE_PATH = STATE_DIR / "scan_state.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 NOW_ISO = NOW.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 TODAY = NOW.date().isoformat()
-CLASSIFICATION_VERSION = "2.1-badge-and-readme-integrity-gated"
+CLASSIFICATION_VERSION = "2.2-third-party-api-profile-gated"
 README_SIGNAL_MAX_CHARACTERS = 8000
 
 # Categories are intentionally broad. A repository can belong to multiple categories.
@@ -142,6 +142,15 @@ def match_terms(text: str, terms: list[str]) -> list[str]:
     return found
 
 
+# API Evangelist repository READMEs explicitly disclose that they are third-party
+# profiles of another company's API surface, not the API operator or executable product.
+THIRD_PARTY_API_PROFILE_PATTERNS = [
+    r"API-EVANGELIST-PROVENANCE:BEGIN",
+    r"\bthis is not our api\b",
+    r"\bindependent, third[- ]party profile of a company'?s\b",
+    r"\bwe profile this api;?\s*we do not operate it\b",
+]
+
 REFERENCE_OR_DIRECTORY_PATTERNS = [
     r"\bawesome[- ](?:list|collection|plugins|prompts|skills)\b",
     r"\bcurated (?:list|collection|directory) of\b",
@@ -173,6 +182,7 @@ SECURITY_RESEARCH_PATTERNS = [
     r"\bsecurity research (?:collection|archive|lab)\b",
 ]
 EXCLUDED_REFERENCE_TYPES = {
+    "THIRD_PARTY_API_PROFILE",
     "REFERENCE_OR_RESOURCE_DIRECTORY",
     "OPPORTUNITY_DIRECTORY",
     "SECURITY_RESEARCH_COLLECTION",
@@ -183,6 +193,10 @@ def classify_repository_type(text: str, full_name: str = "") -> tuple[str, str |
     """Identify repository collections that are useful references, not commercial software products."""
     lowered = text.lower()
     slug = (full_name.rsplit("/", 1)[-1] if full_name else "").lower().replace("_", "-")
+    # A profile can repeat the upstream product's commercial description. Provenance
+    # disclosures take precedence over those quoted product capabilities.
+    if any(re.search(pattern, lowered) for pattern in THIRD_PARTY_API_PROFILE_PATTERNS):
+        return "THIRD_PARTY_API_PROFILE", "README provenance explicitly identifies this as a third-party API profile, not the API operator or product."
     if any(re.search(pattern, lowered) for pattern in SECURITY_RESEARCH_PATTERNS):
         return "SECURITY_RESEARCH_COLLECTION", "Repository primarily collects exploit/incident reproduction material, not a revenue product."
     if any(re.search(pattern, lowered) for pattern in OPPORTUNITY_DIRECTORY_PATTERNS):
