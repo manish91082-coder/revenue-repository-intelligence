@@ -277,7 +277,7 @@ class PersistenceTests(unittest.TestCase):
         # Repository ID is immutable; owner/name can legitimately be reused after deletion.
         self.assertEqual(len(identities), len(set(identities)))
         self.assertEqual(len(unavailable), report["readme_unavailable_records"])
-        self.assertEqual(len(row for row in records if row.get("readme_status") == "NOT_ATTEMPTED"), report["readme_backlog_records"])
+        self.assertEqual(sum(1 for row in records if scanner.needs_readme_hash_analysis(row)), report["readme_backlog_records"])
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]
