@@ -177,7 +177,7 @@ These are catalogue classification counts, not deployable products or evidence o
 - Human queue: [`docs/AUDIT_INTAKE_QUEUE.md`](AUDIT_INTAKE_QUEUE.md).
 - Machine queue: [`data/ecosystem/repository_audit_intake.json`](../data/ecosystem/repository_audit_intake.json).
 - Integration registry expanded to **28 rows**: 24 software/component candidates, 1 template-only asset, 3 third-party API-profile exclusions.
-- Recurso is P0 conditional billing core. GSTR-1/GSTR-3B source builders, government JSON mappers, authenticated routes and a PostgreSQL ledger invariant CI harness were inspected. ITC, CDNUR, GSTN/CA sign-off, external egress proof, currency and NIC CancelIRN remain open.
+- Recurso P0 expanded audit: P1 holds are GST INR guard, CDNUR, purchase-side ITC, NIC CancelIRN no-op/local false-success and functional-currency enforcement. P2 holds are webhook atomic idempotency, IRN AckDate-based cutoff, GSTN schema/CA validation and network-level egress proof. The current currency helper supports 0/2/3-decimal currencies; broad exponent support is no longer the blocker.
 - Scanner target v2.3: `2.3-workflow-template-collection-gated`. Two tests separate Redsf's workflow-template portfolio from actual n8n runtime.
 - v2.3 was merged to main and validated by Run #34; it is no longer merely staged.
 - Candidate source/tests executed: **0**. Production-ready integrations: **0**. Independently verified revenue/net profit: **0 / 0**.
@@ -224,3 +224,13 @@ Two Paymenter-specific community repositories were found and statically inspecte
 - Separate PR CI: Run #3 passed **62/62** tests; main push CI: Run #4 passed **62/62** tests. Python compilation passed on both.
 - First hosted catalogue migration: [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732), currently in progress at the catalogue discovery step; its pre-scan GRRI test step passed.
 - Run #34 remains the latest verified catalogue data until Run #35's artifact, manifest, all 128 shard checksums, exact shortlist and README accounting are reconciled. The migration is not yet complete.
+
+
+## Recurso Phase 2B-004 — P0 static audit expanded
+
+- Detailed report: [RECURSO_PHASE_2B_004_AUDIT.md](RECURSO_PHASE_2B_004_AUDIT.md).
+- Current source revision: `f3eb050ff6d811031708d1da632dd631b9ade37b`.
+- Decision remains conditional; no production approval. Candidate runtime tests executed: **0**.
+- P1: GST currency, CDNUR, ITC, remote NIC cancellation, functional-currency ledger guard.
+- P2: atomic webhook inbox, IRP AckDate-based 24-hour cutoff, official schema/CA acceptance and self-host network egress proof.
+- Current currency exponent support for 0/2/3 decimal currencies is confirmed and the old broad missing-support note is superseded.
