@@ -2,12 +2,40 @@
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
 **Repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Checkpoint:** `GRRI-PHASE-2-002`  
-**Version:** `2.1.0-v2.2-ecosystem-registry`  
+**Checkpoint:** `GRRI-PHASE-2-004`  
+**Version:** `2.3-workflow-template-collection-gated`  
 **Last updated:** 2026-12-17  
-**Latest verified scan:** Run #33, classifier v2.2  
+**Latest verified scan:** Run #34, classifier v2.3  
 **Paid dependencies:** None in the default discovery scanner path  
 **TinyFish:** Excluded.
+
+## Authoritative current execution — Run #34 (2026-12-17)
+
+Run #34 supersedes the Run #33 snapshot below.
+
+- Workflow: [Run #34 — 50046660376](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376), **SUCCESS**.
+- Scanner head: `54948aa46f5e90acf50d1a01ecb03848359a66fd`; generated-data commit: [`bcd08129dc0d944895b3a62ad867be4a0c14799e`](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/bcd08129dc0d944895b3a62ad867be4a0c14799e).
+- Artifact: `revenue-repository-catalog-34`, ID `17113375543`, SHA-256 `e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3`, 12,732,152 bytes.
+- Workflow completed: `2026-12-17T12:06:58Z`.
+- Classifier: `2.3-workflow-template-collection-gated`; **51 GRRI regression tests passed**. The logs explicitly show the portfolio-vs-runtime regression tests passing.
+- Discovery: 33 query families / 132 passes; 8,806 results; 4,696 unique repositories; 1,500 README analyses; zero search errors.
+- Catalogue: 16,913 records; 1,484 reported README-verified relevance candidates; 3,854 metadata-qualified leads awaiting README verification.
+- README partition: 5,783 SHA-256 verified + 10,951 pending + 179 unavailable = 16,913.
+- Current classifier README records: 1,498; classifier refresh backlog: 4,285; combined analysis queue: 15,236.
+- Repository types: 17 third-party API profiles; 1 workflow-template collection. `Redsf/n8n-workflows` is a template asset, while the actual n8n runtime remains a separate software candidate.
+- Actual revenue independently verified: **0**; net profit independently verified: **0**. Candidate repo runtime tests: **0**; production-approved integrations: **0**.
+
+### New scale warning
+
+The Run #34 publish log warned that `data/catalog/repositories.jsonl` had reached **50.92 MB**, above GitHub's recommended 50 MB file size. The push still succeeded. A deterministic 128-shard JSONL catalogue and checksummed manifest are now the next scale-control design; implementation is not yet complete. See [Catalogue Scale and Sharding Plan](CATALOGUE_SCALE_AND_SHARDING_PLAN.md).
+
+### Current execution decisions
+
+1. Recompute the exact Run #34 v2.3 shortlist before refreshing the 14-row audit cohort; preserve the Run #33 cohort as a frozen comparison baseline.
+2. Keep the three Aimeos, Paymenter and Dokan leads in the README/hash-pending lane until current evidence proves otherwise.
+3. Implement and CI-test catalogue sharding before materially larger catalogue growth.
+4. Continue evidence-led source, license, dependency/SBOM, security and CI audit, starting with conditional P0 Recurso and the selected P1 components.
+5. Keep candidate execution, production selection, outreach, payments and money movement blocked until their separate legal, technical and buyer-economics gates pass.
 
 ## Mission lock
 
@@ -15,7 +43,7 @@ Discover, classify and preserve evidence about public GitHub repositories with c
 
 GRRI remains a research and decision-support system. It does not operate a store, contact prospects, execute discovered code, install candidate dependencies, trade, or move money. Discovery does not imply deployment approval.
 
-## Latest verified execution — Run #33
+## Historical execution — Run #33 (superseded by Run #34)
 
 - Workflow: [50037618256](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256), SUCCESS.
 - Scanner head SHA: `d2bcebc0175ab7bb0706a11ba421e6f24e26903f`.
@@ -28,7 +56,7 @@ GRRI remains a research and decision-support system. It does not operate a store
 - GRRI scanner suite: **49 tests passed**.
 - Discovery: 33 query families / 132 passes; 8,805 results; 4,722 unique repositories observed; 1,500 README analyses; no search errors.
 
-## Catalogue snapshot — Run #33
+## Historical catalogue snapshot — Run #33
 
 | Metric | Count |
 |---|---:|
@@ -115,7 +143,7 @@ Every repository must record immutable source revision, README and license prove
 7. Contract-test signatures, idempotency, duplicate/replay, timeout, refunds, settlement and finance reconciliation.
 8. Prove positive unit contribution after all variable costs and tax before scaling.
 
-**Current state:** v2.2 discovery is operational and its Run #33 artefact is published to main. Ecosystem design and static audits are active; no candidate is yet approved for production and no project revenue is independently verified.
+**Historical state:** Run #33 v2.2 was superseded by Run #34 v2.3. Current authoritative Run #34 state is recorded at the top of this file. Ecosystem static audits remain active; no candidate is approved for production and no project revenue is independently verified.
 
 
 ## GRRI-PHASE-2-003 — Audit intake / classifier v2.3
@@ -126,5 +154,5 @@ Every repository must record immutable source revision, README and license prove
 - Recurso is P0 conditional billing candidate. Current main source has GSTR-1/GSTR-3B builder, mapper, test and API route. GSTR-3B ITC is zero without purchase-side data; GSTR-1 v1 omits CDNUR; GSTN offline-tool validation and CA review not evidenced; residency network proof not done; single-functional-currency/exponent coverage and NIC CancelIRN remain open.
 - Its CI config requires Postgres/Redis, migration up/down/up, `go test -race` and a non-skipped randomized ledger invariant test, but candidate CI was inspected rather than executed.
 - v2.3 adds `WORKFLOW_TEMPLATE_COLLECTION` for n8n JSON template portfolios and tests preserving the actual n8n platform as software. Branch: [grri/phase-2-audit-intake-v2.3](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3).
-- Run #33 v2.2 remains latest verified; v2.3 has not yet run in Actions.
+- Run #34 v2.3 is now the latest verified hosted scan; its 51-test gate and full 132-pass discovery both succeeded.
 - No candidate project code, dependencies, scripts, workflows or test suites have been executed. Production integrations remain 0 and verified revenue/profit remain 0/0.
