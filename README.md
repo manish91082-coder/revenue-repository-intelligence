@@ -163,7 +163,8 @@ See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONO
 
 | Format | Location | Purpose | Why |
 |---|---|---|---|
-| Manifest + shards | `data/catalog/CATALOG_MANIFEST.json` and `data/catalog/shards/generations/<generation>/*.jsonl` | Canonical catalogue with 128 deterministic immutable-ID buckets and per-shard checksums | Avoids the monolithic 50 MB file; reads fail closed on manifest/shard mismatch |\n| Gzip JSONL | `data/catalog/shards/generations/<generation>/repositories.jsonl.gz` | Deterministic portable export of the full logical catalogue | One compressed artifact per generation; retained with its shard generation |
+| Manifest + shards | `data/catalog/CATALOG_MANIFEST.json` and `data/catalog/shards/generations/<generation>/*.jsonl` | Canonical catalogue with 128 deterministic immutable-ID buckets and per-shard checksums | Avoids the monolithic 50 MB file; reads fail closed on manifest/shard mismatch |
+| Gzip JSONL | `data/catalog/shards/generations/<generation>/repositories.jsonl.gz` | Deterministic portable export of the full logical catalogue | One compressed artifact per generation; retained with its shard generation |
 | CSV | `data/catalog/repositories.csv` | Excel / Google Sheets review | Easy filtering, pivoting and manual triage |
 | Markdown | `data/catalog/CATALOG_BY_CATEGORY.md` | Human-readable public index | Browsable on GitHub without a database |
 | JSON | `data/reports/latest_summary.json` | Latest scan metrics | Machine-readable dashboard input |
