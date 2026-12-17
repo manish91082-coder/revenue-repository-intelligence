@@ -253,3 +253,12 @@ The canonical integration register now has **30 records**: 26 software/component
 ## Aimeos dependency pin status
 
 Ten direct and one transitive mutable Aimeos dependencies are inventoried in [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md). Aimeos is a Composer library; downstream deployed application must commit its own lockfile. Stable-tag provenance, consuming-app lock, SBOM and locked CI remain open.
+
+
+## Commerce architecture decision — stable release lines
+
+The earlier Aimeos mutable `dev-master` inventory described the development branch. The selected release line is Aimeos `2026.10.2`; all ten direct internal `2026.10.*` component tags plus transitive `aimeos-base 2026.10.2` were resolved to commit SHAs. The root is MIT, but several components are LGPL. Three metadata/header mismatches need maintainer/legal clarification. The consuming Laravel app still needs its own composer.lock, SBOM, Composer audit and locked CI.
+
+Saleor `3.23.51` is retained as a headless comparator: BSD-3-Clause, Python 3.12, committed uv.lock, payment-app idempotency/refund contract, but PostgreSQL/Valkey/Celery and separate frontend/dashboard operations. Deferred subscription webhooks reflect generation-time state; they are not a financial ledger. Aimeos/Saleor full comparison: [AIMEOS_SALEOR_COMMERCE_DECISION.md](AIMEOS_SALEOR_COMMERCE_DECISION.md).
+
+The active 15-candidate cohort is unchanged; Dokan is watch-only, Aimeos conditional primary, Saleor comparator. No candidate code/packages executed; production approval 0 and verified revenue/profit 0/0.
