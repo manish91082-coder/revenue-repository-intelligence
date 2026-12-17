@@ -1,81 +1,82 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T02:44:07Z",
+  "generated_at": "2026-12-17T03:09:45Z",
   "project": "GitHub Revenue Repository Intelligence",
   "scan_stats": {
-    "scan_id": "20261217T024407Z",
-    "scan_started_at": "2026-12-17T02:44:07Z",
+    "scan_id": "20261217T030945Z",
+    "scan_started_at": "2026-12-17T03:09:45Z",
     "status": "SUCCESS",
     "queries_attempted": 132,
-    "search_results_received": 8002,
-    "unique_repositories_seen": 4101,
+    "search_results_received": 8806,
+    "unique_repositories_seen": 4646,
     "readmes_analyzed_this_run": 1500,
     "search_errors": []
   },
-  "catalog_total_records": 9553,
-  "revenue_relevant_records": 5301,
-  "excluded_reference_records": 849,
+  "catalog_total_records": 11136,
+  "revenue_relevant_records": 6844,
+  "excluded_reference_records": 943,
   "unclassified_repository_type_records": 28,
   "unclassified_above_threshold_records": 3,
   "superseded_name_reuse_records": 2,
-  "readme_analyzed_records": 6160,
-  "readme_hash_verified_records": 6160,
-  "readme_research_reviewed_records": 6160,
-  "readme_backlog_records": 3236,
+  "readme_analyzed_records": 7313,
+  "readme_hash_verified_records": 7313,
+  "readme_research_reviewed_records": 7313,
+  "readme_unavailable_records": 165,
+  "readme_backlog_records": 3658,
   "repository_type_review_backlog_records": 0,
-  "readme_analysis_queue_records": 3236,
+  "readme_analysis_queue_records": 3658,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
   "evidence_status_counts": {
-    "CAPABILITY_DOCUMENTED": 3152,
-    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 3118,
-    "CAPABILITY_SIGNAL_IN_README": 1597,
-    "REFERENCE_CONTENT_ONLY": 756,
-    "SELF_REPORTED_REVENUE_CLAIM": 930
+    "CAPABILITY_DOCUMENTED": 3931,
+    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 3596,
+    "CAPABILITY_SIGNAL_IN_README": 1859,
+    "REFERENCE_CONTENT_ONLY": 848,
+    "SELF_REPORTED_REVENUE_CLAIM": 902
   },
   "relevance_counts": {
-    "AUDIENCE_OR_DEMAND_GENERATION": 108,
-    "CUSTOMER_ACQUISITION_AND_CONVERSION": 247,
-    "DIRECT_MONETIZATION": 4736,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 813,
-    "REVENUE_ENABLING_INFRASTRUCTURE": 514,
-    "REVIEW_REQUIRED": 3015,
-    "SPECULATIVE_FINANCIAL_ACTIVITY": 120
+    "AUDIENCE_OR_DEMAND_GENERATION": 109,
+    "CUSTOMER_ACQUISITION_AND_CONVERSION": 256,
+    "DIRECT_MONETIZATION": 6195,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 907,
+    "REVENUE_ENABLING_INFRASTRUCTURE": 547,
+    "REVIEW_REQUIRED": 2995,
+    "SPECULATIVE_FINANCIAL_ACTIVITY": 127
   },
   "repository_type_counts": {
-    "OPPORTUNITY_DIRECTORY": 17,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 815,
-    "SECURITY_RESEARCH_COLLECTION": 17,
-    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 8676,
+    "OPPORTUNITY_DIRECTORY": 30,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 895,
+    "SECURITY_RESEARCH_COLLECTION": 18,
+    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 10165,
     "UNKNOWN": 28
   },
   "category_counts": {
-    "ai_agents_automation": 1826,
-    "saas_billing": 1817,
-    "usage_based_billing": 196,
-    "payment_infrastructure": 2409,
-    "affiliate_referral": 1392,
-    "lead_generation_sales": 737,
-    "marketing_automation": 368,
-    "content_automation": 438,
-    "content_monetization": 368,
-    "creator_membership": 568,
-    "ecommerce_marketplace": 2253,
-    "print_on_demand": 135,
-    "digital_products": 157,
-    "api_developer_monetization": 90,
-    "data_services": 188,
-    "trading_quant": 427,
-    "defi_finance": 459,
-    "donations_fundraising": 364,
-    "booking_on_demand": 1202,
-    "education_training": 94,
-    "hosting_infrastructure": 128,
-    "business_automation": 1042,
-    "games_ad_monetization": 49,
-    "freelance_services": 247,
-    "open_source_funding": 995,
-    "bounty_rewards": 93
+    "ai_agents_automation": 2158,
+    "saas_billing": 2180,
+    "usage_based_billing": 231,
+    "payment_infrastructure": 3200,
+    "affiliate_referral": 1671,
+    "lead_generation_sales": 871,
+    "marketing_automation": 422,
+    "content_automation": 519,
+    "content_monetization": 453,
+    "creator_membership": 715,
+    "ecommerce_marketplace": 3030,
+    "print_on_demand": 148,
+    "digital_products": 194,
+    "api_developer_monetization": 113,
+    "data_services": 208,
+    "trading_quant": 510,
+    "defi_finance": 566,
+    "donations_fundraising": 402,
+    "booking_on_demand": 1500,
+    "education_training": 118,
+    "hosting_infrastructure": 146,
+    "business_automation": 1268,
+    "games_ad_monetization": 64,
+    "freelance_services": 281,
+    "open_source_funding": 1245,
+    "bounty_rewards": 121
   },
   "top_candidates": [
     {
@@ -124,7 +125,7 @@
         "payment_infrastructure",
         "saas_billing"
       ],
-      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
     },
     {
@@ -344,25 +345,6 @@
       "actual_revenue_verified": false
     },
     {
-      "full_name": "vanshb03/Summer2027-Internships",
-      "url": "https://github.com/vanshb03/Summer2027-Internships",
-      "score": 100,
-      "categories": [
-        "ai_agents_automation",
-        "booking_on_demand",
-        "business_automation",
-        "content_monetization",
-        "digital_products",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "marketing_automation",
-        "open_source_funding",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
       "full_name": "ever-co/gauzy",
       "url": "https://github.com/ever-co/gauzy",
       "score": 100,
@@ -395,24 +377,6 @@
         "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "perixtar/Tech-OA-Interview-Questions",
-      "url": "https://github.com/perixtar/Tech-OA-Interview-Questions",
-      "score": 100,
-      "categories": [
-        "ai_agents_automation",
-        "booking_on_demand",
-        "business_automation",
-        "donations_fundraising",
-        "ecommerce_marketplace",
-        "hosting_infrastructure",
-        "marketing_automation",
-        "payment_infrastructure",
-        "trading_quant"
-      ],
-      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
       "actual_revenue_verified": false
     },
     {
@@ -742,21 +706,6 @@
       "actual_revenue_verified": false
     },
     {
-      "full_name": "jobright-ai/2026-Software-Engineer-New-Grad",
-      "url": "https://github.com/jobright-ai/2026-Software-Engineer-New-Grad",
-      "score": 100,
-      "categories": [
-        "affiliate_referral",
-        "ai_agents_automation",
-        "booking_on_demand",
-        "business_automation",
-        "ecommerce_marketplace",
-        "marketing_automation"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
       "full_name": "nexu-io/opendesign-tv",
       "url": "https://github.com/nexu-io/opendesign-tv",
       "score": 100,
@@ -768,6 +717,21 @@
         "ecommerce_marketplace",
         "saas_billing",
         "trading_quant"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "jobright-ai/2026-Software-Engineer-New-Grad",
+      "url": "https://github.com/jobright-ai/2026-Software-Engineer-New-Grad",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "booking_on_demand",
+        "business_automation",
+        "ecommerce_marketplace",
+        "marketing_automation"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
@@ -902,11 +866,44 @@
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
+    },
+    {
+      "full_name": "rix4uni/medium-writeups",
+      "url": "https://github.com/rix4uni/medium-writeups",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "bounty_rewards",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "liberusoftware/project-ecommerce-laravel-php-filament",
+      "url": "https://github.com/liberusoftware/project-ecommerce-laravel-php-filament",
+      "score": 100,
+      "categories": [
+        "business_automation",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "payment_infrastructure",
+        "print_on_demand",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
     }
   ],
   "limitations": [
     "GitHub Search is query-driven and capped; this is not an exhaustive scan of every public repository.",
     "Repository-authored README content is not independent proof of revenue.",
+    "Relevance scores and top-candidate order are keyword-based triage signals, not commercial-viability or revenue verification.",
     "No repository source code is executed or fully audited by this scanner.",
     "actual_revenue_verified remains false until a human adds independent primary evidence."
   ],
@@ -943,6 +940,5 @@
     "execution_boundary": "Bounded connector-assisted research sample only. This was not a hosted GitHub Actions scan and is not an exhaustive GitHub crawl.",
     "readme_integrity_boundary": "Connector-assisted research reviewed the README content for all 41 selected repositories. The hosted scanner now streams the complete raw README response through SHA-256 while retaining only a bounded decoded prefix for classification; all imported records remain pending that byte-level verification.",
     "verification_boundary": "All 41 records remain capability/relevance leads only. No independently verified realised revenue or net profit evidence was established."
-  },
-  "readme_unavailable_records": 157
+  }
 }
