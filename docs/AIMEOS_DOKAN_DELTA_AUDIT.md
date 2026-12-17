@@ -55,3 +55,8 @@ Aimeos enters the active audit cohort as candidate #15; Saleor remains comparato
 5. Compare Aimeos/Saleor domain contracts, operations and deployment costs before architecture lock.
 
 No candidate code/dependencies executed or installed; no production credentials, real payments, outreach or money movement used. Independently verified revenue/net profit remain **0 / 0**.
+
+
+## Dependency reproducibility correction
+
+Aimeos is a Composer library. Its own lockfile does not constrain consuming applications; each deployed Laravel composition root must own the authoritative `composer.lock`. The real risks are ten direct plus one transitive mutable `dev-master` dependencies and upstream CI using `composer update`. Package refs and release plan are in [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md) and [aimeos_dependency_pins.json](../data/ecosystem/aimeos_dependency_pins.json). Composer root-only `dev-branch#SHA` refs are temporary due solver metadata limitations. No dependency was installed or executed.

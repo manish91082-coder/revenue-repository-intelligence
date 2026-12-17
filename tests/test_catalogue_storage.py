@@ -157,6 +157,46 @@ class CatalogueStorageTests(unittest.TestCase):
             p2 = Path(tmp2) / m2["compressed_export"]["path"]
             self.assertEqual(hashlib.sha256(p1.read_bytes()).hexdigest(), hashlib.sha256(p2.read_bytes()).hexdigest())
 
+    def test_shard_manifest_hashes_are_deterministic_for_same_records(self):
+        rows = self.sample_rows()
+        with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
+            first = self.write(rows, Path(tmp1), run_id="deterministic")
+            second = self.write(list(reversed(rows)), Path(tmp2), run_id="deterministic")
+            self.assertEqual(first["shards"], second["shards"])
+            self.assertEqual(first["aggregate_shards_sha256"], second["aggregate_shards_sha256"])
+
+    def test_writer_fails_closed_when_existing_manifest_is_corrupt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = self.write(self.sample_rows(), root, run_id="run-one")
+            manifest_path = root / "CATALOG_MANIFEST.json"
+            manifest_path.write_text("{broken", encoding="utf-8")
+            updated = self.sample_rows() + [{"repository_id": "004", "full_name": "owner/four"}]
+            with self.assertRaises(CatalogueIntegrityError):
+                self.write(updated, root, run_id="run-two")
+            self.assertEqual(manifest_path.read_text(encoding="utf-8"), "{broken")
+            self.assertTrue((root / "shards" / "generations" / first["generation_dir"]).exists())
+            self.assertFalse((root / "shards" / "generations" / "gen-run-two").exists())
+            self.assertFalse((root / "shards" / "generations" / ".tmp-run-two").exists())
+
+    def test_only_current_and_previous_generations_are_retained_after_three_scans(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = self.write(self.sample_rows(), root, run_id="run-one")
+            second_rows = self.sample_rows() + [{"repository_id": "004", "full_name": "owner/four"}]
+            second = self.write(second_rows, root, run_id="run-two")
+            third_rows = second_rows + [{"repository_id": "005", "full_name": "owner/five"}]
+            third = self.write(third_rows, root, run_id="run-three")
+            generations = root / "shards" / "generations"
+            self.assertFalse((generations / first["generation_dir"]).exists())
+            self.assertTrue((generations / second["generation_dir"]).exists())
+            self.assertTrue((generations / third["generation_dir"]).exists())
+            self.assertEqual(third["previous_generation_dir"], second["generation_dir"])
+            self.assertEqual(len(load_sharded_catalogue(root)), 6)
+            retained = {child.name for child in generations.iterdir()
+                        if child.is_dir() and not child.name.startswith(".tmp-")}
+            self.assertEqual(retained, {second["generation_dir"], third["generation_dir"]})
+
 
 if __name__ == "__main__":
     unittest.main()

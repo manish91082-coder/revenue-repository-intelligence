@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-17",
+  "upstream": "aimeos/aimeos-laravel",
+  "revision": "883e939684f099f646484ce5c79053aac7519e11",
+  "direct_mutable_dependencies": 10,
+  "transitive_mutable_dependencies": 1,
+  "total_mutable_dependencies": 11,
+  "packages": [
+    {
+      "package_name": "aimeos/aimeos-core",
+      "master_commit": "6a8429c05258208a41f1190e5e7b32ef325a6647",
+      "commit_date": "2026-12-15T12:44:56Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-laravel",
+      "master_commit": "9870e95ef6e8a29013dfca12c773cc7dad633926",
+      "commit_date": "2026-12-15T14:57:47Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-admin-graphql",
+      "master_commit": "b2cafb26b8045b0f51cfff6335507930d05e0f16",
+      "commit_date": "2026-12-15T11:21:43Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-admin-jqadm",
+      "master_commit": "a035c22507b5ae08bafda151bd90dba5c2c42c60",
+      "commit_date": "2026-12-15T12:45:09Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-client-html",
+      "master_commit": "4464f95bf759cbcc004c4c87d980b174576a0bc7",
+      "commit_date": "2026-12-15T12:45:03Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-client-jsonapi",
+      "master_commit": "2c335a822ce0f63f5646a0932194c8b95c78ac0d",
+      "commit_date": "2026-11-23T11:17:57Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-cms-grapesjs",
+      "master_commit": "21c5adc66279b8504f11e4307d007fd32fcd0241",
+      "commit_date": "2026-12-15T12:45:03Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-controller-jobs",
+      "master_commit": "97817238c0ed76032b83f804aed80b93935e314c",
+      "commit_date": "2026-12-15T12:45:03Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-controller-frontend",
+      "master_commit": "011eff283fec974e938c8e227970fd312222d067",
+      "commit_date": "2026-12-01T08:01:40Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/ai-admin-mcp",
+      "master_commit": "ef0f3bfd4b9bf0dcdbd2ff1cea202d58922ad9ab",
+      "commit_date": "2026-12-15T11:21:44Z",
+      "direct": true,
+      "requirement": "dev-master"
+    },
+    {
+      "package_name": "aimeos/aimeos-base",
+      "master_commit": "9633e00473caa4cbc6744d4bbedb94d75d31b4d5",
+      "commit_date": "2026-12-02T10:39:50Z",
+      "direct": false,
+      "requirement": "dev-master"
+    }
+  ],
+  "additional_semver_ranges": [
+    {
+      "aimeos/sanitizer": "~0.4"
+    },
+    {
+      "aimeos/upscheme": "~1.0"
+    },
+    {
+      "aimeos/macro": "~1.0"
+    },
+    {
+      "aimeos/map": "~4.0"
+    },
+    {
+      "aimeos/prisma": "~0.7"
+    }
+  ],
+  "lockfile_semantics": "Aimeos is a Composer library; a library lockfile does not constrain consuming apps. Deployed Laravel composition root must own authoritative composer.lock.",
+  "composer_inline_reference_warning": "dev-master#SHA is root-only; solver metadata is read from current branch and source/dist has limitations. Temporary audit use only.",
+  "tag_provenance": "stable tags and signatures not yet verified",
+  "execution_boundary": {
+    "dependencies_installed": false,
+    "code_executed": false,
+    "root_lock_created": false,
+    "sbom_created": false,
+    "production_approved": false
+  }
+}
