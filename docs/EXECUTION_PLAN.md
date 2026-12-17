@@ -99,3 +99,19 @@
 - Provider settlement and ledger reconciliation, not payment redirects/order status, are the cash truth.
 - Keep trading/DeFi segregated from the core operating business with separate risk approval.
 - No all-at-once integration: first vertical slice is lead/CRM → offer/quote → invoice/payment adapter → fulfilment → ledger.
+
+
+## Phase 2B-002 expanded audit decisions
+
+- [x] Static inspect Dolibarr and its GPL/dependency/trademark inventory.
+- [x] Static inspect ERPNext manifest, GPL license and MariaDB CI workflow.
+- [x] Inspect Chatwoot MIT/Enterprise license split, Ruby/JS dependency manifests and test scripts.
+- [x] Inspect Activepieces MIT/Enterprise split, Bun lockfile and test scripts.
+- [x] Inspect Kestra Apache-2.0 root license and Java 25 Gradle build profile.
+- [x] Inspect Cashfree PHP SDK settlement/reconciliation/webhook signature surfaces and test files.
+- [x] Inspect Razorpay PHP SDK settlement/refund/webhook signature surfaces and unit-test files.
+- [ ] Compare ERPNext vs Dolibarr against the actual first business vertical and operating model; select only one finance/stock master.
+- [ ] Audit Chatwoot channel provider terms, data protection, webhook authentication and enterprise directory boundaries.
+- [ ] Select Activepieces Community vs Kestra after building a synthetic workflow matrix; avoid n8n commercial assumptions until license is cleared.
+- [ ] Complete Cashfree/Razorpay current SDK/API compatibility, merchant KYC, current fees, refunds/disputes, payout SLA and sandbox test verification.
+- [ ] Audit dependency SBOMs and upstream release/maintenance/advisory history for every candidate before isolated execution.
