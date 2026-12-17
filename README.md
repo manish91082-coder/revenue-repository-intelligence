@@ -4,8 +4,8 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #33 succeeded on classifier v2.2: 16,040 catalogue records, 5,923 raw-byte README hashes, 1,497 current-v2.2 README classifications and 1,464 README-verified relevance candidates. All 49 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 17 records (14 software/component candidates and 3 manually reviewed profile exclusions).**  
-Current checkpoint: `GRRI-PHASE-2-002`  
+Project status: **LIVE. Run #34 succeeded on classifier v2.3: 16,913 catalogue records, 5,783 raw-byte README hashes, 1,498 current-v2.3 README classifications and 1,484 README-verified relevance candidates. All 51 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 28 records (24 software/component candidates, 1 workflow-template asset and 3 manually reviewed profile exclusions).**  
+Current checkpoint: `GRRI-PHASE-2-004`  
 Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
@@ -55,13 +55,13 @@ The long-term objective is to identify reusable, maintained, legally usable and 
 | Scanner implementation | Implemented and locally validated | Python standard library only |
 | Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
 | GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
-| Tests | PASS | Run #33: 49 GRRI scanner/classifier regression tests passed; candidate repository test suites have not been executed |
-| Latest hosted scan | PASS — run #33 | 132 search passes; 8,805 results; 4,722 unique repositories seen; 1,500 README analyses in the run |
+| Tests | PASS | Run #34: 51 GRRI scanner/classifier regression tests passed; candidate repository test suites have not been executed |
+| Latest hosted scan | PASS — run #34 | 132 search passes; 8,806 results; 4,696 unique repositories seen; 1,500 README analyses in the run |
 | GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
 | Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; preserved in Git history. |
 | Source/catalogue publication | **COMPLETE** | Full source tree, scanner, tests, workflow, taxonomy, research seed and generated exports are published on `main`. |
 | Hosted first scan | **COMPLETE** | Run #15 succeeded; [workflow result](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), catalogue commit `356de3ac`. |
-| Latest generated catalogue | **16,040 records** | Run #33 v2.2: 5,923 SHA-256 verified; 9,940 pending; 177 unavailable; 1,464 current README-verified candidate leads. |
+| Latest generated catalogue | **16,913 records** | Run #34 v2.3: 5,783 SHA-256 verified; 10,951 pending; 179 unavailable; 1,484 current README-verified relevance candidates. |
 | Independent revenue verification | **0 / 0** | Actual revenue and net profit remain unverified for every record. |
 
 ## 4. Fast execution model
@@ -117,7 +117,7 @@ Public catalog available from GitHub
 - The `GITHUB_TOKEN` is supplied by GitHub Actions. No personal access token or external secret is required for the default public scan.
 - Defaults are configurable in `config/settings.json` and workflow inputs.
 
-See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONOMY.md), [Verification policy](docs/VERIFICATION_POLICY.md), [Architecture](docs/ARCHITECTURE.md), [Rules](docs/PROJECT_RULES.md), and [Continuity](docs/PROJECT_CONTINUITY.md).
+See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONOMY.md), [Verification policy](docs/VERIFICATION_POLICY.md), [Architecture](docs/ARCHITECTURE.md), [Rules](docs/PROJECT_RULES.md), [Continuity](docs/PROJECT_CONTINUITY.md), and the [Catalogue Scale and Sharding Plan](docs/CATALOGUE_SCALE_AND_SHARDING_PLAN.md).
 
 ## 5. Repository layout
 
