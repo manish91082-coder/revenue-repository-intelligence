@@ -555,26 +555,7 @@
       "next_gate": "PAYMENT_ADAPTER_AND_PROVISIONING_SOURCE_AUDIT"
     }
   ],
-  "metadata_pending_readme": [
-    {
-      "id": "31541210",
-      "repo": "aimeos/aimeos-laravel",
-      "priority": "P1",
-      "score": 36,
-      "license": "MIT",
-      "readme_status": "NOT_ATTEMPTED",
-      "next": "Fetch/hash README and current-classify; pin dev-master dependencies; compare with Saleor before choosing."
-    },
-    {
-      "id": "80500715",
-      "repo": "getdokan/dokan",
-      "priority": "P2",
-      "score": 44,
-      "license": "NOASSERTION",
-      "readme_status": "NOT_ATTEMPTED",
-      "next": "Fetch/hash README and current-classify; complete full GPL scope and WooCommerce compatibility review."
-    }
-  ],
+  "metadata_pending_readme": [],
   "other_existing_register_followups": [
     {
       "repo": "twentyhq/twenty",
@@ -602,35 +583,45 @@
     }
   ],
   "current_catalogue_snapshot": {
-    "run": 34,
-    "workflow_run_id": 50046660376,
+    "run": 35,
+    "workflow_run_id": 50057862732,
+    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732",
     "classifier": "2.3-workflow-template-collection-gated",
-    "catalogue_records": 16913,
-    "reported_readme_verified_relevance_candidates": 1484,
-    "independently_recomputed_shortlist": 1484,
-    "metadata_leads_waiting_readme": 3854,
-    "readme_hash_verified": 5783,
-    "readme_hash_pending": 10951,
-    "readme_unavailable": 179,
-    "current_classifier_readmes": 1498,
+    "catalogue_records": 17804,
+    "reported_readme_verified_relevance_candidates": 2754,
+    "independently_recomputed_shortlist": 2754,
+    "metadata_leads_waiting_readme": 2381,
+    "readme_hash_verified": 5819,
+    "readme_hash_pending": 11792,
+    "readme_unavailable": 193,
+    "current_classifier_readmes": 2942,
+    "classification_refresh_backlog": 2877,
+    "readme_analysis_queue": 14669,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0,
-    "artifact_id": 17113375543,
-    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3"
+    "artifact_id": 17121015037,
+    "artifact_sha256": "c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d",
+    "generated_data_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
+    "scanner_head_sha": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
+    "manifest_generation": "gen-20261217T125604Z",
+    "shard_count": 128,
+    "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
+    "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926"
   },
   "intake_reconciliation": {
     "historical_run33_cohort_preserved": true,
     "historical_run33_cohort_count": 14,
     "exact_v2_3_shortlist_recomputation_required": false,
-    "exact_v2_3_shortlist_count": 1484,
+    "exact_v2_3_shortlist_count": 2754,
     "current_software_audit_cohort_count": 14,
-    "current_software_cohort_membership": "13 continuing verified software candidates from the Run #33 cohort + Paymenter/Paymenter newly admitted",
+    "current_software_cohort_membership": "Frozen Run #34 cohort; Run #35 qualifies Aimeos/Dokan but membership awaits prioritised audit review.",
     "current_template_asset_count": 1,
     "moved_to_template_asset_lane": [
       "Redsf/n8n-workflows"
     ],
-    "metadata_pending_readme_count": 2,
-    "metadata_pending": [
+    "metadata_pending_readme_count": 0,
+    "metadata_pending": [],
+    "newly_qualified_run35": [
       "aimeos/aimeos-laravel",
       "getdokan/dokan"
     ],
@@ -638,7 +629,8 @@
     "production_approval_count": 0,
     "independently_verified_revenue": 0,
     "independently_verified_net_profit": 0,
-    "note": "The exact Run #34 raw-artifact predicate was independently recomputed. Paymenter now qualifies; Aimeos and Dokan remain metadata-only; Redsf is kept as an asset, not a software candidate."
+    "refresh_required": true,
+    "note": "Run #35 exact predicate independently returns 2,754. Aimeos and Dokan are README/hash/current-v2.3 verified but remain outside the frozen 14-row cohort pending prioritisation. Paymenter remains in cohort; Redsf remains an asset."
   },
   "historical_source_run33": {
     "run": 33,
@@ -1192,5 +1184,45 @@
     ],
     "superseded_currency_exponent_gap": true,
     "candidate_runtime_tests_executed": 0
+  },
+  "latest_catalogue_observation": {
+    "run": 35,
+    "added_repository_ids_since_run34": 891,
+    "run34_repository_ids_preserved": 16913,
+    "run34_repository_ids_lost": 0,
+    "shortlist_delta_from_run34": 1270,
+    "exact_predicate_count": 2754,
+    "predicate_source": "src/scanner.py:is_rankable_candidate",
+    "tracked_leads": [
+      {
+        "id": "31541210",
+        "repo": "aimeos/aimeos-laravel",
+        "readme_status": "FETCHED_AND_ANALYZED",
+        "readme_sha256": "eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f",
+        "classification_version": "2.3-workflow-template-collection-gated",
+        "score": 57,
+        "decision": "QUALIFIED_FOR_AUDIT_SELECTION"
+      },
+      {
+        "id": "547094968",
+        "repo": "Paymenter/Paymenter",
+        "readme_status": "FETCHED_AND_ANALYZED",
+        "readme_sha256": "0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2",
+        "classification_version": "2.3-workflow-template-collection-gated",
+        "score": 67,
+        "decision": "ALREADY_IN_FROZEN_14_ROW_COHORT"
+      },
+      {
+        "id": "80500715",
+        "repo": "getdokan/dokan",
+        "readme_status": "FETCHED_AND_ANALYZED",
+        "readme_sha256": "06758170c3b8ec70185cf6a1cab47c136e8781114a0672fb975fe9dda77f7e9d",
+        "classification_version": "2.3-workflow-template-collection-gated",
+        "score": 48,
+        "decision": "QUALIFIED_FOR_AUDIT_SELECTION"
+      }
+    ],
+    "candidate_runtime_tests_executed": 0,
+    "production_approval_count": 0
   }
 }

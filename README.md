@@ -4,11 +4,13 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #34 succeeded on classifier v2.3: 16,913 catalogue records, 5,783 raw-byte README hashes, 1,498 current-v2.3 README classifications and 1,484 README-verified relevance candidates. All 51 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 30 records (26 software/component or integration-reference rows, including 2 reference-only Paymenter India gateway adapters; 1 workflow-template asset and 3 API-profile exclusions).**  
+Project status: **LIVE. Run #35 succeeded on classifier v2.3: 17,804 catalogue records, 5,819 raw-byte README hashes, 2,942 current-v2.3 README classifications and 2,754 exact README-verified relevance candidates. All 128 deterministic shards, manifest aggregate and gzip export were independently verified; all 16,913 Run #34 repository IDs are preserved and 891 new IDs were added. Run #35 regression-test step passed; main CI Run #4 passed 62/62 tests. The ecosystem integration registry contains 30 records (26 software/component or integration-reference rows, including 2 reference-only Paymenter India gateway adapters; 1 workflow-template asset and 3 API-profile exclusions).**
 Current checkpoint: `GRRI-PHASE-2-004`  
 Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.
+
+**Run #35 storage gate:** the first hosted sharded generation is verified (128/128 shards, manifest aggregate and gzip checksums pass, all 16,913 Run #34 IDs preserved, 891 new IDs and none lost). Run #36 remains the second-success stability gate. See [Run #35 migration audit](docs/RUN35_SHARDED_MIGRATION_AUDIT.md).
 
 ## 1. Mission
 
@@ -55,13 +57,13 @@ The long-term objective is to identify reusable, maintained, legally usable and 
 | Scanner implementation | Implemented and locally validated | Python standard library only |
 | Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
 | GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
-| Tests | PASS | Run #34: 51 GRRI scanner/classifier regression tests passed; candidate repository test suites have not been executed |
-| Latest hosted scan | PASS — run #34 | 132 search passes; 8,806 results; 4,696 unique repositories seen; 1,500 README analyses in the run |
+| Tests | PASS | Run #35 regression-test step succeeded; main CI Run #4 passed 62/62 scanner + storage tests; candidate repository test suites remain unexecuted |
+| Latest hosted scan | PASS — run #35 | 132 search passes; 8,806 results; 4,637 unique repositories seen; 1,500 README analyses in the run |
 | GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
 | Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; preserved in Git history. |
 | Source/catalogue publication | **COMPLETE** | Full source tree, scanner, tests, workflow, taxonomy, research seed and generated exports are published on `main`. |
 | Hosted first scan | **COMPLETE** | Run #15 succeeded; [workflow result](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), catalogue commit `356de3ac`. |
-| Latest generated catalogue | **16,913 records** | Run #34 v2.3: 5,783 SHA-256 verified; 10,951 pending; 179 unavailable; 1,484 current README-verified relevance candidates. |
+| Latest generated catalogue | **17,804 records** | Run #35 v2.3: 5,819 SHA-256 verified; 11,792 pending; 193 unavailable; 2,754 current README-verified relevance candidates. |
 | Independent revenue verification | **0 / 0** | Actual revenue and net profit remain unverified for every record. |
 
 ## 4. Fast execution model
@@ -195,7 +197,7 @@ To actually query GitHub locally, set `GITHUB_TOKEN` to a token with public read
 4. Open **Actions → Revenue Repository Intelligence Scan → Run workflow** for the first scan. Scheduled execution is daily at 02:20 UTC (07:50 IST).
 5. Review the run summary, commit and `data/catalog/` outputs.
 
-The scanner reads a valid manifest-backed shard generation. On the first migration only, when no manifest exists, it reads `repositories.jsonl`, publishes and verifies the 128-shard generation, then removes the legacy monolith. A present but corrupt manifest fails closed rather than silently falling back. The workflow commits generated catalog files only when they change. Manual inputs: `pages_per_query` (1–10) and `readme_limit` (0–1500). Start with defaults; increase gradually after observing API quota and runtime.
+The scanner reads a valid manifest-backed shard generation. On the first migration only, when no manifest exists, it reads `repositories.jsonl`, publishes and verifies the 128-shard generation, then removes the legacy monolith. A present but corrupt manifest fails closed rather than silently falling back. Run #35 is the first independently verified hosted generation; Run #36 must pass before stability is declared. See [Run #35 migration audit](docs/RUN35_SHARDED_MIGRATION_AUDIT.md). The workflow commits generated catalog files only when they change. Manual inputs: `pages_per_query` (1–10) and `readme_limit` (0–1500). Start with defaults; increase gradually after observing API quota and runtime.
 
 ## 8. Evidence status and decision discipline
 
@@ -231,7 +233,7 @@ Do not confuse gross merchandise value, payment volume, order value, subscribers
 
 ---
 
-**Current operational truth (2026-12-17):** Run #33 completed successfully with classifier `2.2-third-party-api-profile-gated`, 49 GRRI regression tests passed, 16,040 catalogue records, 1,464 current README-verified relevance leads and 3,924 metadata-qualified leads awaiting README verification. The raw-byte README hash queue is 9,940; 5,923 hashes are verified and 177 files are unavailable. The generated-data commit is [`32405ba986277615933cfb27ab5d2200b9f14a75`](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/32405ba986277615933cfb27ab5d2200b9f14a75). The ecosystem registry has 17 records (14 software/component candidates and three manually reviewed API-profile exclusions). No candidate repository has been executed or runtime-tested; no integration is production-ready; independently verified actual revenue and net profit are 0 / 0.
+**Historical snapshot (Run #33, 2026-12-17):** Run #33 used classifier `2.2-third-party-api-profile-gated`, with 49 GRRI regression tests passed and 16,040 catalogue records. It is superseded by Runs #34 and #35; retain its metrics only for historical comparison. No candidate repository was executed or runtime-tested; independently verified actual revenue and net profit were 0 / 0.
 
 
 ### Search coverage note
@@ -282,4 +284,4 @@ The Run #33 shortlist was independently recomputed at **1,464** using the exact 
 
 Recurso is the P0 conditional India-first billing candidate. Current source contains GSTR-1/GSTR-3B builders, government JSON mappers and authenticated routes, plus PostgreSQL ledger-invariant CI. ITC data, CDNUR, CA/GSTN validation, network egress proof, currency coverage and NIC IRN cancellation remain unresolved.
 
-Classifier **v2.3** adds `WORKFLOW_TEMPLATE_COLLECTION` for JSON workflow portfolios such as Redsf/n8n-workflows; the n8n runtime remains a software candidate. The patch is on [`grri/phase-2-audit-intake-v2.3`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3) and is not yet Actions-verified. Run #33 v2.2 remains the latest verified catalogue.
+Classifier **v2.3** adds `WORKFLOW_TEMPLATE_COLLECTION` for JSON workflow portfolios such as Redsf/n8n-workflows; the n8n runtime remains a separate software candidate. v2.3 is merged and Actions-verified in Runs #34 and #35. Run #35's first hosted sharded generation is verified; Run #36 remains the second-success stability gate.

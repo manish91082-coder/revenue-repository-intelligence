@@ -5,13 +5,28 @@
 **Checkpoint:** `GRRI-PHASE-2-004`  
 **Version:** `2.3-workflow-template-collection-gated`  
 **Last updated:** 2026-12-17  
-**Latest verified scan:** Run #34, classifier v2.3  
+**Latest verified scan:** Run #35, classifier v2.3  
 **Paid dependencies:** None in the default discovery scanner path  
 **TinyFish:** Excluded.
 
-## Authoritative current execution — Run #34 (2026-12-17)
+## Authoritative current execution — Run #35 (2026-12-17)
 
-Run #34 supersedes the Run #33 snapshot below.
+- Workflow: [Run #35 — 50057862732](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732), **SUCCESS**; completed 2026-12-17T13:09:43Z.
+- Scanner checkout SHA: 9054324f42f58bb202ce0dfffe1a5387edcf2980; generated-data commit: [316a02c1daccd8d1247bc2a0b48763f5fa471882](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/316a02c1daccd8d1247bc2a0b48763f5fa471882).
+- Artifact: revenue-repository-catalog-35, ID 17121015037, SHA-256 c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d, 21,381,381 bytes.
+- Classifier v2.3; Run #35 regression-test step passed; main CI Run #4 passed 62/62 tests (51 scanner + 11 storage) and compile checks.
+- Discovery: 33 query families / 132 passes; 8,806 results; 4,637 unique repositories; 1,500 README analyses; zero search errors.
+- Catalogue: 17,804 records; exact eight-condition rankable shortlist 2,754; metadata-qualified leads awaiting README 2,381.
+- README partition: 5,819 verified + 11,792 pending + 193 unavailable = 17,804. Current classifier README 2,942; refresh backlog 2,877; combined queue 14,669.
+- Run #34 identity reconciliation: all 16,913 prior IDs preserved; 891 new IDs; zero lost IDs.
+- Aimeos (57), Paymenter (67) and Dokan (48) are README/hash/current-v2.3 verified. The curated 14-row cohort remains frozen pending prioritised delta review; Aimeos/Dokan are not auto-added.
+- Storage: manifest data/catalog/CATALOG_MANIFEST.json; generation gen-20261217T125604Z; 128/128 shards passed byte/count/SHA checks; aggregate eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa; deterministic gzip 7,565,716 bytes, SHA c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926; 17,804 unique IDs; zero fallback identities. Main tree contains shards/manifest; legacy monolith absent.
+- Independently verified actual revenue: 0; net profit: 0. Candidate runtime tests: 0; production-approved integrations: 0.
+- Run #35 is generation one. Run #36 must pass as the second consecutive hosted sharded scan before storage stability is declared.
+- Full audit: [RUN35_SHARDED_MIGRATION_AUDIT.md](RUN35_SHARDED_MIGRATION_AUDIT.md).
+## Historical execution — Run #34 (2026-12-17)
+
+Run #34 was superseded by the verified Run #35 snapshot above.
 
 - Workflow: [Run #34 — 50046660376](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376), **SUCCESS**.
 - Scanner head: `54948aa46f5e90acf50d1a01ecb03848359a66fd`; generated-data commit: [`bcd08129dc0d944895b3a62ad867be4a0c14799e`](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/bcd08129dc0d944895b3a62ad867be4a0c14799e).
@@ -25,17 +40,16 @@ Run #34 supersedes the Run #33 snapshot below.
 - Repository types: 17 third-party API profiles; 1 workflow-template collection. `Redsf/n8n-workflows` is a template asset, while the actual n8n runtime remains a separate software candidate.
 - Actual revenue independently verified: **0**; net profit independently verified: **0**. Candidate repo runtime tests: **0**; production-approved integrations: **0**.
 
-### New scale warning
+### Catalogue scale and migration state
 
-The Run #34 publish log warned that `data/catalog/repositories.jsonl` had reached **50.92 MB**, above GitHub's recommended 50 MB file size. The push still succeeded. A deterministic 128-shard JSONL catalogue and checksummed manifest are now the next scale-control design; implementation is not yet complete. See [Catalogue Scale and Sharding Plan](CATALOGUE_SCALE_AND_SHARDING_PLAN.md).
+The Run #34 monolithic catalogue (50.92 MB) has been migrated to deterministic 128-shard JSONL. PR #8 is merged; Run #35 passed independent artifact, manifest, per-shard, aggregate, gzip and main-tree checks. The legacy monolithic JSONL is no longer on main. Run #34's artifact remains the recoverable baseline; Run #36 must pass before sharded storage is declared stable. See [Catalogue Scale and Sharding Plan](CATALOGUE_SCALE_AND_SHARDING_PLAN.md).
 
 ### Current execution decisions
 
-1. **Complete:** exact Run #34 shortlist recomputed from the raw artifact: 1,484. Current software audit cohort refreshed to 14 (13 retained from Run #33 + Paymenter); the Run #33 cohort remains archived for comparison.
-2. **Complete:** Paymenter has moved out of the metadata-pending lane and is now a current v2.3 shortlist member. Aimeos and Dokan remain README/hash-pending. Redsf/n8n-workflows is separated into the single workflow-template asset lane.
-3. **Next engineering gate:** implement and CI-test deterministic catalogue sharding before materially larger catalogue growth.
-4. Continue evidence-led source, license, dependency/SBOM, security and CI audit, starting with conditional P0 Recurso and specialist Paymenter billing in parallel.
-5. Keep candidate execution, production selection, outreach, payments and money movement blocked until their separate legal, technical and buyer-economics gates pass.
+1. Run #35 independently reproduces the v2.3 rankable predicate: 2,754 candidates versus 1,484 in Run #34. The +1,270 delta requires prioritisation, not automatic audit cohort inclusion.
+2. Aimeos, Paymenter and Dokan are README/hash/current-classifier verified. The curated 14-row cohort remains frozen until the delta review selects additions.
+3. PR #8 merged; the first hosted sharded generation is verified. Run #36 is the second consecutive-storage stability gate.
+4. Continue Recurso P0 and Paymenter specialist source audits; keep candidate execution and money movement behind legal, technical and buyer-economics gates.
 
 ## Mission lock
 
@@ -204,13 +218,12 @@ The canonical integration register now has **30 records**: 26 software/component
 - **Not yet merged or hosted:** current `main` and its live catalogue remain unchanged; wait for the PR CI gate and first hosted sharded run before marking migration complete.
 
 
-## Sharded storage deployment checkpoint — 17 December 2026
+## Sharded storage deployment checkpoint — verified 17 December 2026
 
-- PR [#8](https://github.com/manish91082-coder/revenue-repository-intelligence/pull/8) merged as `9054324f42f58bb202ce0dfffe1a5387edcf2980`.
-- PR CI Run #3 and main CI Run #4 each passed **62/62** tests (51 original scanner tests + 11 storage tests), with both Python compile checks successful.
-- First hosted migration is [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732). Its test step is successful; discovery is still in progress.
-- Do not advance the latest verified catalogue beyond Run #34 until Run #35's artifact and main commit are verified. Required: manifest schema, 128 shard checksums/counts, unique IDs, exact candidate shortlist, README accounting and storage metadata. After the first successful generation, retain it and Run #34 recoverability; a second consecutive sharded scan is still required.
-
+- PR #8 merged to main; PR CI Run #3 and main CI Run #4 each passed 62/62 tests and Python compile checks.
+- Hosted Run #35 and its Actions artifact, all 128 shards, aggregate checksum, gzip export, README accounting, unique IDs and main Git tree were independently verified.
+- All 16,913 Run #34 identities were preserved; 891 new IDs added; none removed. The monolithic JSONL was removed only after successful sharded publication.
+- Run #36 remains required to provide the second consecutive hosted sharded success. See [Run #35 migration audit](RUN35_SHARDED_MIGRATION_AUDIT.md).
 
 ## Recurso P0 expanded audit — Phase 2B-004
 

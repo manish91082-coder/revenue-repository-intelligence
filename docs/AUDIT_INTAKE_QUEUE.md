@@ -1,25 +1,25 @@
 # Prioritized Repository Audit Intake
 
-**Checkpoint:** GRRI-PHASE-2-003  
-**Source:** Run #33, classifier v2.2, 17 December 2026  
+**Checkpoint:** GRRI-PHASE-2-004
+**Cohort origin:** Run #34, classifier v2.3 (14 curated software candidates: 13 retained from Run #33 + Paymenter)
 **Current curated software cohort:** 14 repositories from the exact Run #34 v2.3 shortlist  
 **Workflow-template asset lane:** 1 (Redsf/n8n-workflows; not deployable software)  
-**Separate README-pending leads:** 2  
-**Current catalogue:** Run #34, classifier v2.3 (17 December 2026)  
-**Frozen cohort source:** Run #33, classifier v2.2; refresh against Run #34 before promotion  
+**Separate README-pending leads:** 0; Aimeos and Dokan qualified in Run #35
+**Current catalogue:** Run #35, classifier v2.3 (17,804 records; exact rankable shortlist 2,754)
+**Frozen cohort source:** Run #34, classifier v2.3; Run #35 delta review pending before cohort promotion
 **Candidate runtime tests:** 0  
 **Production-approved integrations:** 0
 
 ## Exact shortlist predicate
 
-The Run #33 baseline cohort (14 rows) is retained in the machine file for history. The Run #34 catalogue artefact was downloaded and the exact predicate was recomputed record-by-record: **1,484 / 1,484** candidates. The current curated software cohort has 14 repositories: 13 continuing software candidates plus Paymenter. Redsf is separated into the template-asset lane. The admission predicate requires:
+The Run #33 baseline cohort (14 rows) is retained for history. Run #34's v2.3 predicate returned 1,484 candidates. Run #35's raw artifact returned **2,754 / 2,754** under the same eight-condition predicate. The curated software audit cohort remains 14; do not automatically promote all leads. Aimeos and Dokan newly qualify and await audit prioritisation. Redsf remains a template asset. The admission predicate requires:
 
 1. Repository type `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
 2. Not a superseded owner/name identity.
 3. Revenue relevance not `REFERENCE_OR_RESOURCE_DIRECTORY` or `REVIEW_REQUIRED`.
 4. Score at least 18.
 5. README fetched and analysed with a valid full 64-character raw-byte SHA-256.
-6. Current classifier version `2.2-third-party-api-profile-gated`.
+6. Current classifier version `2.3-workflow-template-collection-gated`.
 7. Analysed push revision matches pushed revision when present.
 
 This proves discovery evidence integrity only. It does not prove source safety, legal reuse rights, runtime quality, commercial fit or earnings.
@@ -71,15 +71,14 @@ Current source inspection confirms the following exists:
 
 - [Redsf/n8n-workflows](https://github.com/Redsf/n8n-workflows): classified by Run #34 as `WORKFLOW_TEMPLATE_COLLECTION`, score 17, reference/resource relevance. It remains a manual-review asset, not an executable runtime or software integration. Do not count it among the 14 software audit candidates.
 
-## Separate metadata-pending lane
+## Newly README-qualified Run #35 leads awaiting audit selection
 
-These leads are **not** members of the current verified shortlist:
+These leads pass the v2.3 eight-condition predicate but are **not yet members of the frozen 14-row curated audit cohort**:
 
-| Repository | Run #33 status | Next action |
+| Repository | Run #35 evidence | Next action |
 |---|---|---|
-| [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | ID 31541210; score 36; README not attempted | Fetch/hash README; pin dev-master dependencies; compare with Saleor |
-
-| [getdokan/dokan](https://github.com/getdokan/dokan) | ID 80500715; score 44; README not attempted | Fetch/hash README; inspect full GPL scope and WooCommerce compatibility |
+| [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | ID 31541210; score 57; SHA-256 eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f | Pin dev-master dependencies; inspect reproducibility/SBOM/security; compare with Saleor |
+| [getdokan/dokan](https://github.com/getdokan/dokan) | ID 80500715; score 48; SHA-256 06758170c3b8ec70185cf6c1cab47c136e8781114a0672fb975fe9dda77f7e9d | Verify full GPL scope, WooCommerce compatibility, dependencies and security |
 
 ## Architecture choice rules
 
@@ -95,7 +94,7 @@ These leads are **not** members of the current verified shortlist:
 
 Static source audit → file-level/transitive license review → security and secrets review → dependency lock/SBOM → isolated synthetic-data tests → adapter contract tests → real buyer and price validation → settlement/refund/fee reconciliation → production approval.
 
-Run #34 validates the GRRI scanner only (51 tests); no candidate repositories, scripts, actions, packages, workflows, containers or binaries have been executed. No candidate test suites have been run. No outreach or payment was attempted.
+Run #35's workflow regression-test step succeeded; main CI Run #4 passed 62/62 GRRI scanner + storage tests. No candidate repositories, scripts, actions, packages, workflows, containers or binaries have been executed. No candidate test suites have been run. No outreach or payment was attempted.
 
 ## Paymenter: focused source audit — Phase 2B-004
 

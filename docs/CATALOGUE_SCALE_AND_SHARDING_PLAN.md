@@ -2,8 +2,8 @@
 
 **Checkpoint:** GRRI-PHASE-2-004  
 **Observed:** 2026-12-17, Run #34  
-**Status:** IMPLEMENTATION STAGED ON `grri/phase-2-catalogue-sharding`; HOSTED WORKFLOW GATE PENDING  
-**Source of truth:** `data/reports/latest_summary.json`, `data/state/scan_state.json`, GitHub Actions Run #34 logs.
+**Status:** MERGED TO MAIN; FIRST HOSTED SHARDED GENERATION VERIFIED IN RUN #35; SECOND CONSECUTIVE SCAN PENDING
+**Source of truth:** data/catalog/CATALOG_MANIFEST.json, latest_summary.json, scan_state.json, Run #35 and [migration audit](RUN35_SHARDED_MIGRATION_AUDIT.md).
 
 ## 1. Why this is now a priority
 
@@ -18,7 +18,7 @@ The current single-file design rewrites the entire JSONL catalogue on each scan.
 
 ## 2. Target architecture
 
-The implementation target is a logical collection backed by deterministic JSONL shards. The first implementation is staged on `grri/phase-2-catalogue-sharding`.
+The implemented architecture is a logical collection backed by deterministic JSONL shards. It was merged to main through PR #8 and published in the first hosted sharded generation by Run #35.
 
 ```text
 data/catalog/
@@ -106,8 +106,8 @@ The manifest contains:
 
 ## 9. Implementation checkpoint — 17 December 2026
 
-**Branch:** [`grri/phase-2-catalogue-sharding`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-catalogue-sharding)  
-**Status:** implementation and local migration tests staged; not yet merged into `main`. Run #34 remains the canonical live catalogue until the hosted workflow succeeds.
+**Historical branch:** [`grri/phase-2-catalogue-sharding`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-catalogue-sharding)  
+**Status:** this was the pre-merge staging checkpoint; PR #8 has since merged and Run #35 has published the first verified hosted sharded generation.
 
 Implemented in the branch:
 
@@ -139,23 +139,24 @@ The downloaded Run #34 artifact (`revenue-repository-catalog-34`) was migrated l
 
 Local dedicated storage suite: **11/11 passed**.
 
-**Not yet claimed:** the existing GRRI scanner suite has not yet run against this branch in GitHub Actions; the implementation is not merged; the new manifest is not yet live on `main`. The first hosted sharded scan must pass both the existing GRRI suite and the new storage suite, publish all 128 shards plus manifest, and reconcile exact Run #34 counters before the migration is marked production-complete.
+**Historical caveat at the staging checkpoint:** CI and hosted publication were pending then. The gates subsequently passed: PR CI Run #3 and main CI Run #4 each passed 62/62 tests; Run #35 published a manifest and all 128 shards, independently verified against the Actions artifact and main Git tree.
 
 ### Final rollout decision
 
-Run #34 remains the canonical recoverable baseline. Merge this branch only after reviewing the complete diff. The first successful hosted sharded run is migration generation one. Keep that generation plus the previous/legacy source in Git history and Actions artifacts. A second consecutive hosted sharded success is required before treating the sharded format as fully established.
+Run #34 remains the recoverable pre-sharding baseline in its Actions artifact. Run #35 is migration generation one and passed independent integrity checks. Keep the Run #34 artifact and Run #35 sharded generation recoverable. A second consecutive hosted sharded success is required before treating the format as fully established.
 
 
 ## 10. Branch validation and isolated pull-request CI
 
-The staged branch now includes `.github/workflows/catalogue-storage-ci.yml`, which runs Python compile checks and all GRRI/storage unit tests on pull requests and on relevant pushes to main. It is intentionally separate from the discovery workflow: PR validation does **not** run a GitHub repository scan or write catalogue data.
+The merged implementation includes `.github/workflows/catalogue-storage-ci.yml`, which runs Python compile checks and all GRRI/storage unit tests on pull requests and relevant pushes to main. It is intentionally separate from the discovery workflow: PR validation does **not** run a GitHub repository scan or write catalogue data.
 
-The local 11-test storage suite passed, and the complete Run #34 baseline migration preserved all 16,913 records and the exact 1,484-candidate shortlist, README accounting and repository-type distribution. The 128-shard implementation is staged; GitHub Actions PR validation is still pending. Main remains on the legacy format until the PR is merged and a hosted sharded scan succeeds.
+The local 11-test storage suite passed. PR CI Run #3 and main CI Run #4 each passed 62/62 tests and compile checks. The Run #34 baseline migration preserved all 16,913 records. Main no longer uses the legacy monolithic format: Run #35 published the verified sharded generation.
 
 
-## 11. Merge and first hosted execution
+## 11. Merge and first hosted execution — verified
 
-- Pull request [#8](https://github.com/manish91082-coder/revenue-repository-intelligence/pull/8) merged to main at `9054324f42f58bb202ce0dfffe1a5387edcf2980`.
-- Isolated PR CI Run #3: **62/62 passed**. Main CI Run #4: **62/62 passed**. Compile checks passed.
-- First hosted scan: Run #35, [workflow](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732). Its regression-test gate is green; discovery is still in progress.
-- Run #34 is still the last verified data catalogue. The first hosted migration will be accepted only after the artifact/manifest/shards and all prior counts/shortlist fields are checked. A second consecutive hosted sharded scan is required before the sharded format is fully established.
+- Pull request #8 merged to main as 9054324f42f58bb202ce0dfffe1a5387edcf2980.
+- PR CI Run #3 and main CI Run #4 each passed 62/62 tests; compile checks passed.
+- First hosted sharded scan: [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732), SUCCESS. Manifest, all shards, gzip export, identity preservation and main-tree publication passed independent reconciliation.
+- Run #35 catalogue: 17,804 records, 2,754 rankable candidates; 5,819 hashes verified, 11,792 pending and 193 unavailable. All 16,913 Run #34 IDs were preserved and 891 new IDs added.
+- Manifest and all 128 shard files are on main; legacy monolith is absent. Run #36 is the required second consecutive-success stability gate.

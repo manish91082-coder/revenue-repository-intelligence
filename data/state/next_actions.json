@@ -4,62 +4,81 @@
   "checkpoint": "GRRI-PHASE-2-004",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 34,
-    "run_id": 50046660376,
+    "run_number": 35,
+    "run_id": 50057862732,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376",
-    "artifact_id": 17113375543,
-    "artifact_name": "revenue-repository-catalog-34",
-    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3",
-    "artifact_size_bytes": 12732152,
-    "generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
-    "scan_head_sha": "54948aa46f5e90acf50d1a01ecb03848359a66fd",
-    "scan_id": "20261217T115359Z",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732",
+    "artifact_id": 17121015037,
+    "artifact_name": "revenue-repository-catalog-35",
+    "artifact_sha256": "c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d",
+    "artifact_size_bytes": 21381381,
+    "generated_data_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
+    "scan_head_sha": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
+    "scan_id": "20261217T125604Z",
     "classification_version": "2.3-workflow-template-collection-gated",
-    "regression_tests_passed": 51,
+    "regression_test_step": "SUCCESS",
+    "main_ci_tests_passed": 62,
+    "main_ci_run_id": 50057862625,
     "query_families": 33,
     "search_passes": 132,
     "search_results_received": 8806,
-    "unique_repositories_seen": 4696,
+    "unique_repositories_seen": 4637,
     "readmes_analyzed_this_run": 1500,
-    "catalog_records": 16913,
-    "revenue_relevant_records": 1484,
-    "metadata_candidate_leads_pending_readme": 3854,
-    "current_classifier_readmes": 1498,
-    "readme_hash_verified": 5783,
-    "readme_hash_backlog": 10951,
-    "readme_unavailable": 179,
-    "classification_refresh_backlog": 4285,
-    "readme_analysis_queue": 15236,
-    "third_party_api_profile_records": 17,
-    "workflow_template_collection_records": 1,
+    "catalog_records": 17804,
+    "revenue_relevant_records": 2754,
+    "metadata_candidate_leads_pending_readme": 2381,
+    "current_classifier_readmes": 2942,
+    "readme_hash_verified": 5819,
+    "readme_hash_backlog": 11792,
+    "readme_unavailable": 193,
+    "classification_refresh_backlog": 2877,
+    "readme_analysis_queue": 14669,
+    "repository_type_review_backlog": 0,
+    "superseded_name_reuse_records": 7,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0,
-    "summary_generated_at": "2026-12-17T11:53:59Z",
-    "workflow_completed_at": "2026-12-17T12:06:58Z"
+    "manifest_generation": "gen-20261217T125604Z",
+    "bucket_count": 128,
+    "shard_count": 128,
+    "unique_repository_id_count": 17804,
+    "fallback_identity_count": 0,
+    "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
+    "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926",
+    "compressed_export_bytes": 7565716,
+    "completed_at": "2026-12-17T13:09:43Z",
+    "artifact_digest_verified": true
   },
   "target_leads": [
     {
       "full_name": "aimeos/aimeos-laravel",
       "repository_id": "31541210",
       "license": "MIT",
-      "readme_status": "NOT_ATTEMPTED",
-      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
+      "readme_status": "FETCHED_AND_ANALYZED",
+      "shortlist_status": "QUALIFIED_RUN35_CURRENT_V2_3_AWAITING_AUDIT_SELECTION",
+      "readme_sha256": "eabb4e8e57523c7f85edd722b6a33a5f7984c121ddfbe23c527b995b88e5363f",
+      "score": 57,
+      "current_classifier": "2.3-workflow-template-collection-gated"
     },
     {
       "full_name": "Paymenter/Paymenter",
       "repository_id": "547094968",
       "license": "MIT",
       "runtime_note": "PHP 8.3+ / Laravel 13",
-      "readme_status": "NOT_ATTEMPTED",
-      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
+      "readme_status": "FETCHED_AND_ANALYZED",
+      "shortlist_status": "QUALIFIED_AND_IN_FROZEN_14_ROW_COHORT",
+      "readme_sha256": "0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2",
+      "score": 67,
+      "current_classifier": "2.3-workflow-template-collection-gated"
     },
     {
       "full_name": "getdokan/dokan",
       "repository_id": "80500715",
       "license": "GPL-2.0-or-later based on plugin header/readme; GitHub license field null",
-      "readme_status": "NOT_ATTEMPTED",
-      "shortlist_status": "PENDING_README_HASH_AND_CURRENT_CLASSIFICATION"
+      "readme_status": "FETCHED_AND_ANALYZED",
+      "shortlist_status": "QUALIFIED_RUN35_CURRENT_V2_3_AWAITING_AUDIT_SELECTION",
+      "readme_sha256": "06758170c3b8ec70185cf6a1cab47c136e8781114a0672fb975fe9dda77f7e9d",
+      "score": 48,
+      "current_classifier": "2.3-workflow-template-collection-gated"
     }
   ],
   "known_precision_gap": {
@@ -70,12 +89,12 @@
     "next_action": "Classifier v2.2 branch patch and 3 regression tests are ready for workflow validation; no v2.2 scan completed yet."
   },
   "queues": {
-    "raw_readme_hash_pending": 10951,
-    "classification_refresh_pending": 4285,
-    "current_classifier_verified_readmes": 1498,
-    "metadata_candidates_awaiting_readme": 3854,
-    "unavailable_readmes": 179,
-    "combined_readme_analysis_queue": 15236,
+    "raw_readme_hash_pending": 11792,
+    "classification_refresh_pending": 2877,
+    "current_classifier_verified_readmes": 2942,
+    "metadata_candidates_awaiting_readme": 2381,
+    "unavailable_readmes": 193,
+    "combined_readme_analysis_queue": 14669,
     "repository_type_review_pending": 0
   },
   "next_actions": [
@@ -98,7 +117,7 @@
     {
       "id": "GRRI-PHASE-2B-022-CATALOG-SHARDING",
       "action": "Implement deterministic 128-shard JSONL catalogue with a checksummed manifest, migration fallback, atomic publication and record-for-record equivalence tests; address the 50.92 MB GitHub large-file warning.",
-      "status": "MERGED_FIRST_HOSTED_SHARDED_SCAN_IN_PROGRESS",
+      "status": "FIRST_HOSTED_SHARDED_SCAN_VERIFIED_SECOND_SCAN_PENDING",
       "source_run": 34,
       "observed_jsonl_size_mb": 50.92,
       "branch": "grri/phase-2-catalogue-sharding",
@@ -108,9 +127,9 @@
       "run34_baseline_migration": "PASS_16913_OF_16913_RECORDS",
       "shortlist_equivalence": 1484,
       "added_pr_ci_workflow": ".github/workflows/catalogue-storage-ci.yml",
-      "hosted_scan_complete": false,
-      "main_migrated": false,
-      "next_gate": "VERIFY_RUN35_ARTIFACT_MANIFEST_ALL_SHARDS_AND_EXACT_RUN34_COUNTER_EQUIVALENCE; THEN RUN36_SECOND_SHARDED_SUCCESS",
+      "hosted_scan_complete": true,
+      "main_migrated": true,
+      "next_gate": "RUN36_SECOND_CONSECUTIVE_SHARDED_SUCCESS",
       "pull_request": 8,
       "merge_commit": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
       "main_merged": true,
@@ -129,11 +148,37 @@
         "tests_passed": 62
       },
       "hosted_scan": {
-        "id": 50057862732,
         "run_number": 35,
-        "status": "IN_PROGRESS",
-        "head_sha": "9054324f42f58bb202ce0dfffe1a5387edcf2980"
-      }
+        "run_id": 50057862732,
+        "artifact_id": 17121015037,
+        "artifact_sha256": "c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d",
+        "generated_data_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
+        "scan_id": "20261217T125604Z",
+        "generation": "gen-20261217T125604Z",
+        "bucket_count": 128,
+        "shard_count": 128,
+        "total_records": 17804,
+        "unique_ids": 17804,
+        "fallback_identity_count": 0,
+        "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
+        "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926"
+      },
+      "verification": {
+        "all_shards_present": true,
+        "all_shard_byte_counts": true,
+        "all_shard_record_counts": true,
+        "all_shard_sha256": true,
+        "aggregate_checksum": true,
+        "gzip_checksum": true,
+        "gzip_record_equivalence": true,
+        "main_tree_128_shards": true,
+        "manifest_present": true,
+        "legacy_monolith_absent": true,
+        "run34_ids_preserved": 16913,
+        "new_ids": 891,
+        "removed_ids": 0
+      },
+      "note": "Run #35 independently reconciled against its Actions artifact and committed main tree. Run #36 remains required to declare sharded storage stable."
     },
     {
       "id": "GRRI-PHASE-2B-013-STATIC-AUDIT",
@@ -157,7 +202,14 @@
     {
       "id": "GRRI-PHASE-2B-016-METADATA",
       "action": "Fetch/hash/current-classify Aimeos, Paymenter and Dokan; do not promote metadata-only records before current README evidence.",
-      "status": "PENDING"
+      "status": "COMPLETE_RUN35_ALL_THREE_TARGET_LEADS_README_VERIFIED",
+      "completed_in_run": 35,
+      "qualified_leads": [
+        "aimeos/aimeos-laravel",
+        "Paymenter/Paymenter",
+        "getdokan/dokan"
+      ],
+      "next_gate": "RESELECT_AUDIT_PRIORITY_WITHOUT_AUTO_EXPANDING_FROZEN_14_ROW_COHORT"
     },
     {
       "id": "GRRI-PHASE-2B-017-SELECTION",
@@ -255,6 +307,22 @@
       "action": "Complete self-host network-level egress allow/deny test, dependency SBOM/advisory and secret/tenant/security review.",
       "status": "P2_BLOCKED",
       "candidate": "recurso-dev/recurso"
+    },
+    {
+      "id": "GRRI-PHASE-2B-032-RUN35-AUDIT-INTAKE-DELTA",
+      "action": "Prioritise the Run #35 shortlist delta against the frozen 14-row audit cohort; do not auto-promote every lead.",
+      "status": "PENDING_PRIORITIZATION",
+      "source_run": 35,
+      "exact_rankable_candidate_count": 2754,
+      "run34_baseline_candidate_count": 1484,
+      "new_repository_ids_since_run34": 891,
+      "run34_repository_ids_lost": 0,
+      "newly_qualified_leads": [
+        "aimeos/aimeos-laravel",
+        "getdokan/dokan"
+      ],
+      "candidate_runtime_tests_executed": 0,
+      "production_approval_count": 0
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
@@ -263,7 +331,7 @@
     "feature_branch": "grri/phase-2-audit-intake-v2.3 (code already merged to main; branch's later continuity commit is stale)",
     "pull_request_to_create_after_rebase": false,
     "initial_registry_records": 8,
-    "latest_discovery_run": 34,
+    "latest_discovery_run": 35,
     "latest_discovery_run_classifier": "2.3-workflow-template-collection-gated",
     "target_classifier_version": "2.3-workflow-template-collection-gated",
     "production_ready_integrations": 0,
@@ -284,12 +352,15 @@
     "registry_records": 30,
     "component_candidates": 14,
     "manual_profile_exclusions": 3,
-    "latest_scan_artifact_id": 17113375543,
-    "latest_generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
+    "latest_scan_artifact_id": 17121015037,
+    "latest_generated_data_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
     "software_component_candidates": 26,
     "workflow_template_asset_records": 1,
     "profile_exclusions": 3,
-    "reference_only_paymenter_gateways": 2
+    "reference_only_paymenter_gateways": 2,
+    "latest_catalog_records": 17804,
+    "latest_verified_shortlist": 2754,
+    "latest_metadata_leads_pending_readme": 2381
   },
   "repository_audit_expansion": {
     "updated_at": "2026-12-17",
@@ -328,27 +399,26 @@
     "production_ready_integrations": 0
   },
   "current_execution": {
-    "run_number": 34,
-    "run_id": 50046660376,
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376",
+    "run_number": 35,
+    "run_id": 50057862732,
     "status": "SUCCESS",
-    "regression_tests_passed": 51,
-    "discovery_step": "SUCCESS",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732",
+    "regression_test_step": "SUCCESS",
     "artifact_published": true,
     "catalogue_commit_published": true,
-    "artifact_id": 17113375543,
-    "artifact_name": "revenue-repository-catalog-34",
-    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3",
-    "generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
-    "completed_at": "2026-12-17T12:06:58Z",
-    "note": "First successful classifier v2.3 full scan. WORKFLOW_TEMPLATE_COLLECTION detected as a distinct repository type; candidate runtime tests remain 0."
+    "artifact_id": 17121015037,
+    "artifact_sha256": "c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d",
+    "artifact_size_bytes": 21381381,
+    "generated_data_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
+    "completed_at": "2026-12-17T13:09:43Z",
+    "note": "First hosted sharded generation verified; second consecutive scan remains the stability gate."
   },
   "audit_intake": {
     "source_run": 34,
     "source_classifier": "2.3-workflow-template-collection-gated",
     "exact_verified_shortlist_count": 1484,
     "selected_cohort_count": 14,
-    "metadata_pending_count": 2,
+    "metadata_pending_count": 0,
     "machine_file": "data/ecosystem/repository_audit_intake.json",
     "human_file": "docs/AUDIT_INTAKE_QUEUE.md",
     "registry_count": 30,
@@ -359,10 +429,10 @@
     "candidate_runtime_tests_executed": 0,
     "current_catalogue_run": 34,
     "current_catalogue_classifier": "2.3-workflow-template-collection-gated",
-    "current_catalogue_reported_shortlist": 1484,
-    "refresh_required": false,
+    "current_catalogue_reported_shortlist": 2754,
+    "refresh_required": true,
     "current_exact_shortlist_recomputed": true,
-    "current_exact_shortlist_count": 1484,
+    "current_exact_shortlist_count": 2754,
     "current_software_cohort_count": 14,
     "current_template_asset_count": 1,
     "metadata_pending_readme_count": 2,
@@ -371,8 +441,13 @@
       "added": "Paymenter/Paymenter",
       "asset_only": "Redsf/n8n-workflows"
     },
-    "note": "Exact Run #34 raw-artifact predicate recomputed and intake refreshed. Aimeos and Dokan remain metadata-only. Paymenter passes v2.3 and is a specialist hosting-billing candidate; Redsf is asset-only.",
-    "reference_only_paymenter_gateways": 2
+    "note": "Frozen 14-row cohort sourced from Run #34; Run #35 expands exact shortlist to 2,754 and qualifies Aimeos/Dokan; priority review is pending before cohort changes.",
+    "reference_only_paymenter_gateways": 2,
+    "latest_catalogue_run": 35,
+    "newly_qualified_leads_run35": [
+      "aimeos/aimeos-laravel",
+      "getdokan/dokan"
+    ]
   },
   "historical_classifier_v2_3_validation": {
     "run_number": 34,
@@ -383,11 +458,23 @@
     "actual_n8n_runtime_preserved_as_software": true
   },
   "catalogue_scalability": {
-    "observed_file": "data/catalog/repositories.jsonl",
-    "observed_size_mb": 50.92,
-    "github_warning": "Above the recommended 50.00 MB file size; push still succeeded.",
-    "next_action": "Deterministic 128-shard JSONL + manifest migration before material further growth.",
-    "implementation_status": "NOT_IMPLEMENTED"
+    "implementation_status": "MERGED_MAIN_FIRST_HOSTED_SHARDED_SCAN_VERIFIED_SECOND_SCAN_PENDING",
+    "pull_request": 8,
+    "merge_commit": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
+    "storage_tests": 11,
+    "main_ci_run_id": 50057862625,
+    "main_ci_tests_passed": 62,
+    "first_hosted_run": 35,
+    "first_hosted_run_id": 50057862732,
+    "generation": "gen-20261217T125604Z",
+    "bucket_count": 128,
+    "shard_count": 128,
+    "records": 17804,
+    "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
+    "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926",
+    "legacy_monolith_removed": true,
+    "rollback_baseline_artifact_run34": 17113375543,
+    "next_action": "Run #36 must independently verify a second consecutive sharded generation."
   },
   "india_gateway_reference_audit": {
     "status": "REFERENCE_AUDIT_COMPLETE",
@@ -397,5 +484,23 @@
     ],
     "deploy_unchanged": false,
     "spec": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md"
+  },
+  "first_hosted_sharded_validation": {
+    "run_number": 35,
+    "run_id": 50057862732,
+    "artifact_id": 17121015037,
+    "artifact_sha256": "c6f17f114936db3018c92b4844c984781d5eeaca66c9f8901175f11db77d831d",
+    "main_commit": "316a02c1daccd8d1247bc2a0b48763f5fa471882",
+    "records": 17804,
+    "run34_ids_preserved": 16913,
+    "new_ids": 891,
+    "removed_ids": 0,
+    "shard_count": 128,
+    "all_shards_verified": true,
+    "aggregate_checksum_verified": true,
+    "gzip_export_verified": true,
+    "manifest_present_in_main": true,
+    "legacy_monolith_absent": true,
+    "second_consecutive_scan_required": true
   }
 }
