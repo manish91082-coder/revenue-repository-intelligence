@@ -2,7 +2,7 @@
 
 **Checkpoint:** GRRI-PHASE-2-004  
 **Observed:** 2026-12-17, Run #34  
-**Status:** DESIGN REQUIRED BEFORE THE NEXT MATERIAL CATALOGUE EXPANSION  
+**Status:** IMPLEMENTATION STAGED ON `grri/phase-2-catalogue-sharding`; HOSTED WORKFLOW GATE PENDING  
 **Source of truth:** `data/reports/latest_summary.json`, `data/state/scan_state.json`, GitHub Actions Run #34 logs.
 
 ## 1. Why this is now a priority
@@ -18,7 +18,7 @@ The current single-file design rewrites the entire JSONL catalogue on each scan.
 
 ## 2. Target architecture
 
-Make the catalogue a logical collection backed by deterministic JSONL shards.
+The implementation target is a logical collection backed by deterministic JSONL shards. The first implementation is staged on `grri/phase-2-catalogue-sharding`.
 
 ```text
 data/catalog/
@@ -32,7 +32,7 @@ data/catalog/
   CATALOG_BY_CATEGORY.md            # browsable index
 ```
 
-Recommended initial layout: **128 deterministic shards**.
+Initial layout: **128 deterministic shards**.
 
 - Primary partition key: immutable GitHub `repository_id`.
 - Bucket: `int(SHA256(repository_id)[:8], 16) % 128`.
@@ -41,7 +41,7 @@ Recommended initial layout: **128 deterministic shards**.
 - A repository ID always maps to the same bucket, so a rename or owner/name reuse does not move the historical identity.
 - Keep the five known superseded name-reuse identities separately represented; never collapse them by `owner/name`.
 
-The manifest must contain:
+The manifest contains:
 
 - schema version and partition algorithm version;
 - scan ID, classifier version and creation timestamp;
@@ -101,4 +101,43 @@ The manifest must contain:
 5. Run the hosted scan only after the sharded read/write path passes.
 6. Update README, continuity, status, run-state and manifest references from the actual published run.
 
-**Decision:** the Run #34 catalogue remains the current canonical dataset. Sharding is a required next engineering phase; it has not yet been implemented.
+## 9. Implementation checkpoint — 17 December 2026
+
+**Branch:** [`grri/phase-2-catalogue-sharding`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-catalogue-sharding)  
+**Status:** implementation and local migration tests staged; not yet merged into `main`. Run #34 remains the canonical live catalogue until the hosted workflow succeeds.
+
+Implemented in the branch:
+
+- `src/catalogue_storage.py`: deterministic 128-bucket writer/reader, identity handling by immutable repository ID (normalized owner/name fallback recorded), checksummed manifest, deterministic generation-specific gzip export, staged validation, atomic manifest publication, rollback to previous manifest on post-publish validation failure, legacy JSONL fallback only if no manifest exists, and retention of current + immediately previous generations.
+- `src/scanner.py`: reads manifest-backed shards and writes new shard generations; removes the legacy `repositories.jsonl` only after successful publication/verification.
+- `tests/test_catalogue_storage.py`: 11 dedicated regression tests covering lossless round-trip, ID-stable bucketing across owner/name rename, historical owner/name reuse, duplicate identity rejection, shard and gzip checksum failure, fail-closed corrupt manifest, legacy migration fallback, previous-generation retention, interrupted manifest publish rollback and deterministic gzip output.
+- README and data dictionary updated to describe the manifest/shard layout.
+
+### Full Run #34 baseline migration result
+
+The downloaded Run #34 artifact (`revenue-repository-catalog-34`) was migrated locally as a full data exercise:
+
+| Check | Observed result |
+|---|---:|
+| Baseline records | 16,913 |
+| Records after shard reload | 16,913 |
+| Record-for-record equality | PASS |
+| Unique immutable repository IDs | 16,913 |
+| Missing-ID fallback identities | 0 |
+| Non-empty shards | 128 |
+| Total shard bytes | 51,268,806 |
+| Deterministic gzip export | 7,487,400 bytes |
+| Manifest bytes | 31,313 |
+| README SHA-256 field equality | PASS |
+| README status equality | PASS |
+| Classifier-version equality | PASS |
+| Repository lifecycle identity equality | PASS |
+| Revenue/profit verification flags equality | PASS |
+
+Local dedicated storage suite: **11/11 passed**.
+
+**Not yet claimed:** the existing GRRI scanner suite has not yet run against this branch in GitHub Actions; the implementation is not merged; the new manifest is not yet live on `main`. The first hosted sharded scan must pass both the existing GRRI suite and the new storage suite, publish all 128 shards plus manifest, and reconcile exact Run #34 counters before the migration is marked production-complete.
+
+### Final rollout decision
+
+Run #34 remains the canonical recoverable baseline. Merge this branch only after reviewing the complete diff. The first successful hosted sharded run is migration generation one. Keep that generation plus the previous/legacy source in Git history and Actions artifacts. A second consecutive hosted sharded success is required before treating the sharded format as fully established.
