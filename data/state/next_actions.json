@@ -20,7 +20,7 @@
   },
   "audit_finding": {
     "type": "RANKING_INTEGRITY",
-    "status": "PATCH_COMMITTED_AWAITING_ACTIONS_VALIDATION",
+    "status": "REGRESSION_TESTS_PASSED_SCAN_IN_PROGRESS",
     "excluded_reference_directories_with_stale_high_score": 98,
     "excluded_security_research_collections_with_stale_high_score": 4,
     "cause": "merge_record preserved excluded repository type but then restored the prior high score through max(old_score,new_score).",
@@ -30,7 +30,7 @@
     {
       "id": "GRRI-PHASE-1-002-VALIDATE",
       "action": "Validate ranking-integrity patch in Actions: regression tests, scan output, type-exclusion counts and generated artifact",
-      "status": "IN_PROGRESS"
+      "status": "SCANNER_RUNNING_TESTS_PASSED"
     },
     {
       "id": "GRRI-PHASE-1-003-README",
@@ -56,5 +56,15 @@
       "status": "PENDING",
       "depends_on": "GRRI-PHASE-1-004-QUALITY"
     }
-  ]
+  ],
+  "latest_execution": {
+    "run_number": 14,
+    "run_id": 49952335294,
+    "status": "in_progress",
+    "regression_tests": "success",
+    "scanner": "in_progress",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952335294",
+    "head_sha": "6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e",
+    "checked_at": "2026-12-17T01:39:16Z"
+  }
 }

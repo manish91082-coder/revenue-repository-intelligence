@@ -21,7 +21,7 @@ This repository is a scanner and intelligence registry only. It does not run dis
 - Repository: https://github.com/manish91082-coder/revenue-repository-intelligence
 - Visibility: public; default branch: `main`; connected permission snapshot: admin/push.
 - Full project source, workflow, tests, docs and generated catalogue are published on `main`; the initial README-only commit was preserved in history.
-- Latest verified head at the start of this checkpoint: `63d2efbd2d39984d99bc8d2bff7b36f04fea6781`.
+- Previous verified scan head: `63d2efbd2d39984d99bc8d2bff7b36f04fea6781`. Ranking-integrity patch commit: `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e`.
 - Actions workflow `Revenue Repository Intelligence Scan` is active.
 - Run #13: [49865913303](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49865913303), event push, conclusion SUCCESS, completed 2026-12-16T18:21:02Z.
 - Run #13 regression tests, scanner, artifact upload and generated-data commit all completed successfully. Artifact: `revenue-repository-catalog-13`, artifact ID `17034395868`.
@@ -58,11 +58,11 @@ The first hosted scan and catalogue audit found a ranking-integrity defect:
 - The latest catalogue therefore contained 98 reference/resource directories and 4 security-research collections still above the revenue relevance threshold. The top-candidate list and category index could consequently show non-products as revenue candidates.
 - Affected records are still public research records, not financial claims, but the shortlist quality is compromised.
 
-Corrective implementation in this checkpoint:
-1. Make an explicit repository-type exclusion dominate score aggregation and clamp its score below the configured threshold.
-2. Add one `is_rankable_candidate` predicate and use it for summary counts, top candidates and category index inclusion.
-3. Add regression tests for score reinflation during metadata merge and high-score excluded repository types.
-4. Re-run Actions and inspect the generated report/artifact before marking the correction complete.
+Corrective implementation committed in `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e`:
+1. Explicit repository-type exclusions now dominate score aggregation and clamp scores below the configured threshold.
+2. One `is_rankable_candidate` predicate now governs summary counts, top candidates and category index inclusion.
+3. Two regression tests cover score reinflation during metadata merge and high-score excluded repository types.
+4. **Run #14 regression tests have passed.** Run [49952335294](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952335294) is still executing the discovery scan; its final report/artifact have not yet been inspected.
 
 ## 5. Non-negotiable evidence boundaries
 
@@ -76,9 +76,10 @@ Corrective implementation in this checkpoint:
 
 **Resume at `GRRI-PHASE-1-002`: run the Actions workflow on the ranking-integrity patch.**
 
-1. Confirm the regression tests pass in the new run.
-2. Confirm reference/resource/security types are excluded from revenue-relevant counts, top candidates and category index even when stale records contain high scores.
-3. Reconcile report and catalogue counts, verify actual-revenue/net-profit flags remain 0/0, and inspect the run artifact.
+1. Regression tests: PASS in run #14.
+2. Await run #14 scanner completion and generated artifact.
+3. Confirm reference/resource/security types are excluded from revenue-relevant counts, top candidates and category index even when stale records contain high scores.
+4. Reconcile report and catalogue counts, verify actual-revenue/net-profit flags remain 0/0, and inspect the run artifact.
 4. If successful, record the new run ID, commit SHA, counts and next checkpoint here.
 5. Continue bounded README SHA-256 verification for the remaining backlog of 2,952; do not increase search depth until quality gates pass.
 
