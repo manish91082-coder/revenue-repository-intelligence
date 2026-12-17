@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-2-002",
+  "checkpoint": "GRRI-PHASE-2-003",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 33,
@@ -80,53 +80,59 @@
   "next_actions": [
     {
       "id": "GRRI-PHASE-1-010-README",
-      "action": "Continue v2.2 raw README hash and classifier refresh queues",
+      "action": "Continue v2.2 README hash and classification refresh from Run #33 queues",
       "status": "ACTIVE",
       "readme_hash_pending": 9940,
       "classification_refresh_pending": 4426
     },
     {
-      "id": "GRRI-PHASE-1-011-LEAD-AUDIT-INTAKE",
-      "action": "Prioritize 1,464 README-verified candidates plus 3,924 metadata leads by customer pain, licensing, maintenance, security and time-to-cash",
-      "status": "NEXT"
+      "id": "GRRI-PHASE-1-011-LEAD-AUDIT",
+      "action": "Audit 14 selected Run #33 shortlist records; keep 3 metadata-only leads separate",
+      "status": "ACTIVE",
+      "file": "data/ecosystem/repository_audit_intake.json"
     },
     {
       "id": "GRRI-PHASE-2B-013-STATIC-AUDIT",
-      "action": "Complete source, CI/tests, license/dependency SBOM, advisories and lockfile audits for 14 ecosystem components",
+      "action": "Complete source, license/dependency SBOM, security and CI/test inventory for P0/P1 candidates",
       "status": "IN_PROGRESS"
     },
     {
-      "id": "GRRI-PHASE-2B-014-COMPONENT-SELECTION",
-      "action": "Choose one CRM, one ERP, one commerce/order master, one orchestrator and one payment adapter based on first paid vertical",
+      "id": "GRRI-PHASE-2B-014-RECURSO",
+      "action": "Independent CA/GSTN schema, egress, currency, webhook and NIC CancelIRN review",
+      "status": "P0"
+    },
+    {
+      "id": "GRRI-PHASE-2B-015-CLASSIFIER",
+      "action": "Merge classifier v2.3 workflow-template type and two regression tests; verify next scan",
+      "status": "PATCH_STAGED"
+    },
+    {
+      "id": "GRRI-PHASE-2B-016-METADATA",
+      "action": "Fetch/hash/current-classify Aimeos, Paymenter and Dokan before shortlist promotion",
       "status": "PENDING"
     },
     {
-      "id": "GRRI-PHASE-2B-015-BUYER-OFFER",
-      "action": "Validate one paid Lead-to-Cash/Quote-to-Payment B2B service offer with a real buyer",
+      "id": "GRRI-PHASE-2B-017-SELECTION",
+      "action": "Select one billing core, commerce/order master, ERP/inventory master and orchestrator after buyer validation",
       "status": "PENDING"
     },
     {
-      "id": "GRRI-PHASE-2B-016-ISOLATED-TESTS",
-      "action": "Run candidate project test suites only after static/license/dependency/security gates in disposable isolated environments with synthetic data",
+      "id": "GRRI-PHASE-2B-018-BUYER",
+      "action": "Validate a paid B2B Lead-to-Cash offer and positive contribution economics",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-019-ISOLATED-TEST",
+      "action": "Run candidate project tests only after static/license/dependency/security gates in disposable synthetic-data environments",
       "status": "BLOCKED_BY_GATES"
     },
     {
-      "id": "GRRI-PHASE-2B-017-VERTICAL-SLICE",
-      "action": "Build and contract-test lead/CRM -> offer/quote -> invoice/payment adapter -> fulfilment -> settlement ledger",
+      "id": "GRRI-PHASE-2B-020-VERTICAL-SLICE",
+      "action": "Build thin lead/CRM -> commerce/quote -> Recurso billing -> payment settlement -> support -> read-only reporting slice",
       "status": "PENDING"
-    },
-    {
-      "id": "GRRI-PHASE-2B-018-RECONCILIATION",
-      "action": "Validate provider settlement, refunds, fees, disputes, bank credits and positive contribution margin before production approval",
-      "status": "PENDING"
-    },
-    {
-      "id": "GRRI-PHASE-2B-019-SCAN-TIMESTAMP",
-      "action": "Correct scan_state completion timestamp to reflect end-of-run rather than start time",
-      "status": "OPEN"
     }
   ],
-  "scanner_target_version": "2.2-third-party-api-profile-gated",
+  "scanner_target_version": "2.3-workflow-template-collection-gated",
   "parallel_ecosystem_stream": {
     "status": "DESIGN_COMPLETE_STATIC_AUDIT_IN_PROGRESS",
     "feature_branch": "grri/phase-2-ecosystem-blueprint-v2",
@@ -134,7 +140,7 @@
     "initial_registry_records": 8,
     "latest_discovery_run": 33,
     "latest_discovery_run_classifier": "2.2-third-party-api-profile-gated",
-    "target_classifier_version": "2.2-third-party-api-profile-gated",
+    "target_classifier_version": "2.3-workflow-template-collection-gated",
     "production_ready_integrations": 0,
     "candidate_runtime_tests_executed": 0,
     "source_execution_performed": false,
@@ -150,11 +156,14 @@
       "n8n-io/n8n": "HOLD_FOR_COMMERCIAL_USE_LICENSE; investigate compatible alternative",
       "api-evangelist/* profiles": "EXCLUDE_FROM_PRODUCT_INTEGRATION"
     },
-    "registry_records": 17,
+    "registry_records": 28,
     "component_candidates": 14,
     "manual_profile_exclusions": 3,
     "latest_scan_artifact_id": 17107299125,
-    "latest_generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75"
+    "latest_generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
+    "software_component_candidates": 24,
+    "workflow_template_asset_records": 1,
+    "profile_exclusions": 3
   },
   "repository_audit_expansion": {
     "updated_at": "2026-12-17",
@@ -204,5 +213,20 @@
     "artifact_id": 17107299125,
     "generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
     "completed_at": "2026-12-17T11:15:29Z"
+  },
+  "audit_intake": {
+    "source_run": 33,
+    "source_classifier": "2.2-third-party-api-profile-gated",
+    "exact_verified_shortlist_count": 1464,
+    "selected_cohort_count": 14,
+    "metadata_pending_count": 3,
+    "machine_file": "data/ecosystem/repository_audit_intake.json",
+    "human_file": "docs/AUDIT_INTAKE_QUEUE.md",
+    "registry_count": 28,
+    "software_component_candidates": 24,
+    "template_asset_records": 1,
+    "profile_exclusions": 3,
+    "priority_0": "recurso-dev/recurso",
+    "candidate_runtime_tests_executed": 0
   }
 }

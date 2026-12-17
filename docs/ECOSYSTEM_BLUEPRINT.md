@@ -314,3 +314,39 @@ Do not deploy both ERPNext and Dolibarr as the same general-ledger/stock master;
 **Reporting boundary:** Superset consumes curated, read-only data. It cannot post payments, change orders, issue refunds or edit accounting entries. The revenue ledger remains authoritative.
 
 **Email boundary:** Listmonk receives only consented, purpose-appropriate contacts and must process unsubscribe, bounce, complaint and suppression signals. Opens/clicks are not revenue. Only a paid, reconciled order counts as sales attribution.
+
+
+## Phase 2B-003 — Prioritized audit intake
+
+### Recurso: conditional first billing-core candidate
+
+The Run #33 v2.2 shortlist contains `recurso-dev/recurso` (ID 1303625215; score 95; MIT; Go). Current source contains GSTR-1 and GSTR-3B service builders, government JSON mappers, authenticated GET routes, a PostgreSQL randomized ledger-invariant test, migration round-trip CI, race-enabled tests, tenant-bound gateway webhook handling and inbound webhook dedup wiring. The self-hosted residency flag documents selected optional SaaS egress blocks and focused unit tests.
+
+This does **not** establish that Recurso is a fully certified Indian tax-compliance engine. GSTR-3B ITC is emitted as zero because purchase-side data is not modeled; GSTR-1 v1 omits CDNUR unregistered credit notes; GSTN Returns Offline Tool validation and independent CA sign-off have not been evidenced; network-level egress proof has not been performed; single-functional-currency and 3-decimal currency coverage need review; NIC CancelIRN is described as partial/soft no-op. The older India specification still says GSTR-3B is absent, but current code/routes show it exists, so that source document is stale and needs synchronization.
+
+**Suggested first billing vertical slice:**
+
+```text
+Qualified lead / CRM
+  -> customer + offer/plan
+  -> Recurso quote / subscription / invoice / usage
+  -> operator-configured Razorpay or Stripe collection
+  -> signed, deduplicated webhook
+  -> double-entry ledger + settlement reconciliation
+  -> GST return-ready export / IRN through configured NIC GSP
+  -> customer support + read-only management reporting
+```
+
+Do not create competing billing ledgers in ERPNext, Dolibarr, Lago, Meteroid or Paymenter. Recurso is only a conditional candidate until the accounting, legal, security and buyer gates pass.
+
+### Other audit decisions
+
+- Saleor: BSD-3-Clause headless commerce alternative; compare against Aimeos/Dokan; larger Python/Postgres/Valkey operating profile.
+- Lago and Meteroid: AGPL billing alternatives for comparison only; do not co-select with Recurso without a clear domain boundary and legal review.
+- Polar: hosted MoR provider option, not a self-host gateway; India merchant and payout eligibility is unverified.
+- Paymug: Apache base plus separate paid Pro/Commercial license; Cloudflare-specific.
+- Velobase Harness: MIT AI SaaS starter, not the accounting ledger.
+- OpenOutreach: Apache-2.0 but paid lead-provider/email credits; outreach must remain human-approved and lawful.
+- Coolify: Apache-2.0 infrastructure platform; not a revenue engine.
+- Openlane: potential compliance-service vertical, but large cloud integration/dependency surface.
+- Workflow template collections: reuse only after manual review; do not confuse them with the runtime platform.

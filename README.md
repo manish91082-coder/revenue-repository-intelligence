@@ -268,3 +268,16 @@ Registry expanded with Apache Superset (read-only BI/reporting) and Listmonk (co
 - [Repository Integration Registry](data/ecosystem/repository_integration_registry.json)
 - [Current Status](docs/STATUS.md)
 - [Project Continuity](docs/PROJECT_CONTINUITY.md)
+
+
+## Prioritized repository audit intake — Phase 2B-003
+
+The Run #33 shortlist was independently recomputed at **1,464** using the exact classifier/hash/revision gate. A curated cohort of **14** repositories has been selected for static audit, with three metadata-qualified high-fit leads (Aimeos, Paymenter and Dokan) held separately until their README and hash verification is complete.
+
+- Human audit queue: [docs/AUDIT_INTAKE_QUEUE.md](docs/AUDIT_INTAKE_QUEUE.md)
+- Machine-readable queue: [data/ecosystem/repository_audit_intake.json](data/ecosystem/repository_audit_intake.json)
+- Repository integration registry: [data/ecosystem/repository_integration_registry.json](data/ecosystem/repository_integration_registry.json)
+
+Recurso is the P0 conditional India-first billing candidate. Current source contains GSTR-1/GSTR-3B builders, government JSON mappers and authenticated routes, plus PostgreSQL ledger-invariant CI. ITC data, CDNUR, CA/GSTN validation, network egress proof, currency coverage and NIC IRN cancellation remain unresolved.
+
+Classifier **v2.3** adds `WORKFLOW_TEMPLATE_COLLECTION` for JSON workflow portfolios such as Redsf/n8n-workflows; the n8n runtime remains a software candidate. The patch is on [`grri/phase-2-audit-intake-v2.3`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3) and is not yet Actions-verified. Run #33 v2.2 remains the latest verified catalogue.

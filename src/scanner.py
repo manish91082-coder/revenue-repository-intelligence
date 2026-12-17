@@ -36,7 +36,7 @@ STATE_PATH = STATE_DIR / "scan_state.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 NOW_ISO = NOW.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 TODAY = NOW.date().isoformat()
-CLASSIFICATION_VERSION = "2.2-third-party-api-profile-gated"
+CLASSIFICATION_VERSION = "2.3-workflow-template-collection-gated"
 README_SIGNAL_MAX_CHARACTERS = 8000
 
 # Categories are intentionally broad. A repository can belong to multiple categories.
@@ -151,6 +151,15 @@ THIRD_PARTY_API_PROFILE_PATTERNS = [
     r"\bwe profile this api;?\s*we do not operate it\b",
 ]
 
+# Repositories whose primary artifacts are importable n8n workflow JSON files are
+# reusable templates, not the workflow runtime or an independently deployable service.
+# Keep this narrow: an actual workflow engine must remain a software candidate.
+WORKFLOW_TEMPLATE_COLLECTION_PATTERNS = [
+    r"\bcollection of \d+ (?:production[- ]style )?n8n (?:automations|workflows)\b",
+    r"\beach workflow lives in its own folder as a ready[- ]to[- ]import json file\b",
+    r"\bready[- ]to[- ]import n8n workflow templates?\b",
+]
+
 REFERENCE_OR_DIRECTORY_PATTERNS = [
     r"\bawesome[- ](?:list|collection|plugins|prompts|skills)\b",
     r"\bcurated (?:list|collection|directory) of\b",
@@ -182,6 +191,7 @@ SECURITY_RESEARCH_PATTERNS = [
     r"\bsecurity research (?:collection|archive|lab)\b",
 ]
 EXCLUDED_REFERENCE_TYPES = {
+    "WORKFLOW_TEMPLATE_COLLECTION",
     "THIRD_PARTY_API_PROFILE",
     "REFERENCE_OR_RESOURCE_DIRECTORY",
     "OPPORTUNITY_DIRECTORY",
@@ -197,6 +207,8 @@ def classify_repository_type(text: str, full_name: str = "") -> tuple[str, str |
     # disclosures take precedence over those quoted product capabilities.
     if any(re.search(pattern, lowered) for pattern in THIRD_PARTY_API_PROFILE_PATTERNS):
         return "THIRD_PARTY_API_PROFILE", "README provenance explicitly identifies this as a third-party API profile, not the API operator or product."
+    if any(re.search(pattern, lowered) for pattern in WORKFLOW_TEMPLATE_COLLECTION_PATTERNS):
+        return "WORKFLOW_TEMPLATE_COLLECTION", "Repository primarily distributes importable third-party workflow templates; it is not the workflow runtime."
     if any(re.search(pattern, lowered) for pattern in SECURITY_RESEARCH_PATTERNS):
         return "SECURITY_RESEARCH_COLLECTION", "Repository primarily collects exploit/incident reproduction material, not a revenue product."
     if any(re.search(pattern, lowered) for pattern in OPPORTUNITY_DIRECTORY_PATTERNS):
