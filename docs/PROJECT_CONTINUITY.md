@@ -150,8 +150,8 @@ Every repository must record immutable source revision, README and license prove
 
 - Historical Run #33/v2.2 shortlist: 1,464. Current Run #34/v2.3 exact shortlist: 1,484, independently recomputed from the raw JSONL artifact. Current curated software audit cohort: 14 entries (13 carried forward + Paymenter); the Run #33 cohort is preserved in `historical_selected_cohort_run33`. Redsf/n8n-workflows is separately held as one template asset; Aimeos and Dokan remain the two README/hash-pending metadata leads.
 - Human-readable plan: [AUDIT_INTAKE_QUEUE.md](AUDIT_INTAKE_QUEUE.md).
-- Repository integration register now has 28 records: 24 software/component candidates, one workflow-template asset, three third-party API-profile exclusions.
-- Recurso is P0 conditional billing candidate. Current main source has GSTR-1/GSTR-3B builder, mapper, test and API route. GSTR-3B ITC is zero without purchase-side data; GSTR-1 v1 omits CDNUR; GSTN offline-tool validation and CA review not evidenced; residency network proof not done; single-functional-currency/exponent coverage and NIC CancelIRN remain open.
+- Repository integration register now has 30 records: 26 software/component or integration-reference rows (including two Paymenter gateway reference adapters), one workflow-template asset, and three API-profile exclusions.
+- Recurso's Phase 2B-004 expanded audit is recorded in `docs/RECURSO_PHASE_2B_004_AUDIT.md`. Current P1 issues: GST export has no INR guard while the mapper uses `/100`; CDNUR is omitted; GSTR-3B ITC is zero without purchase-side data; NIC CancelIRN is a no-op while the service marks the invoice locally cancelled; functional currency is not enforced on ledger posting. P2 issues include non-atomic webhook dedup, CreatedAt used instead of IRP AckDate for the cancellation window, and no network-level self-host egress proof. The previous broad 3-decimal-support concern is superseded: current currency helpers implement 0/2/3 decimal exponents.
 - Its CI config requires Postgres/Redis, migration up/down/up, `go test -race` and a non-skipped randomized ledger invariant test, but candidate CI was inspected rather than executed.
 - v2.3 adds `WORKFLOW_TEMPLATE_COLLECTION` for n8n JSON template portfolios and tests preserving the actual n8n platform as software. Branch: [grri/phase-2-audit-intake-v2.3](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3).
 - Run #34 v2.3 is now the latest verified hosted scan; its 51-test gate and full 132-pass discovery both succeeded.
@@ -210,3 +210,13 @@ The canonical integration register now has **30 records**: 26 software/component
 - PR CI Run #3 and main CI Run #4 each passed **62/62** tests (51 original scanner tests + 11 storage tests), with both Python compile checks successful.
 - First hosted migration is [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732). Its test step is successful; discovery is still in progress.
 - Do not advance the latest verified catalogue beyond Run #34 until Run #35's artifact and main commit are verified. Required: manifest schema, 128 shard checksums/counts, unique IDs, exact candidate shortlist, README accounting and storage metadata. After the first successful generation, retain it and Run #34 recoverability; a second consecutive sharded scan is still required.
+
+
+## Recurso P0 expanded audit — Phase 2B-004
+
+- Source revision inspected: `recurso-dev/recurso@f3eb050ff6d811031708d1da632dd631b9ade37b`.
+- Full file-level findings and SHAs: [RECURSO_PHASE_2B_004_AUDIT.md](RECURSO_PHASE_2B_004_AUDIT.md).
+- P1 holds: GST export currency, CDNUR, ITC, false-success NIC cancellation, and unguarded functional-currency ledger postings.
+- P2 holds: webhook atomic claim/replay, IRN cancellation clock source, GSTN Offline Tool/CA validation, deployment-level residency egress proof.
+- Updated positive evidence: currency exponent helper exists for zero/two/three decimals; self-hosted mode has targeted egress unit tests; tenant-bound webhook checks exist; CI configuration includes a PostgreSQL/Redis migration cycle and race-enabled tests.
+- Candidate source/tests remain unexecuted; no live provider keys, GSTN/IRP credentials or payments were used. Verified revenue and profit remain 0/0.
