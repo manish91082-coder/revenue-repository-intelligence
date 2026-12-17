@@ -232,11 +232,11 @@
     "note": "First successful classifier v2.3 full scan. WORKFLOW_TEMPLATE_COLLECTION detected as a distinct repository type; candidate runtime tests remain 0."
   },
   "audit_intake": {
-    "source_run": 33,
-    "source_classifier": "2.2-third-party-api-profile-gated",
-    "exact_verified_shortlist_count": 1464,
+    "source_run": 34,
+    "source_classifier": "2.3-workflow-template-collection-gated",
+    "exact_verified_shortlist_count": 1484,
     "selected_cohort_count": 14,
-    "metadata_pending_count": 3,
+    "metadata_pending_count": 2,
     "machine_file": "data/ecosystem/repository_audit_intake.json",
     "human_file": "docs/AUDIT_INTAKE_QUEUE.md",
     "registry_count": 28,
@@ -248,13 +248,18 @@
     "current_catalogue_run": 34,
     "current_catalogue_classifier": "2.3-workflow-template-collection-gated",
     "current_catalogue_reported_shortlist": 1484,
-    "refresh_required": true,
-    "note": "The 14-row curated cohort remains a frozen Run #33/v2.2 audit baseline until the exact Run #34/v2.3 predicate is recomputed; the workflow-template asset must not be treated as a deployable runtime.",
+    "refresh_required": false,
     "current_exact_shortlist_recomputed": true,
     "current_exact_shortlist_count": 1484,
     "current_software_cohort_count": 14,
     "current_template_asset_count": 1,
-    "metadata_pending_readme_count": 2
+    "metadata_pending_readme_count": 2,
+    "cohort_delta": {
+      "continuing_from_run33": 13,
+      "added": "Paymenter/Paymenter",
+      "asset_only": "Redsf/n8n-workflows"
+    },
+    "note": "Exact Run #34 raw-artifact predicate recomputed and intake refreshed. Aimeos and Dokan remain metadata-only. Paymenter passes v2.3 and is a specialist hosting-billing candidate; Redsf is asset-only."
   },
   "historical_classifier_v2_3_validation": {
     "run_number": 34,
