@@ -1,18 +1,18 @@
 # Prioritized Repository Audit Intake
 
-**Checkpoint:** GRRI-PHASE-2-004 · Run #35 commerce delta audited
+**Checkpoint:** GRRI-PHASE-2-004 · Run #36 storage stable · Aimeos/Saleor architecture delta reviewed
 **Cohort origin:** Run #34 original 14 plus Aimeos as active audit candidate #15
 **Current active software audit cohort:** 15 repositories (Run #34 curated 14 + Aimeos candidate #15)  
 **Workflow-template asset lane:** 1 (Redsf/n8n-workflows; not deployable software)  
-**Run #35 delta:** Aimeos promoted; Dokan alternative/watch-only
-**Current catalogue:** Run #35 v2.3; 17,804 records; 2,754 exact candidates
+**Commerce decision:** Aimeos 2026.10.2 conditional primary; Saleor 3.23.51 comparator; Dokan alternative/watch-only
+**Current catalogue:** Run #36 v2.3; 18,844 records; 3,958 broad classifier relevance records (not exact shortlist count)
 **Cohort evolution:** Run #34 14-row baseline plus Aimeos; no production approval
 **Candidate runtime tests:** 0  
 **Production-approved integrations:** 0
 
 ## Exact shortlist predicate
 
-The Run #33 cohort is historical. Run #34's v2.3 predicate returned 1,484 candidates; Run #35's raw artifact returned **2,754 / 2,754** under the same eight-condition predicate. The active cohort is Run #34's curated 14 plus Aimeos as audit candidate #15. Dokan remains alternative/watch-only and is not co-selected. Redsf remains a template asset. Audit admission is not production approval. The admission predicate requires:
+The Run #33 cohort is historical. Run #34's v2.3 predicate returned 1,484 candidates; Run #35's raw artifact returned **2,754 / 2,754** under the eight-condition predicate. Run #36 has 18,844 records and 3,958 broad classifier relevance records; the broad relevance metric is not the exact eight-condition shortlist. The active cohort is Run #34's curated 14 plus Aimeos as audit candidate #15. Dokan remains alternative/watch-only and is not co-selected. Redsf remains a template asset. Audit admission is not production approval. The admission predicate requires:
 
 1. Repository type `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
 2. Not a superseded owner/name identity.
@@ -29,8 +29,8 @@ This proves discovery evidence integrity only. It does not prove source safety, 
 | Priority | Repository | Role | Decision |
 |---|---|---|---|
 | P0 | [recurso-dev/recurso](https://github.com/recurso-dev/recurso) | India-first SaaS billing, metering and ledger | Conditional billing core only; P1 GST INR/CDNUR/ITC, NIC CancelIRN and functional-currency gates remain open |
-| P1 | [saleor/saleor](https://github.com/saleor/saleor) | Headless commerce and order API | Commerce alternative; heavy Python/Postgres/Valkey stack |
-| P1 | [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | Laravel-native commerce and marketplace engine | Active candidate #15; conditional; 10 direct + 1 transitive dev-master refs; consuming-app lock + SBOM pending |
+| P1 | [saleor/saleor](https://github.com/saleor/saleor) | Headless commerce and order API | Stable 3.23.51 comparator; API-first with PostgreSQL/Valkey/Celery and separate storefront/dashboard operations |
+| P1 | [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | Laravel-native commerce and marketplace engine | Active candidate #15; conditional primary for Laravel-centric commerce; 2026.10 LTS tag graph verified; 3 licence metadata mismatches, consuming-app lock/SBOM and India PSP adapter pending |
 | P1 | [getlago/lago](https://github.com/getlago/lago) | Usage billing and subscriptions | AGPL comparison hold; not co-selected with Recurso |
 | P2 | [polarsource/polar](https://github.com/polarsource/polar) | Hosted Merchant-of-Record provider | External provider only; India seller eligibility not confirmed |
 | P2 | [Paymug/paymug](https://github.com/Paymug/paymug) | Digital-product storefront and subscriptions | Mixed Apache/Commercial license and Cloudflare dependency hold |
@@ -172,3 +172,11 @@ Official references checked: [GST Portal GSTR-1 guide, including Table 9B CDNUR]
 ## Run #36 sharded storage stability gate — VERIFIED
 
 [Run #36](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50074550088) succeeded. Artifact 17126848271, SHA-256 `767691d93a9b8a09ae6841bf9f54dfd01a6f6481fa2ec8c8190a96853d4796a7`. 18,844 records, 128/128 shards, 18,844 immutable repository IDs, zero fallback identities. Shard/gzip digests and record equivalence verified; Run #35 previous generation retained; legacy monolith absent. PR #9 merged; PR CI Run #6 and main CI Run #7 passed 65/65 tests, including 14 storage tests. Full [Run #36 audit](RUN36_SHARDED_SCAN_AUDIT.md).
+
+
+## Aimeos vs Saleor architecture decision — 17 December 2026
+
+- **Conditional primary:** [Aimeos 2026.10.2](https://github.com/aimeos/aimeos-laravel/tree/2026.10.2) for a Laravel-centric commerce implementation. Its ten direct components plus one transitive base package have matching 2026.10 tags and commit refs. Three SPDX/LICENCE-header mismatches remain; consuming-app lock, SBOM, Composer audit and India PSP/ledger acceptance are not complete.
+- **Comparator:** [Saleor 3.23.51](https://github.com/saleor/saleor/releases/tag/3.23.51), stable BSD-3-Clause headless GraphQL engine with committed `uv.lock`, Postgres, Valkey/Redis, Celery, and separately deployed storefront/dashboard. It has explicit payment app idempotency and refund primitives; deferred subscription webhooks are not immutable event snapshots.
+- **Dokan** remains alternative/watch-only. Do not operate multiple catalogue/order masters.
+- Full evaluation: [AIMEOS_SALEOR_COMMERCE_DECISION.md](AIMEOS_SALEOR_COMMERCE_DECISION.md). The 15-candidate cohort is unchanged; production approval remains 0.
