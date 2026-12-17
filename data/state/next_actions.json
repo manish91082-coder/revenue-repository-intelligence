@@ -155,11 +155,34 @@
     {
       "id": "GRRI-PHASE-2B-024-INDIA-GATEWAY-FIT",
       "action": "Audit feasibility of Cashfree/Razorpay custom Paymenter gateway adapters, including signatures, idempotency, refunds, settlement, merchant KYC and webhook contract tests.",
-      "status": "PENDING",
+      "status": "COMPLETE_WITH_HOLD",
       "candidate": "Paymenter/Paymenter",
       "depends_on": [
         "GRRI-PHASE-2B-023-PAYMENTER"
-      ]
+      ],
+      "existing_references": [
+        "sarthakjainxyz/Cashfree-Paymenter",
+        "sarthakjainxyz/Razorpay-Paymenter"
+      ],
+      "decision": "Both are stale v1.x MIT references only; rebuild required; do not deploy unchanged.",
+      "next_spec": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-025-INDIA-GATEWAY-SPEC",
+      "action": "Publish hardened Paymenter India gateway acceptance specification covering credential encryption, webhook inbox, invoice amount/currency checks, refund state/idempotency, fees and provisioning.",
+      "status": "COMPLETE",
+      "file": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-026-INDIA-GATEWAY-REBUILD",
+      "action": "Implement one production-grade Cashfree or Razorpay adapter against pinned current Paymenter release only after SDK SBOM/security review, current-provider contract checks and synthetic sandbox test plan approval.",
+      "status": "BLOCKED_BY_SOURCE_DEPENDENCY_AND_PROVIDER_GATES",
+      "references": [
+        "sarthakjainxyz/Cashfree-Paymenter",
+        "sarthakjainxyz/Razorpay-Paymenter"
+      ],
+      "specification": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md",
+      "candidate_runtime_tests_executed": 0
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
@@ -291,5 +314,14 @@
     "github_warning": "Above the recommended 50.00 MB file size; push still succeeded.",
     "next_action": "Deterministic 128-shard JSONL + manifest migration before material further growth.",
     "implementation_status": "NOT_IMPLEMENTED"
+  },
+  "india_gateway_reference_audit": {
+    "status": "REFERENCE_AUDIT_COMPLETE",
+    "repositories": [
+      "sarthakjainxyz/Cashfree-Paymenter",
+      "sarthakjainxyz/Razorpay-Paymenter"
+    ],
+    "deploy_unchanged": false,
+    "spec": "docs/INDIA_GATEWAY_ADAPTER_SPEC.md"
   }
 }
