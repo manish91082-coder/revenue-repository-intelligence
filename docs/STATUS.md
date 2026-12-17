@@ -45,7 +45,7 @@ All 16,913 Run #34 IDs were preserved; 891 new IDs were added and none lost. Aim
 - Aggregate shard SHA-256: eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa.
 - Gzip export: 7,565,716 bytes; SHA-256: c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926; decompressed JSONL is deterministic.
 - Main Git tree contains manifest/all shards; old monolithic JSONL is absent.
-- Run #35 is generation one. Run #36 remains the second-success stability gate.
+- Run #35 is generation one. Run #36 completed the second consecutive successful hosted sharded scan; the migration stability gate is satisfied.
 - Full audit: [RUN35_SHARDED_MIGRATION_AUDIT.md](RUN35_SHARDED_MIGRATION_AUDIT.md).
 ## Commerce candidate delta — Aimeos vs Dokan
 
@@ -267,3 +267,17 @@ The staging/merge phase is complete. PR #8 merged to main; PR CI Run #3 and main
 - P1: GST currency, CDNUR, ITC, remote NIC cancellation, functional-currency ledger guard.
 - P2: atomic webhook inbox, IRP AckDate-based 24-hour cutoff, official schema/CA acceptance and self-host network egress proof.
 - Current currency exponent support for 0/2/3 decimal currencies is confirmed and the old broad missing-support note is superseded.
+
+
+## Latest hosted storage checkpoint — Run #36 verified
+
+- [Run #36](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50074550088) SUCCESS; generated-data commit `cfe819083aa9e2e9e7a650cdf972a7f1b515e57a`.
+- Artifact 17126848271, 38,379,478 bytes, SHA-256 `767691d93a9b8a09ae6841bf9f54dfd01a6f6481fa2ec8c8190a96853d4796a7`.
+- 18,844 records, 128/128 shards verified, 18,844 immutable IDs, zero fallback identities; gzip export record-equivalent; Run #35 previous generation retained; monolithic JSONL absent.
+- PR #9 merged; PR CI Run #6 and main CI Run #7 passed 65/65 tests (14 storage cases).
+- The two-consecutive-hosted-success gate is **SATISFIED**. Future scans retain checksum, previous-generation and fail-closed monitoring.
+- Full audit: [RUN36_SHARDED_SCAN_AUDIT.md](RUN36_SHARDED_SCAN_AUDIT.md).
+
+## Aimeos dependency-plan correction
+
+The Aimeos library's missing `composer.lock` is not itself a downstream deployment defect. The consuming Laravel application must own the authoritative lockfile. Ten direct plus one transitive `dev-master` requirements remain mutable; stable-tag provenance, consuming-app lock, SBOM and locked CI remain open. See [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md).
