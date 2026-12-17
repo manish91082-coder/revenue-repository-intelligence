@@ -98,7 +98,7 @@
     {
       "id": "GRRI-PHASE-2B-022-CATALOG-SHARDING",
       "action": "Implement deterministic 128-shard JSONL catalogue with a checksummed manifest, migration fallback, atomic publication and record-for-record equivalence tests; address the 50.92 MB GitHub large-file warning.",
-      "status": "IMPLEMENTATION_STAGED_BRANCH_LOCAL_VALIDATION_PASS_CI_PENDING",
+      "status": "MERGED_FIRST_HOSTED_SHARDED_SCAN_IN_PROGRESS",
       "source_run": 34,
       "observed_jsonl_size_mb": 50.92,
       "branch": "grri/phase-2-catalogue-sharding",
@@ -110,7 +110,30 @@
       "added_pr_ci_workflow": ".github/workflows/catalogue-storage-ci.yml",
       "hosted_scan_complete": false,
       "main_migrated": false,
-      "next_gate": "PR_CI_PASS_THEN_MERGE_THEN_VERIFY_FIRST_HOSTED_SHARDED_SCAN"
+      "next_gate": "VERIFY_RUN35_ARTIFACT_MANIFEST_ALL_SHARDS_AND_EXACT_RUN34_COUNTER_EQUIVALENCE; THEN RUN36_SECOND_SHARDED_SUCCESS",
+      "pull_request": 8,
+      "merge_commit": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
+      "main_merged": true,
+      "pr_ci_run": {
+        "id": 50057680871,
+        "run_number": 3,
+        "head_sha": "626a2eccf3b7406a154f6cdd6f5efc5eae0ca916",
+        "conclusion": "SUCCESS",
+        "tests_passed": 62
+      },
+      "main_ci_run": {
+        "id": 50057862625,
+        "run_number": 4,
+        "head_sha": "9054324f42f58bb202ce0dfffe1a5387edcf2980",
+        "conclusion": "SUCCESS",
+        "tests_passed": 62
+      },
+      "hosted_scan": {
+        "id": 50057862732,
+        "run_number": 35,
+        "status": "IN_PROGRESS",
+        "head_sha": "9054324f42f58bb202ce0dfffe1a5387edcf2980"
+      }
     },
     {
       "id": "GRRI-PHASE-2B-013-STATIC-AUDIT",
