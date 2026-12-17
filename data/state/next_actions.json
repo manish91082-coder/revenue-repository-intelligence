@@ -82,9 +82,18 @@
     {
       "id": "GRRI-PHASE-2B-021-RUN34-RECON",
       "action": "Independently recompute the exact Run #34 v2.3 shortlist, refresh the intake while preserving the frozen Run #33 cohort for comparison, and verify Aimeos/Paymenter/Dokan README/hash states.",
-      "status": "ACTIVE",
+      "status": "COMPLETE",
       "source_run": 34,
-      "reported_revenue_relevant_records": 1484
+      "reported_revenue_relevant_records": 1484,
+      "exact_shortlist_count": 1484,
+      "software_audit_cohort_count": 14,
+      "continuing_from_run33": 13,
+      "added_candidate": "Paymenter/Paymenter",
+      "moved_to_template_asset_lane": "Redsf/n8n-workflows",
+      "metadata_pending": [
+        "aimeos/aimeos-laravel",
+        "getdokan/dokan"
+      ]
     },
     {
       "id": "GRRI-PHASE-2B-022-CATALOG-SHARDING",
@@ -128,6 +137,13 @@
       "id": "GRRI-PHASE-2B-020-VERTICAL-SLICE",
       "action": "Build a thin lead/CRM -> quote/order -> billing -> payment settlement -> fulfilment/support -> read-only reporting slice only after buyer and component gates.",
       "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-023-PAYMENTER",
+      "action": "Complete Paymenter hosting billing source audit for provider integrations, signed webhooks, idempotency, refund/dispute, settlement and service provisioning.",
+      "status": "ACTIVE",
+      "scope": "SPECIALIZED_HOSTING_BILLING_ONLY",
+      "candidate_runtime_tests_executed": 0
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
@@ -233,7 +249,12 @@
     "current_catalogue_classifier": "2.3-workflow-template-collection-gated",
     "current_catalogue_reported_shortlist": 1484,
     "refresh_required": true,
-    "note": "The 14-row curated cohort remains a frozen Run #33/v2.2 audit baseline until the exact Run #34/v2.3 predicate is recomputed; the workflow-template asset must not be treated as a deployable runtime."
+    "note": "The 14-row curated cohort remains a frozen Run #33/v2.2 audit baseline until the exact Run #34/v2.3 predicate is recomputed; the workflow-template asset must not be treated as a deployable runtime.",
+    "current_exact_shortlist_recomputed": true,
+    "current_exact_shortlist_count": 1484,
+    "current_software_cohort_count": 14,
+    "current_template_asset_count": 1,
+    "metadata_pending_readme_count": 2
   },
   "historical_classifier_v2_3_validation": {
     "run_number": 34,
