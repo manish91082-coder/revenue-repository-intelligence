@@ -1,41 +1,42 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-2-003",
+  "checkpoint": "GRRI-PHASE-2-004",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 33,
-    "run_id": 50037618256,
+    "run_number": 34,
+    "run_id": 50046660376,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
-    "artifact_id": 17107299125,
-    "artifact_name": "revenue-repository-catalog-33",
-    "artifact_sha256": "6bd3d33cf9a075d10cd777c6a9f77b37c13c6ad9c9271efe697be1c50f6e9cb7",
-    "generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
-    "scan_head_sha": "d2bcebc0175ab7bb0706a11ba421e6f24e26903f",
-    "scan_id": "20261217T110225Z",
-    "classification_version": "2.2-third-party-api-profile-gated",
-    "regression_tests_passed": 49,
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376",
+    "artifact_id": 17113375543,
+    "artifact_name": "revenue-repository-catalog-34",
+    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3",
+    "artifact_size_bytes": 12732152,
+    "generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
+    "scan_head_sha": "54948aa46f5e90acf50d1a01ecb03848359a66fd",
+    "scan_id": "20261217T115359Z",
+    "classification_version": "2.3-workflow-template-collection-gated",
+    "regression_tests_passed": 51,
     "query_families": 33,
     "search_passes": 132,
-    "search_results_received": 8805,
-    "unique_repositories_seen": 4722,
+    "search_results_received": 8806,
+    "unique_repositories_seen": 4696,
     "readmes_analyzed_this_run": 1500,
-    "catalog_records": 16040,
-    "revenue_relevant_records": 1464,
-    "readme_hash_verified": 5923,
-    "readme_hash_backlog": 9940,
-    "readme_unavailable": 177,
-    "current_classifier_readmes": 1497,
-    "classification_refresh_backlog": 4426,
-    "current_verified_candidate_leads": 1464,
-    "metadata_candidate_leads_pending_readme": 3924,
+    "catalog_records": 16913,
+    "revenue_relevant_records": 1484,
+    "metadata_candidate_leads_pending_readme": 3854,
+    "current_classifier_readmes": 1498,
+    "readme_hash_verified": 5783,
+    "readme_hash_backlog": 10951,
+    "readme_unavailable": 179,
+    "classification_refresh_backlog": 4285,
+    "readme_analysis_queue": 15236,
     "third_party_api_profile_records": 17,
+    "workflow_template_collection_records": 1,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0,
-    "summary_generated_at": "2026-12-17T11:02:25Z",
-    "workflow_completed_at": "2026-12-17T11:15:29Z",
-    "note": "First published and successful v2.2 scan. Candidate shortlist is README/classifier-verified only, not source-tested or production-ready."
+    "summary_generated_at": "2026-12-17T11:53:59Z",
+    "workflow_completed_at": "2026-12-17T12:06:58Z"
   },
   "target_leads": [
     {
@@ -69,77 +70,74 @@
     "next_action": "Classifier v2.2 branch patch and 3 regression tests are ready for workflow validation; no v2.2 scan completed yet."
   },
   "queues": {
-    "raw_readme_hash_pending": 9940,
-    "classification_refresh_pending": 4426,
-    "current_classifier_verified_readmes": 1497,
-    "metadata_candidates_awaiting_readme": 3924,
-    "unavailable_readmes": 177,
-    "combined_readme_analysis_queue": 14366,
+    "raw_readme_hash_pending": 10951,
+    "classification_refresh_pending": 4285,
+    "current_classifier_verified_readmes": 1498,
+    "metadata_candidates_awaiting_readme": 3854,
+    "unavailable_readmes": 179,
+    "combined_readme_analysis_queue": 15236,
     "repository_type_review_pending": 0
   },
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-010-README",
-      "action": "Continue v2.2 README hash and classification refresh from Run #33 queues",
+      "id": "GRRI-PHASE-2B-021-RUN34-RECON",
+      "action": "Independently recompute the exact Run #34 v2.3 shortlist, refresh the intake while preserving the frozen Run #33 cohort for comparison, and verify Aimeos/Paymenter/Dokan README/hash states.",
       "status": "ACTIVE",
-      "readme_hash_pending": 9940,
-      "classification_refresh_pending": 4426
+      "source_run": 34,
+      "reported_revenue_relevant_records": 1484
     },
     {
-      "id": "GRRI-PHASE-1-011-LEAD-AUDIT",
-      "action": "Audit 14 selected Run #33 shortlist records; keep 3 metadata-only leads separate",
-      "status": "ACTIVE",
-      "file": "data/ecosystem/repository_audit_intake.json"
+      "id": "GRRI-PHASE-2B-022-CATALOG-SHARDING",
+      "action": "Implement deterministic 128-shard JSONL catalogue with a checksummed manifest, migration fallback, atomic publication and record-for-record equivalence tests; address the 50.92 MB GitHub large-file warning.",
+      "status": "HIGH_PRIORITY_BEFORE_NEXT_MATERIAL_CATALOG_GROWTH",
+      "source_run": 34,
+      "observed_jsonl_size_mb": 50.92
     },
     {
       "id": "GRRI-PHASE-2B-013-STATIC-AUDIT",
-      "action": "Complete source, license/dependency SBOM, security and CI/test inventory for P0/P1 candidates",
-      "status": "IN_PROGRESS"
+      "action": "Complete source, file-level/transitive license, dependency SBOM, security and CI/test inventory for selected P0/P1 candidates.",
+      "status": "IN_PROGRESS",
+      "candidate_runtime_tests_executed": 0
     },
     {
       "id": "GRRI-PHASE-2B-014-RECURSO",
-      "action": "Independent CA/GSTN schema, egress, currency, webhook and NIC CancelIRN review",
+      "action": "Independent CA/GSTN schema, ITC/CDNUR, egress, currency/exponent, webhook and NIC CancelIRN review.",
       "status": "P0"
     },
     {
-      "id": "GRRI-PHASE-2B-015-CLASSIFIER",
-      "action": "Merge classifier v2.3 workflow-template type and two regression tests; verify next scan",
-      "status": "PATCH_STAGED"
-    },
-    {
       "id": "GRRI-PHASE-2B-016-METADATA",
-      "action": "Fetch/hash/current-classify Aimeos, Paymenter and Dokan before shortlist promotion",
+      "action": "Fetch/hash/current-classify Aimeos, Paymenter and Dokan; do not promote metadata-only records before current README evidence.",
       "status": "PENDING"
     },
     {
       "id": "GRRI-PHASE-2B-017-SELECTION",
-      "action": "Select one billing core, commerce/order master, ERP/inventory master and orchestrator after buyer validation",
+      "action": "Select one billing core, commerce/order master, ERP/inventory master and orchestrator only after legal/technical gates and buyer validation.",
       "status": "PENDING"
     },
     {
       "id": "GRRI-PHASE-2B-018-BUYER",
-      "action": "Validate a paid B2B Lead-to-Cash offer and positive contribution economics",
+      "action": "Validate one priced B2B Lead-to-Cash offer with real buyers and positive contribution economics.",
       "status": "PENDING"
     },
     {
       "id": "GRRI-PHASE-2B-019-ISOLATED-TEST",
-      "action": "Run candidate project tests only after static/license/dependency/security gates in disposable synthetic-data environments",
+      "action": "Run candidate project tests only after static/license/dependency/security gates in disposable synthetic-data environments.",
       "status": "BLOCKED_BY_GATES"
     },
     {
       "id": "GRRI-PHASE-2B-020-VERTICAL-SLICE",
-      "action": "Build thin lead/CRM -> commerce/quote -> Recurso billing -> payment settlement -> support -> read-only reporting slice",
+      "action": "Build a thin lead/CRM -> quote/order -> billing -> payment settlement -> fulfilment/support -> read-only reporting slice only after buyer and component gates.",
       "status": "PENDING"
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
   "parallel_ecosystem_stream": {
-    "status": "DESIGN_COMPLETE_STATIC_AUDIT_IN_PROGRESS",
-    "feature_branch": "grri/phase-2-ecosystem-blueprint-v2",
-    "pull_request_to_create_after_rebase": true,
+    "status": "DISCOVERY_V2_3_VALIDATED_STATIC_AUDIT_IN_PROGRESS",
+    "feature_branch": "grri/phase-2-audit-intake-v2.3 (code already merged to main; branch's later continuity commit is stale)",
+    "pull_request_to_create_after_rebase": false,
     "initial_registry_records": 8,
-    "latest_discovery_run": 33,
-    "latest_discovery_run_classifier": "2.2-third-party-api-profile-gated",
+    "latest_discovery_run": 34,
+    "latest_discovery_run_classifier": "2.3-workflow-template-collection-gated",
     "target_classifier_version": "2.3-workflow-template-collection-gated",
     "production_ready_integrations": 0,
     "candidate_runtime_tests_executed": 0,
@@ -159,8 +157,8 @@
     "registry_records": 28,
     "component_candidates": 14,
     "manual_profile_exclusions": 3,
-    "latest_scan_artifact_id": 17107299125,
-    "latest_generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
+    "latest_scan_artifact_id": 17113375543,
+    "latest_generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
     "software_component_candidates": 24,
     "workflow_template_asset_records": 1,
     "profile_exclusions": 3
@@ -202,17 +200,20 @@
     "production_ready_integrations": 0
   },
   "current_execution": {
-    "run_number": 33,
-    "run_id": 50037618256,
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
+    "run_number": 34,
+    "run_id": 50046660376,
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376",
     "status": "SUCCESS",
-    "regression_tests_passed": 49,
+    "regression_tests_passed": 51,
     "discovery_step": "SUCCESS",
     "artifact_published": true,
     "catalogue_commit_published": true,
-    "artifact_id": 17107299125,
-    "generated_data_commit": "32405ba986277615933cfb27ab5d2200b9f14a75",
-    "completed_at": "2026-12-17T11:15:29Z"
+    "artifact_id": 17113375543,
+    "artifact_name": "revenue-repository-catalog-34",
+    "artifact_sha256": "e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3",
+    "generated_data_commit": "bcd08129dc0d944895b3a62ad867be4a0c14799e",
+    "completed_at": "2026-12-17T12:06:58Z",
+    "note": "First successful classifier v2.3 full scan. WORKFLOW_TEMPLATE_COLLECTION detected as a distinct repository type; candidate runtime tests remain 0."
   },
   "audit_intake": {
     "source_run": 33,
@@ -227,6 +228,26 @@
     "template_asset_records": 1,
     "profile_exclusions": 3,
     "priority_0": "recurso-dev/recurso",
-    "candidate_runtime_tests_executed": 0
+    "candidate_runtime_tests_executed": 0,
+    "current_catalogue_run": 34,
+    "current_catalogue_classifier": "2.3-workflow-template-collection-gated",
+    "current_catalogue_reported_shortlist": 1484,
+    "refresh_required": true,
+    "note": "The 14-row curated cohort remains a frozen Run #33/v2.2 audit baseline until the exact Run #34/v2.3 predicate is recomputed; the workflow-template asset must not be treated as a deployable runtime."
+  },
+  "historical_classifier_v2_3_validation": {
+    "run_number": 34,
+    "run_id": 50046660376,
+    "tests_passed": 51,
+    "template_type_records": 1,
+    "template_repository": "Redsf/n8n-workflows",
+    "actual_n8n_runtime_preserved_as_software": true
+  },
+  "catalogue_scalability": {
+    "observed_file": "data/catalog/repositories.jsonl",
+    "observed_size_mb": 50.92,
+    "github_warning": "Above the recommended 50.00 MB file size; push still succeeded.",
+    "next_action": "Deterministic 128-shard JSONL + manifest migration before material further growth.",
+    "implementation_status": "NOT_IMPLEMENTED"
   }
 }
