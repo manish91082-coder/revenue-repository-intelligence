@@ -109,3 +109,13 @@ Merge the v2.2 classifier change and its 3 new regression tests, run the workflo
   - Cashfree and Razorpay are payment SDK candidates only; no live gateway approval, merchant status, or fees verified.
   - Cashfree's inspected API test samples include TODO/incomplete placeholders, so test coverage needs stronger independent validation.
 - Candidate code, dependencies, containers and project tests executed: **none**. GRRI scanner test step in Run #33 has succeeded; full scan/publish still in progress at the time of this checkpoint.
+
+
+## Analytics and growth module expansion
+
+Two additional records were added to the registry: Apache Superset and Listmonk. The register now contains 17 total records (14 software/component candidates and 3 third-party profile exclusions).
+
+- **Apache Superset:** conditional read-only BI candidate; Apache-2.0, Python >=3.11, pinned requirements, but a broad dependency/data connector surface. Its CI states the full Python test suite takes about 42 minutes on two-worker runners. Defer until there is a paid reporting need.
+- **Listmonk:** conditional email marketing/retention candidate; AGPLv3, Go 1.27.3, PostgreSQL, go.sum and Go test files. Full test-workflow audit, AGPL review, consent, unsubscribe, bounce, complaint and deliverability gates remain open.
+
+No candidate runtime tests have been run. Analytics is read-only; email metrics such as opens and clicks are not revenue. Only paid, reconciled orders count.

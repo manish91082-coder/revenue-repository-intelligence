@@ -139,6 +139,16 @@
       "id": "GRRI-PHASE-2B-010-PAYMENT-SDK",
       "action": "Verify Cashfree/Razorpay current API docs, fees, KYC, refunds, dispute and settlement behavior, then sandbox contract tests",
       "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-011-READONLY-ANALYTICS",
+      "action": "Define curated read-only revenue/ERP/CRM data warehouse and evaluate Superset only when paid reporting demand exists",
+      "status": "PENDING"
+    },
+    {
+      "id": "GRRI-PHASE-2B-012-EMAIL-CONSENT",
+      "action": "Audit Listmonk AGPL, sender-provider terms, domain authentication, consent/suppression/unsubscribe and deliverability",
+      "status": "PENDING"
     }
   ],
   "scanner_target_version": "2.2-third-party-api-profile-gated",
@@ -176,10 +186,12 @@
       "activepieces/activepieces",
       "kestra-io/kestra",
       "cashfree/cashfree-pg-sdk-php",
-      "razorpay/razorpay-php"
+      "razorpay/razorpay-php",
+      "apache/superset",
+      "knadh/listmonk"
     ],
-    "total_registry_records": 15,
-    "candidate_components": 12,
+    "total_registry_records": 17,
+    "candidate_components": 14,
     "explicit_profile_exclusions": 3,
     "decisions": {
       "erp": "ERPNext and Dolibarr are alternatives; one finance/inventory system of record only",
@@ -192,7 +204,9 @@
       "Activepieces license explicitly excludes enterprise/cloud directories from MIT Community core.",
       "Dolibarr copyright inventory identifies GPL-3+ core, third-party dependency licenses, CC BY 4.0 images and trademark usage rules.",
       "ERPNext current pyproject requires Python >=3.14 and Frappe >=17.0.0-dev,<18.0.0.",
-      "Chatwoot enterprise directory is subject to separate subscription terms; the rest of core is MIT."
+      "Chatwoot enterprise directory is subject to separate subscription terms; the rest of core is MIT.",
+      "Apache Superset uses Apache-2.0, Python >=3.11, uv-compiled pinned requirements; its Python unit CI describes a ~42-minute full suite on two-worker runners. BI should be a read-only data consumer.",
+      "Listmonk is AGPLv3, Go 1.27.3 and PostgreSQL; go.mod/go.sum and Go test files are present. AGPL, opt-in consent, unsubscribe/suppression, bounce/complaint and deliverability require review."
     ],
     "runtime_tests_executed": 0,
     "source_execution_performed": false,
