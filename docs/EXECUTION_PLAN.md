@@ -124,3 +124,28 @@
 - [ ] Implement a read-only curated analytics layer and select BI only after a paid reporting use case is confirmed.
 - [ ] Audit every Listmonk sending provider, sender domain authentication, consent source, unsubscribe/suppression, bounce/complaint and legal basis before sending customer email.
 - [ ] Tie campaign attribution to CRM and provider-settled orders; never book opens/clicks as revenue.
+
+
+## Phase 2B-003 — Run #33 v2.2 and ecosystem audit — VERIFIED CHECKPOINT
+
+- [x] Merge v2.2 third-party API profile classifier and three regression tests.
+- [x] Add classifier-version provenance to generated summary and historical-report queue test.
+- [x] Verify Run #33 with classifier `2.2-third-party-api-profile-gated`.
+- [x] Verify 49/49 GRRI scanner tests pass.
+- [x] Verify 132 search passes, 4,722 unique repositories observed, 1,500 README analyses, zero search errors.
+- [x] Verify 16,040 catalogue records and publish artifact `17107299125` with SHA-256.
+- [x] Verify generated data commit `32405ba986277615933cfb27ab5d2200b9f14a75` on main.
+- [x] Publish 17-record ecosystem registry: 14 software/component candidates + 3 manually reviewed API profile exclusions.
+- [x] Complete initial static checks across commerce, CRM, billing, ERP, support, orchestration, payment adapters, analytics and email lifecycle.
+- [ ] Fix scan-state completion timestamp semantics: scanner currently stamps `last_scan_completed_at` at scan start; use actual end-of-run time in a follow-up scanner patch.
+- [ ] Prioritize a smaller audit cohort from 1,464 current README-verified leads and 3,924 metadata leads.
+- [ ] Complete file-level license and dependency SBOM/source/CI/test/security review of all 14 registry components.
+- [ ] Confirm buyer segment and validate a paid Lead-to-Cash / Quote-to-Payment service offer with real evidence.
+- [ ] Compare alternatives and select one ERP, commerce/order, orchestrator and payment gateway.
+- [ ] Run candidate tests only after static/license/dependency/security gates in disposable isolated environments.
+- [ ] Build one synthetic-data vertical slice and contract-test payment signatures, webhook idempotency, fulfilment, refunds and settlement reconciliation.
+- [ ] Start a customer pilot only with explicit approval, an accepted delivery scope and provider-authoritative cash evidence.
+
+## Current prioritization rule
+
+Do not add every catalogue candidate to the live architecture. Score audit intake candidates by: (1) direct buyer pain and willingness-to-pay evidence, (2) revenue path clarity, (3) license and distribution rights, (4) maintenance/security/CI quality, (5) dependency reproducibility, (6) time-to-first-customer, and (7) positive contribution margin potential. A repository earns integration only after all applicable promotion states in the Ecosystem Blueprint.
