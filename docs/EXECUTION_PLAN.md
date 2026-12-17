@@ -71,3 +71,31 @@
 - Only current-version, full-byte-verified records enter the candidate shortlist.
 - Actual revenue and net-profit verification are never auto-promoted.
 - No discovered repository code is executed.
+
+
+## Phase 2B — Parallel revenue ecosystem intelligence — ACTIVE
+
+- [x] Define the modular business architecture: demand and leads, CRM, offer/catalogue, order/subscription, billing, payment adapters, settlement, fulfilment, support/retention, revenue ledger and analytics.
+- [x] Define the plug-in lifecycle: DISCOVERED → README_VERIFIED → STATIC_AUDIT_COMPLETE → LICENSE_CLEARED → DEPENDENCY_REPRODUCIBLE → ISOLATED_TESTED → CONTRACT_TESTED → ECONOMICALLY_VALIDATED → PRODUCTION_APPROVED → LIVE_RECONCILED.
+- [x] Create [Ecosystem Blueprint](ECOSYSTEM_BLUEPRINT.md) with revenue pathways, event contracts, integration sequence and unit economics.
+- [x] Create machine-readable [Repository Integration Registry](../data/ecosystem/repository_integration_registry.json) for per-repository roles, links, revenue paths, license/dependency risks, test status and next gates.
+- [x] Static inspect Aimeos, Paymenter, Dokan, Twenty and n8n; confirm three API Evangelist third-party profile repositories for exclusion.
+- [x] Verify Run #31 success and capture its artifact, digest, metrics and scan provenance in the registry.
+- [ ] Merge classifier v2.2 and 3 new tests; verify v2.2 in the next scan.
+- [ ] Complete deeper static source, license, dependency, CI and test inventory for each shortlisted repository.
+- [ ] Discover commercially compatible workflow orchestration and India-compatible payment adapters; audit official terms, settlement, refund and webhook behavior.
+- [ ] Select one marketplace stack only after comparative evidence (Aimeos OR Dokan, not both as order masters).
+- [ ] Choose the first B2B paid service offer using real buyer evidence, price, delivery cost and acceptance criteria.
+- [ ] Run candidate project tests only after static/security/license/dependency gates in disposable isolated environments with synthetic data and no production credentials.
+- [ ] Build one thin vertical slice and contract-test webhook signatures, idempotency, retries, replay safety, refunds and settlement reconciliation.
+- [ ] Require positive contribution after processing fees, refunds, supplier/fulfilment, hosting/API, acquisition, support and tax before scaling.
+
+## Phase 2B architecture guardrails
+
+- Discovery candidates never auto-promote to integration-ready.
+- One bounded context owns each canonical entity; external IDs are mapped to internal immutable IDs.
+- Integrate with versioned REST/OpenAPI contracts and signed, idempotent events/webhooks.
+- Keep transactional outbox/inbox, correlation IDs, retry/dead-letter handling, audit logs and rollback path.
+- Provider settlement and ledger reconciliation, not payment redirects/order status, are the cash truth.
+- Keep trading/DeFi segregated from the core operating business with separate risk approval.
+- No all-at-once integration: first vertical slice is lead/CRM → offer/quote → invoice/payment adapter → fulfilment → ledger.

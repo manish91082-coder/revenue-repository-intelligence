@@ -1,105 +1,98 @@
 # Current Project Status
 
 **As of:** 2026-12-17  
-**Checkpoint:** `GRRI-PHASE-1-007.2`  
-**Overall:** RUN #30 SUCCESSFUL; CLASSIFIER v2.1 AND README-INTEGRITY CANDIDATE GATE OPERATIONAL; ONE KNOWN API-PROFILE FALSE-POSITIVE CLASS STILL NEEDS FILTERING
+**Checkpoint:** `GRRI-PHASE-2-001`  
+**Overall:** RUN #31 SUCCESSFUL; ECOSYSTEM BLUEPRINT AND INTEGRATION REGISTER CREATED; CLASSIFIER V2.2 PATCH AWAITS WORKFLOW VERIFICATION
 
-## Latest verified execution
+## Latest verified execution — Run #31
 
-| Item | Result |
+| Item | Verified result |
 |---|---|
-| Latest successful scan | [Run #30 — 49995513180](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49995513180) |
-| Workflow conclusion | SUCCESS |
+| Workflow | [Run #31 — 50011977033](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50011977033) |
+| Conclusion | SUCCESS |
+| Head SHA at scan | `ee58f3d028a62bf967d495ab05c98f40c8dc20d2` |
+| Generated-data commit | `27ebaff24be3bb67fb91aa80d5e8a03a7885d0cc` |
+| Artifact | `revenue-repository-catalog-31`, ID `17097625666` |
+| Artifact SHA-256 | `2c58a7013f9f56168a1f1c48251e2cc9c58c452a53296437fb585a53a50c1b6c` |
+| Summary generated | 2026-12-17T08:37:53Z |
+| Workflow completed | 2026-12-17T08:51:04Z |
 | Regression suite | 46 / 46 passed |
-| Discovery plan | 33 query families / 132 search passes |
-| Search results received | 8,806 |
-| Unique repositories observed in this run | 4,370 |
-| README analyses in this run | 1,500 |
+| Discovery | 33 query families / 132 search passes |
+| Search results | 8,806 |
+| Unique repositories observed in run | 4,662 |
+| README analyses | 1,500 |
 | Search errors | 0 |
-| Artifact | `revenue-repository-catalog-30`, ID `17088623554` |
-| Generated-data commit | `94d63c05a53c49326324711e172c4654a0f1d0e8` |
-| Current main commit | `94d63c05a53c49326324711e172c4654a0f1d0e8` |
 
-## Current catalogue
+## Current catalogue snapshot
 
 | Metric | Count |
 |---|---:|
-| Unique immutable repository IDs | 13,513 |
-| Software / infrastructure project types | 12,259 |
-| Reference / resource directories | 1,142 |
-| Opportunity directories | 66 |
+| Unique immutable repository IDs | 14,780 |
+| Software / infrastructure projects | 13,459 |
+| Reference / resource directories | 1,205 |
+| Opportunity directories | 70 |
 | Security research collections | 18 |
 | Unknown repository types | 28 |
 | Superseded name-reuse identities | 5 |
-| Explicit reference/resource exclusions in summary | 1,226 |
-| Current-version README-verified candidate leads | **1,327** |
-| Metadata-qualified leads awaiting README verification | 4,575 |
+| Current v2.1 README-verified candidate leads | **2,484** |
+| Metadata-qualified leads awaiting README verification | 3,041 |
 | Independently verified actual revenue | **0** |
 | Independently verified net profit | **0** |
 
 ## README and classifier integrity
 
-README partition, independently recounted from run #30 JSONL:
+Run #31 accounting:
+- Full raw-byte README SHA-256 verified: 6,245
+- README hash pending: 8,361
+- README unavailable / not found: 174
+- Reconciliation: **6,245 + 8,361 + 174 = 14,780**
 
-- Full raw-byte SHA-256 verified: 6,494
-- README hashing pending: 6,850
-- README unavailable / not found: 169
-- Total: **6,494 + 6,850 + 169 = 13,513**
+Classifier state at Run #31:
+- Active classifier: `2.1-badge-and-readme-integrity-gated`
+- README rows classified by current v2.1: 2,917
+- Hashed README rows pending version refresh: 3,328
+- Combined README/type/classification analysis queue: 11,689
+- Unclassified records above score threshold held for review: 3
 
-Classification status:
+Run #31 predates classifier v2.2. Do not attribute any Run #31 count to the new third-party API profile exclusion.
 
-- Current classifier: `2.1-badge-and-readme-integrity-gated`
-- Current-version hashed README records: 1,497
-- Hashed READMEs pending v2.1 refresh: 4,997
-- Hashed unknown-type review queue: 0
-- Combined README/hash/type/classification queue: 11,847
+## Capability distribution
 
-The run #30 artifact was independently recounted. All 1,327 candidate records satisfy the current classifier version, fetched README status, valid full-byte SHA-256, current repository revision (where `pushed_at` exists), software type, non-superseded identity, non-review relevance and configured score threshold. No score-100 records appear in the current candidate pool.
+Top category counts from the Run #31 summary:
+- Payments, checkout and invoicing: 1,144
+- E-commerce and marketplaces: 986
+- SaaS and subscription billing: 869
+- AI agents and workflow automation: 705
+- Affiliate and referral: 624
+- Business operations and revenue enablers: 395
+- Lead generation and sales: 331
+- Booking and on-demand: 303
 
-## Main current categories
+These are capability signals, not proof that a repository or its users earn money.
 
-| Category | Current verified candidate records |
-|---|---:|
-| Payments, checkout and invoicing | 720 |
-| E-commerce and marketplaces | 606 |
-| SaaS and subscription billing | 558 |
-| AI agents and workflow automation | 423 |
-| Affiliate and referral systems | 352 |
+## Parallel revenue ecosystem — Phase 2B
 
-These are capability classifications, not evidence that these projects or their users actually earn money.
+- Blueprint: [docs/ECOSYSTEM_BLUEPRINT.md](ECOSYSTEM_BLUEPRINT.md)
+- Machine-readable integration register: [data/ecosystem/repository_integration_registry.json](../data/ecosystem/repository_integration_registry.json)
+- Feature branch: [grri/phase-2-ecosystem-blueprint-v2](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-ecosystem-blueprint-v2)
+- Initial register: 8 records — Aimeos, Paymenter, Dokan, Twenty, n8n, and three API Evangelist profile exclusions.
+- Aimeos: conditional primary commerce candidate; `dev-master` dependencies and missing inspected root lockfile block dependency reproducibility approval.
+- Paymenter: specialized hosting subscription billing candidate, not a general marketplace.
+- Dokan: alternative WordPress/WooCommerce marketplace route; do not combine with Aimeos as a second order master.
+- Twenty: CRM candidate requiring file-level AGPL and enterprise license boundary review.
+- n8n: held from commercial redistribution/hosted resale assumption pending a scope-specific license decision or replacement.
+- API Evangelist `octane`, `spod` and `polar-sh`: third-party API profiles, not the upstream APIs or software products.
 
-## Targeted commercial leads
+## Safety and evidence status
 
-All three are present in the catalogue through normal search discovery, but all remain outside the verified shortlist because their README has not yet been fetched and hashed:
+- Candidate source code, packages, scripts, Actions and containers were not executed or installed.
+- Candidate project test suites were not run; only the GRRI scanner regression suite was run in Run #31.
+- No production credentials were used.
+- Production-ready integrations: **0**.
+- Independently verified actual revenue / net profit: **0 / 0**.
+- GitHub search is query-driven and capped; discovery is not exhaustive.
+- Repository-authored claims, badges, stars, downloads and demo screens are not independent evidence of revenue.
 
-| Repository | ID | Licence finding | README state |
-|---|---:|---|---|
-| [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | 31,541,210 | MIT in LICENSE | NOT_ATTEMPTED |
-| [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter) | 547,094,968 | MIT in LICENSE | NOT_ATTEMPTED |
-| [getdokan/dokan](https://github.com/getdokan/dokan) | 80,500,715 | GPLv2-or-later in plugin header/readme; GitHub repo license field null | NOT_ATTEMPTED |
+## Next gate
 
-## Known residual classification issue
-
-- `api-evangelist/octane` (repository ID `1268470776`) is currently in the v2.1 candidate list with a high relevance score.
-- Its README explicitly describes an independent third-party profile of another company's public API surface and states that it is not the API operator.
-- This is a confirmed false positive for direct-monetization classification. The next classifier correction must filter third-party API profiles and inspect related API Evangelist profile repositories.
-- Do not treat the current 1,327 as commercially approved or fully audited; it is an integrity-verified capability shortlist awaiting precision and commercial diligence.
-
-## Earlier workflow failures
-
-Run #29 failed closed at tests before discovery. It exposed two stale fixtures. Run #30 corrected them and passed all 46 regression tests. No catalogue data from run #29 was published; run #30 is the latest successful scan.
-
-## Immediate next actions
-
-1. Add a repository-type / evidence filter for third-party API profiles such as `api-evangelist/octane`; audit related API Evangelist records.
-2. Add regression tests proving a third-party profile cannot be ranked as the profiled API product.
-3. Continue raw README hashing (6,850 pending) and v2.1 classification refresh (4,997 pending) as independent queues.
-4. Prioritize Aimeos, Paymenter and Dokan for README fetch/hash and current-version scoring.
-5. Audit current verified leads for licence obligations, dependency health, source architecture, maintenance, deployment cost, buyer demand, settlement, refunds, taxes and net unit economics.
-
-## Hard evidence and security boundaries
-
-- Stars, forks, downloads, README claims, testimonials, GMV, payment volume and trading volume are not proof of realized revenue or net profit.
-- `actual_revenue_verified` and `net_profit_verified` remain false unless independently corroborated primary evidence is human-reviewed.
-- Discovered repositories are never executed or installed.
-- GitHub Search is query-driven and capped; this is not an exhaustive public-repository crawl.
+Merge the v2.2 classifier change and its 3 new regression tests, run the workflow, verify the new artifact removes known API profile false positives while preserving first-party APIs/SDKs, then continue the README hash and classifier refresh queues in parallel with the deeper static repository audits.
