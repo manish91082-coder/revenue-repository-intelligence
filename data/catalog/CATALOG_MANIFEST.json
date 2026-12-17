@@ -1,0 +1,919 @@
+{
+  "schema_version": "1.0",
+  "partition_algorithm": "sha256-repository-id-prefix32-mod-bucket-count-v1",
+  "bucket_count": 128,
+  "generation_dir": "gen-20261217T125604Z",
+  "previous_generation_dir": null,
+  "run_id": "20261217T125604Z",
+  "classifier_version": "2.3-workflow-template-collection-gated",
+  "created_at": "2026-12-17T12:56:04Z",
+  "total_records": 17804,
+  "unique_identity_count": 17804,
+  "unique_repository_id_count": 17804,
+  "fallback_identity_count": 0,
+  "shard_count": 128,
+  "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
+  "compressed_export": {
+    "path": "shards/generations/gen-20261217T125604Z/repositories.jsonl.gz",
+    "byte_count": 7565716,
+    "sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926"
+  },
+  "shards": [
+    {
+      "bucket": 0,
+      "path": "shards/generations/gen-20261217T125604Z/000.jsonl",
+      "record_count": 138,
+      "byte_count": 416457,
+      "sha256": "51bcde972ee259c89ab07a2e379164c111fd291ac46b5f1996bb60b7264d3a73"
+    },
+    {
+      "bucket": 1,
+      "path": "shards/generations/gen-20261217T125604Z/001.jsonl",
+      "record_count": 155,
+      "byte_count": 481405,
+      "sha256": "9013c4415f40ed314447fc068ce3d7bbaa90714d1b793436d84443a692dd777e"
+    },
+    {
+      "bucket": 2,
+      "path": "shards/generations/gen-20261217T125604Z/002.jsonl",
+      "record_count": 155,
+      "byte_count": 468892,
+      "sha256": "4782b662a2010a5b810e2e30bacefc9ed0aab35369c6eb235af4c62b1f3dfecf"
+    },
+    {
+      "bucket": 3,
+      "path": "shards/generations/gen-20261217T125604Z/003.jsonl",
+      "record_count": 138,
+      "byte_count": 416823,
+      "sha256": "173f1229567afbd3c65b869f1111eb8d5797d1bc8a9a9e4feb80de697e10b1ae"
+    },
+    {
+      "bucket": 4,
+      "path": "shards/generations/gen-20261217T125604Z/004.jsonl",
+      "record_count": 148,
+      "byte_count": 419076,
+      "sha256": "aaacb0f9509db69bb5adb0369b57c835c735dc97085ae134f47aecf528c8eb55"
+    },
+    {
+      "bucket": 5,
+      "path": "shards/generations/gen-20261217T125604Z/005.jsonl",
+      "record_count": 148,
+      "byte_count": 429396,
+      "sha256": "0a8d8a883fc0abe096cc7468d66c384ea5d58cca747cca147660a72cd41c0eaf"
+    },
+    {
+      "bucket": 6,
+      "path": "shards/generations/gen-20261217T125604Z/006.jsonl",
+      "record_count": 146,
+      "byte_count": 421243,
+      "sha256": "de78d4f2881fbb8f3f84465e013a7c7736f87670feb18d9e508846e4e5b222a5"
+    },
+    {
+      "bucket": 7,
+      "path": "shards/generations/gen-20261217T125604Z/007.jsonl",
+      "record_count": 153,
+      "byte_count": 468837,
+      "sha256": "41cc185dde35ac3df6f6ededc1f1ac39757ef7c8678a604662120f30bd1ee118"
+    },
+    {
+      "bucket": 8,
+      "path": "shards/generations/gen-20261217T125604Z/008.jsonl",
+      "record_count": 166,
+      "byte_count": 480329,
+      "sha256": "1a90c835ff46057a90e0798e2a1108ff546e1c606faf205ae2ed7baa6a4354fe"
+    },
+    {
+      "bucket": 9,
+      "path": "shards/generations/gen-20261217T125604Z/009.jsonl",
+      "record_count": 118,
+      "byte_count": 356470,
+      "sha256": "ae26dcdc237951422bf65bd9bd8540080513e1b531c83ee581a4801ac2d32133"
+    },
+    {
+      "bucket": 10,
+      "path": "shards/generations/gen-20261217T125604Z/010.jsonl",
+      "record_count": 163,
+      "byte_count": 479122,
+      "sha256": "3c659974bd4b7e815bde7970d6240c82fcb14442c574775862e9047c645bf63c"
+    },
+    {
+      "bucket": 11,
+      "path": "shards/generations/gen-20261217T125604Z/011.jsonl",
+      "record_count": 158,
+      "byte_count": 458951,
+      "sha256": "0d7aa50231bd09bd2e6a725e2cbf839c6a63b844702e899610509685b3bbc518"
+    },
+    {
+      "bucket": 12,
+      "path": "shards/generations/gen-20261217T125604Z/012.jsonl",
+      "record_count": 133,
+      "byte_count": 416146,
+      "sha256": "c0e9aa41b31623bc5f055d37c7c286478d649cb861995d4895339590010945f2"
+    },
+    {
+      "bucket": 13,
+      "path": "shards/generations/gen-20261217T125604Z/013.jsonl",
+      "record_count": 157,
+      "byte_count": 467426,
+      "sha256": "bde6f48a1d81b226fd6c1669cb5d9ac7fdfcf7eaf78b6ccb1007bdca6ecc6150"
+    },
+    {
+      "bucket": 14,
+      "path": "shards/generations/gen-20261217T125604Z/014.jsonl",
+      "record_count": 145,
+      "byte_count": 410104,
+      "sha256": "b8355514baff4217ba2a513f967d15cf45c0cba1f4f0882a3fe0166d2d8569e9"
+    },
+    {
+      "bucket": 15,
+      "path": "shards/generations/gen-20261217T125604Z/015.jsonl",
+      "record_count": 165,
+      "byte_count": 493329,
+      "sha256": "56787a8c791c9f5df7bf34a3c0074055f6b5bb52923c3d59f53a3c63dbd2edd8"
+    },
+    {
+      "bucket": 16,
+      "path": "shards/generations/gen-20261217T125604Z/016.jsonl",
+      "record_count": 128,
+      "byte_count": 395459,
+      "sha256": "f54af54f072b48a7ba35c0fb1944e579c1aa330d4bd2c7667b90d708de534b9f"
+    },
+    {
+      "bucket": 17,
+      "path": "shards/generations/gen-20261217T125604Z/017.jsonl",
+      "record_count": 132,
+      "byte_count": 389073,
+      "sha256": "6c73b2e74b18f6166d13c07789cae925e868140f39bde0a935cf150aff212948"
+    },
+    {
+      "bucket": 18,
+      "path": "shards/generations/gen-20261217T125604Z/018.jsonl",
+      "record_count": 121,
+      "byte_count": 356765,
+      "sha256": "c1d598d1f1e3051560d1fefcb08e32916b8aa28edb09955150715fcbe884da55"
+    },
+    {
+      "bucket": 19,
+      "path": "shards/generations/gen-20261217T125604Z/019.jsonl",
+      "record_count": 154,
+      "byte_count": 459295,
+      "sha256": "74562b3ce4c719b0da12a19c77e15ca2e36c485129e525d86e4dad3518c45d08"
+    },
+    {
+      "bucket": 20,
+      "path": "shards/generations/gen-20261217T125604Z/020.jsonl",
+      "record_count": 148,
+      "byte_count": 482849,
+      "sha256": "e76df49b55231dce4ce348f13129197efd8e11d7585fecb2209f25ff2b112996"
+    },
+    {
+      "bucket": 21,
+      "path": "shards/generations/gen-20261217T125604Z/021.jsonl",
+      "record_count": 120,
+      "byte_count": 357816,
+      "sha256": "fb84821fda72c941536be0e51bfdf35b032dff9ae78212190d04206ed144456b"
+    },
+    {
+      "bucket": 22,
+      "path": "shards/generations/gen-20261217T125604Z/022.jsonl",
+      "record_count": 142,
+      "byte_count": 441195,
+      "sha256": "ac25860693de2730554da36d14d57ea0c7d568fb49c7a2978ac878ec7b041363"
+    },
+    {
+      "bucket": 23,
+      "path": "shards/generations/gen-20261217T125604Z/023.jsonl",
+      "record_count": 151,
+      "byte_count": 455775,
+      "sha256": "2dee42b147e2fabf23a13e35af0b18776ea3681877a1a916224fea787aabc8cb"
+    },
+    {
+      "bucket": 24,
+      "path": "shards/generations/gen-20261217T125604Z/024.jsonl",
+      "record_count": 153,
+      "byte_count": 474631,
+      "sha256": "ba54ed8b9a2e0aa99f47b1fe7563a05a215a14dff500c2ccfba0e8d85e8e5ce2"
+    },
+    {
+      "bucket": 25,
+      "path": "shards/generations/gen-20261217T125604Z/025.jsonl",
+      "record_count": 133,
+      "byte_count": 383921,
+      "sha256": "655a5ff117e62709b914c510b162a64b1714dd709b3f02a39c45f3ae07bcdfa7"
+    },
+    {
+      "bucket": 26,
+      "path": "shards/generations/gen-20261217T125604Z/026.jsonl",
+      "record_count": 137,
+      "byte_count": 414951,
+      "sha256": "405ab8d393c69ffb6e830be28039717923513b0d1d6ef8b218c58f7ca2094ead"
+    },
+    {
+      "bucket": 27,
+      "path": "shards/generations/gen-20261217T125604Z/027.jsonl",
+      "record_count": 133,
+      "byte_count": 403545,
+      "sha256": "a4775191bb8a6472f8aa1fad13728925507a9e9dc1f4a75a578bef58e223606b"
+    },
+    {
+      "bucket": 28,
+      "path": "shards/generations/gen-20261217T125604Z/028.jsonl",
+      "record_count": 117,
+      "byte_count": 338722,
+      "sha256": "e22d3daff6782fae76f739c46c50952d1f94c48fbd88df9c08e7a3491470ec1d"
+    },
+    {
+      "bucket": 29,
+      "path": "shards/generations/gen-20261217T125604Z/029.jsonl",
+      "record_count": 146,
+      "byte_count": 438957,
+      "sha256": "67c0f402cef8c874a1c5ab8aec65062b42a99019ddcd212f3f9a3549a7060564"
+    },
+    {
+      "bucket": 30,
+      "path": "shards/generations/gen-20261217T125604Z/030.jsonl",
+      "record_count": 145,
+      "byte_count": 433594,
+      "sha256": "5ece32b7b1504bece52e17b8be811201d0e4d909f6627ac47d376b0712ce794a"
+    },
+    {
+      "bucket": 31,
+      "path": "shards/generations/gen-20261217T125604Z/031.jsonl",
+      "record_count": 130,
+      "byte_count": 381541,
+      "sha256": "3db43f6496f28593a2799474fe5e8a48cc82e8135eddf66cb1d475db489ee39b"
+    },
+    {
+      "bucket": 32,
+      "path": "shards/generations/gen-20261217T125604Z/032.jsonl",
+      "record_count": 147,
+      "byte_count": 429950,
+      "sha256": "6a88e0b5686aa78f2a12f137ecc9173a9d79af9cb59cfeaafe0d8792b1818473"
+    },
+    {
+      "bucket": 33,
+      "path": "shards/generations/gen-20261217T125604Z/033.jsonl",
+      "record_count": 142,
+      "byte_count": 416283,
+      "sha256": "8351f262b89c96f23b2ad7ce17c02f8c70455e0ef5c5bc6c67d335a5d26023ea"
+    },
+    {
+      "bucket": 34,
+      "path": "shards/generations/gen-20261217T125604Z/034.jsonl",
+      "record_count": 123,
+      "byte_count": 354236,
+      "sha256": "f99e62d3c27a905b1a8b94051dbf451bfc8a8984016d21c27b37b0daf84aca02"
+    },
+    {
+      "bucket": 35,
+      "path": "shards/generations/gen-20261217T125604Z/035.jsonl",
+      "record_count": 143,
+      "byte_count": 447362,
+      "sha256": "564731189d60f41deb15bb95f39faef0f05ce7a9f514c65b26ce1fc84ec209e7"
+    },
+    {
+      "bucket": 36,
+      "path": "shards/generations/gen-20261217T125604Z/036.jsonl",
+      "record_count": 144,
+      "byte_count": 417635,
+      "sha256": "f12ea385b4419f87a14bd0dd3fed0146a2e7849bf9e994429cea1c1a7a2fb8e6"
+    },
+    {
+      "bucket": 37,
+      "path": "shards/generations/gen-20261217T125604Z/037.jsonl",
+      "record_count": 143,
+      "byte_count": 414439,
+      "sha256": "9edcbb7c9993642c80a374fd73852b0f724801743e40ac3e0ae2046a440df716"
+    },
+    {
+      "bucket": 38,
+      "path": "shards/generations/gen-20261217T125604Z/038.jsonl",
+      "record_count": 138,
+      "byte_count": 404914,
+      "sha256": "ac37f64a03755da72d582eaf0fad5e14d35addceb7d5664ee72ba95c9290bfdb"
+    },
+    {
+      "bucket": 39,
+      "path": "shards/generations/gen-20261217T125604Z/039.jsonl",
+      "record_count": 153,
+      "byte_count": 457854,
+      "sha256": "9ea85c0bcd464e90d1bbad3c8f97f561a7df4baafb3728686f570e0d9dd8a8d1"
+    },
+    {
+      "bucket": 40,
+      "path": "shards/generations/gen-20261217T125604Z/040.jsonl",
+      "record_count": 131,
+      "byte_count": 422617,
+      "sha256": "74733c950d0539a3eda663a49a48fed0f9e22f2fc14ab537b5cee81c4d5a628f"
+    },
+    {
+      "bucket": 41,
+      "path": "shards/generations/gen-20261217T125604Z/041.jsonl",
+      "record_count": 149,
+      "byte_count": 439750,
+      "sha256": "8e7ddcd569c777b28614db8230f67b5b3ded0dead37035bfd30e2f480b1651bc"
+    },
+    {
+      "bucket": 42,
+      "path": "shards/generations/gen-20261217T125604Z/042.jsonl",
+      "record_count": 117,
+      "byte_count": 336355,
+      "sha256": "221781a924904f8183e895507cd1e901ca83326d94b14f94777ade8633c990d5"
+    },
+    {
+      "bucket": 43,
+      "path": "shards/generations/gen-20261217T125604Z/043.jsonl",
+      "record_count": 124,
+      "byte_count": 384520,
+      "sha256": "bc6134d201ae7935dca24e32cae20581b1049f1f9b9768f4462a86acda9a1fe7"
+    },
+    {
+      "bucket": 44,
+      "path": "shards/generations/gen-20261217T125604Z/044.jsonl",
+      "record_count": 140,
+      "byte_count": 430140,
+      "sha256": "c237774a83aa1fa068d9d96c3ec9f1ebab5505d69daa846a5a17f472761275c9"
+    },
+    {
+      "bucket": 45,
+      "path": "shards/generations/gen-20261217T125604Z/045.jsonl",
+      "record_count": 156,
+      "byte_count": 449029,
+      "sha256": "ff7d61377494dd5d6fb29259e691586e6f7d0e0af1567b31fa13480490e619e3"
+    },
+    {
+      "bucket": 46,
+      "path": "shards/generations/gen-20261217T125604Z/046.jsonl",
+      "record_count": 143,
+      "byte_count": 407598,
+      "sha256": "4aed8e3390e9b414470a3d75984f5cae8b25e756d0857ac6daa1bc3dc73020b3"
+    },
+    {
+      "bucket": 47,
+      "path": "shards/generations/gen-20261217T125604Z/047.jsonl",
+      "record_count": 130,
+      "byte_count": 364765,
+      "sha256": "3048a563f9ecaf5fcf329842e6428326f71078480998c774abc8e286920230df"
+    },
+    {
+      "bucket": 48,
+      "path": "shards/generations/gen-20261217T125604Z/048.jsonl",
+      "record_count": 126,
+      "byte_count": 363620,
+      "sha256": "206892488e17ca74a05bf5e7b1ace10b5eeabbe6c18400c61e6e2d362c601d24"
+    },
+    {
+      "bucket": 49,
+      "path": "shards/generations/gen-20261217T125604Z/049.jsonl",
+      "record_count": 124,
+      "byte_count": 344993,
+      "sha256": "0f40726080e98147710247415b5186126dd5e2b428317aa70c55920b7a27e6ae"
+    },
+    {
+      "bucket": 50,
+      "path": "shards/generations/gen-20261217T125604Z/050.jsonl",
+      "record_count": 159,
+      "byte_count": 479219,
+      "sha256": "f7a4a07ede5b7f67fb6f01cf2e2dd6f9afa2f1d4035c531caf27661959c7cafc"
+    },
+    {
+      "bucket": 51,
+      "path": "shards/generations/gen-20261217T125604Z/051.jsonl",
+      "record_count": 131,
+      "byte_count": 394979,
+      "sha256": "b29954ee040e41f0707e9b6ec6bfa25f4b155b58571b5d2be0e255c2a130373c"
+    },
+    {
+      "bucket": 52,
+      "path": "shards/generations/gen-20261217T125604Z/052.jsonl",
+      "record_count": 181,
+      "byte_count": 525821,
+      "sha256": "00c0aa6b134cc6ef285a425e44a4afc1ad8b617fa3d2162b962a8c1fdba7efa9"
+    },
+    {
+      "bucket": 53,
+      "path": "shards/generations/gen-20261217T125604Z/053.jsonl",
+      "record_count": 142,
+      "byte_count": 449807,
+      "sha256": "24cfef2c232ead3eb18020702acc3b7a268458529b97366db41d591c68111b64"
+    },
+    {
+      "bucket": 54,
+      "path": "shards/generations/gen-20261217T125604Z/054.jsonl",
+      "record_count": 132,
+      "byte_count": 402131,
+      "sha256": "927895c718524f15e534025c34b41f187398922b736074c33d52f3927c65844e"
+    },
+    {
+      "bucket": 55,
+      "path": "shards/generations/gen-20261217T125604Z/055.jsonl",
+      "record_count": 136,
+      "byte_count": 414103,
+      "sha256": "2353857171d7d05e6a62544394af6de32cc173d665ad68fc114288dc5497842b"
+    },
+    {
+      "bucket": 56,
+      "path": "shards/generations/gen-20261217T125604Z/056.jsonl",
+      "record_count": 122,
+      "byte_count": 382383,
+      "sha256": "8f2171303ebb6460c0aa58a0ecd3d3c6c2039d83090d13ac4e5ed6d3b43a6637"
+    },
+    {
+      "bucket": 57,
+      "path": "shards/generations/gen-20261217T125604Z/057.jsonl",
+      "record_count": 150,
+      "byte_count": 441066,
+      "sha256": "d2b9d549bc4deeac097ec6036a9e083b2065d0356d3f27556337ae533bab4916"
+    },
+    {
+      "bucket": 58,
+      "path": "shards/generations/gen-20261217T125604Z/058.jsonl",
+      "record_count": 133,
+      "byte_count": 394164,
+      "sha256": "6dd18fefea4bab744bdc10c7fdfe0bb5328ee69a2461a5d1e6afb4ccfd018ca2"
+    },
+    {
+      "bucket": 59,
+      "path": "shards/generations/gen-20261217T125604Z/059.jsonl",
+      "record_count": 127,
+      "byte_count": 372094,
+      "sha256": "f4ef583e07151b8fe9da6d7c780cbf62789b5ff7e19df008369ee0465b8f9626"
+    },
+    {
+      "bucket": 60,
+      "path": "shards/generations/gen-20261217T125604Z/060.jsonl",
+      "record_count": 142,
+      "byte_count": 421381,
+      "sha256": "0f25e6fa908a10cdc9f3f1542795ba6020eff96614ac64b4b9e6b728732e3702"
+    },
+    {
+      "bucket": 61,
+      "path": "shards/generations/gen-20261217T125604Z/061.jsonl",
+      "record_count": 125,
+      "byte_count": 371462,
+      "sha256": "32ac225aced6a6f88d46d4b3dc3ca41b4dd21f7e35c62a46c2062b3479931247"
+    },
+    {
+      "bucket": 62,
+      "path": "shards/generations/gen-20261217T125604Z/062.jsonl",
+      "record_count": 139,
+      "byte_count": 402199,
+      "sha256": "7eda24a327ee6142a843ca7eddaa1bff7edb85672f4b99adefbff297b5ffe4e5"
+    },
+    {
+      "bucket": 63,
+      "path": "shards/generations/gen-20261217T125604Z/063.jsonl",
+      "record_count": 121,
+      "byte_count": 360233,
+      "sha256": "47118d908e285c536b66ffa407b588b9de068cc372e9f7e1ee35eaca679cb8d1"
+    },
+    {
+      "bucket": 64,
+      "path": "shards/generations/gen-20261217T125604Z/064.jsonl",
+      "record_count": 149,
+      "byte_count": 427541,
+      "sha256": "b61d4d7ec4d2893b6effa8579d014239d45dab54f44309c722e3772f0ce7bb97"
+    },
+    {
+      "bucket": 65,
+      "path": "shards/generations/gen-20261217T125604Z/065.jsonl",
+      "record_count": 134,
+      "byte_count": 384174,
+      "sha256": "4dea6f66f0cb4a4576c47108c202102e932fef7f29ba7e1bfd9647a364fb7c62"
+    },
+    {
+      "bucket": 66,
+      "path": "shards/generations/gen-20261217T125604Z/066.jsonl",
+      "record_count": 138,
+      "byte_count": 402530,
+      "sha256": "4a6fa635bad56fd466854ed880e67e2d45b8c2398e60469c2298939259c23301"
+    },
+    {
+      "bucket": 67,
+      "path": "shards/generations/gen-20261217T125604Z/067.jsonl",
+      "record_count": 145,
+      "byte_count": 456533,
+      "sha256": "8683f6cfcf80d11ed5fab50dafeeb80a711bbbe00a5da54884e8d1b616458437"
+    },
+    {
+      "bucket": 68,
+      "path": "shards/generations/gen-20261217T125604Z/068.jsonl",
+      "record_count": 117,
+      "byte_count": 334888,
+      "sha256": "0c1609f88b44c6af785024470cc460ef3270ef1d16219ed6288bd82dfab0b6b5"
+    },
+    {
+      "bucket": 69,
+      "path": "shards/generations/gen-20261217T125604Z/069.jsonl",
+      "record_count": 153,
+      "byte_count": 462124,
+      "sha256": "715b6e6db6d9a877bdfe4f3051d463aa93dd03da39097783a143977f7e26908a"
+    },
+    {
+      "bucket": 70,
+      "path": "shards/generations/gen-20261217T125604Z/070.jsonl",
+      "record_count": 129,
+      "byte_count": 417881,
+      "sha256": "fab995f306f8cdaa7d21f89ffe0a56f894ca4340d2940cc1f2a15c80cadac960"
+    },
+    {
+      "bucket": 71,
+      "path": "shards/generations/gen-20261217T125604Z/071.jsonl",
+      "record_count": 149,
+      "byte_count": 457766,
+      "sha256": "6eb8910534fdf4f18140d684e9e8a9d71ee17a608aad1d6d298e5197c236d291"
+    },
+    {
+      "bucket": 72,
+      "path": "shards/generations/gen-20261217T125604Z/072.jsonl",
+      "record_count": 124,
+      "byte_count": 380592,
+      "sha256": "ab4c69747f69951fbb3d4a1a25ddc4b2a64f4f095820e2ba6b72cd59474594db"
+    },
+    {
+      "bucket": 73,
+      "path": "shards/generations/gen-20261217T125604Z/073.jsonl",
+      "record_count": 156,
+      "byte_count": 488927,
+      "sha256": "4b95fb6f489d1b6066bc27498c6a341d4ab5745358b1e3cce44a975314fbd2c3"
+    },
+    {
+      "bucket": 74,
+      "path": "shards/generations/gen-20261217T125604Z/074.jsonl",
+      "record_count": 138,
+      "byte_count": 407985,
+      "sha256": "8723b417ece9dcbe63c5ef5a6f71361b44fc519be8b8ce2181b0f76831050cac"
+    },
+    {
+      "bucket": 75,
+      "path": "shards/generations/gen-20261217T125604Z/075.jsonl",
+      "record_count": 141,
+      "byte_count": 434397,
+      "sha256": "7e4e30e2a0fe7b471ce6d0f0d72f36d25efc235f982fa7a2ff4fa99c925d9a13"
+    },
+    {
+      "bucket": 76,
+      "path": "shards/generations/gen-20261217T125604Z/076.jsonl",
+      "record_count": 135,
+      "byte_count": 397123,
+      "sha256": "13b462c7064736bc27535dae8afff68b643627036f7e02e271663779a96951a4"
+    },
+    {
+      "bucket": 77,
+      "path": "shards/generations/gen-20261217T125604Z/077.jsonl",
+      "record_count": 131,
+      "byte_count": 367478,
+      "sha256": "6e58a5d63d2124772c66add63cde91a37fdba235ea35bc7c3e25777e9e2871c9"
+    },
+    {
+      "bucket": 78,
+      "path": "shards/generations/gen-20261217T125604Z/078.jsonl",
+      "record_count": 124,
+      "byte_count": 363200,
+      "sha256": "8d4f81e55780d7d30a37f68485b3d8d737a067dee103f5086760528c9f117bd0"
+    },
+    {
+      "bucket": 79,
+      "path": "shards/generations/gen-20261217T125604Z/079.jsonl",
+      "record_count": 147,
+      "byte_count": 453029,
+      "sha256": "0162e6bc0d2f4e30bafe99d7abda605d24ff961175f44815253d6fb06cad09b5"
+    },
+    {
+      "bucket": 80,
+      "path": "shards/generations/gen-20261217T125604Z/080.jsonl",
+      "record_count": 153,
+      "byte_count": 460045,
+      "sha256": "bf27b7ef55d671445b17621fe81dbf20e57dbe645b51557ae137bcb50826a7a9"
+    },
+    {
+      "bucket": 81,
+      "path": "shards/generations/gen-20261217T125604Z/081.jsonl",
+      "record_count": 138,
+      "byte_count": 401608,
+      "sha256": "d960e784667bf9068e0c05e81f26b9ea164e634564ca20945c2f5801bc174f00"
+    },
+    {
+      "bucket": 82,
+      "path": "shards/generations/gen-20261217T125604Z/082.jsonl",
+      "record_count": 156,
+      "byte_count": 465569,
+      "sha256": "6ac493a084fab225c0cd03911879e3aa2ee24f955dda3feafd691a94152ca329"
+    },
+    {
+      "bucket": 83,
+      "path": "shards/generations/gen-20261217T125604Z/083.jsonl",
+      "record_count": 151,
+      "byte_count": 475053,
+      "sha256": "612f8f6604a7f435bec4dfcb11bcac6550057cafc725ff36013857eb165f8e06"
+    },
+    {
+      "bucket": 84,
+      "path": "shards/generations/gen-20261217T125604Z/084.jsonl",
+      "record_count": 140,
+      "byte_count": 398099,
+      "sha256": "9b3928d3fb302fbe74c2a97f139c41a825e69c74d1e631a9a573e759ebcbdb64"
+    },
+    {
+      "bucket": 85,
+      "path": "shards/generations/gen-20261217T125604Z/085.jsonl",
+      "record_count": 145,
+      "byte_count": 431892,
+      "sha256": "8ba946c3f8ec5fd231872408757b9e3aedd59e643a65bcf285608bc477097f74"
+    },
+    {
+      "bucket": 86,
+      "path": "shards/generations/gen-20261217T125604Z/086.jsonl",
+      "record_count": 125,
+      "byte_count": 350499,
+      "sha256": "9dd13d19af45fe023a9f01bc335f2836f3f354afd61e4863c43edfd82d081379"
+    },
+    {
+      "bucket": 87,
+      "path": "shards/generations/gen-20261217T125604Z/087.jsonl",
+      "record_count": 154,
+      "byte_count": 479382,
+      "sha256": "4ef224a08fcb244f71c656ef48ad5b4df5042f6649b52671f198d01d3d9825d4"
+    },
+    {
+      "bucket": 88,
+      "path": "shards/generations/gen-20261217T125604Z/088.jsonl",
+      "record_count": 137,
+      "byte_count": 422946,
+      "sha256": "b922833cd2775809975d4693651a057d786a24f344a0f42b3bb5e7bf742cbc41"
+    },
+    {
+      "bucket": 89,
+      "path": "shards/generations/gen-20261217T125604Z/089.jsonl",
+      "record_count": 130,
+      "byte_count": 397965,
+      "sha256": "5fccdd90a81fafc03563d7b694b16b54120fb94126a48c5375123711b725068a"
+    },
+    {
+      "bucket": 90,
+      "path": "shards/generations/gen-20261217T125604Z/090.jsonl",
+      "record_count": 146,
+      "byte_count": 451877,
+      "sha256": "676914ead28ab16b77aa91455da414f036f0cd86c485771e2dbf255f4b010242"
+    },
+    {
+      "bucket": 91,
+      "path": "shards/generations/gen-20261217T125604Z/091.jsonl",
+      "record_count": 121,
+      "byte_count": 353447,
+      "sha256": "d3b14f7d3dfa96d9939791d31cd9562bdff6f005459e379556574a401b7afdfd"
+    },
+    {
+      "bucket": 92,
+      "path": "shards/generations/gen-20261217T125604Z/092.jsonl",
+      "record_count": 150,
+      "byte_count": 448059,
+      "sha256": "2ddb5c36ddd0e336bf07d4dfa01b7a748a53066503bcb3f4745028d5becf2502"
+    },
+    {
+      "bucket": 93,
+      "path": "shards/generations/gen-20261217T125604Z/093.jsonl",
+      "record_count": 146,
+      "byte_count": 411376,
+      "sha256": "cd7b097c2d333ed4b47c648c1d990914ecfb707ac5cf3e774156079ac59ac7e2"
+    },
+    {
+      "bucket": 94,
+      "path": "shards/generations/gen-20261217T125604Z/094.jsonl",
+      "record_count": 143,
+      "byte_count": 424706,
+      "sha256": "d0296e3377291a710a779cc18f3fe28d9ae18b073ec84ee2a391338f0fc0e2a7"
+    },
+    {
+      "bucket": 95,
+      "path": "shards/generations/gen-20261217T125604Z/095.jsonl",
+      "record_count": 148,
+      "byte_count": 454381,
+      "sha256": "dda03a62b1128b0db71a2aacaee0746cbed203ab2084c6e91b595e0112b348b1"
+    },
+    {
+      "bucket": 96,
+      "path": "shards/generations/gen-20261217T125604Z/096.jsonl",
+      "record_count": 141,
+      "byte_count": 418506,
+      "sha256": "22a56b22c9f09379d2946958c0624b9842d12a945b3c418a907f2b9edd9feaa2"
+    },
+    {
+      "bucket": 97,
+      "path": "shards/generations/gen-20261217T125604Z/097.jsonl",
+      "record_count": 138,
+      "byte_count": 417888,
+      "sha256": "03878e464987d2c74ec67ea04918ae14ac0ebb2c6b5ae00f8098e900b0bc6559"
+    },
+    {
+      "bucket": 98,
+      "path": "shards/generations/gen-20261217T125604Z/098.jsonl",
+      "record_count": 136,
+      "byte_count": 419395,
+      "sha256": "66ef91025ed5a3295e2b3145bb8d361dee72b8dce0b08940b350669e439e67d9"
+    },
+    {
+      "bucket": 99,
+      "path": "shards/generations/gen-20261217T125604Z/099.jsonl",
+      "record_count": 126,
+      "byte_count": 388167,
+      "sha256": "e305ba0fe7feaf556134e1f3445ea182a14578deaa69ffeb0ab6af89cd667d0c"
+    },
+    {
+      "bucket": 100,
+      "path": "shards/generations/gen-20261217T125604Z/100.jsonl",
+      "record_count": 142,
+      "byte_count": 433318,
+      "sha256": "ada908fb35466f7b6af41a330665bf0f06ed5d9144c7ffa040ba30448dab5d7f"
+    },
+    {
+      "bucket": 101,
+      "path": "shards/generations/gen-20261217T125604Z/101.jsonl",
+      "record_count": 120,
+      "byte_count": 363401,
+      "sha256": "3366222d292753b4b1f12e278ff20e9f14f72ecbca9dc478edc5d9883fc798c7"
+    },
+    {
+      "bucket": 102,
+      "path": "shards/generations/gen-20261217T125604Z/102.jsonl",
+      "record_count": 129,
+      "byte_count": 348585,
+      "sha256": "450d53c76121240758e2f22de280120d4cbc941b8048e752086587cf11afee8d"
+    },
+    {
+      "bucket": 103,
+      "path": "shards/generations/gen-20261217T125604Z/103.jsonl",
+      "record_count": 122,
+      "byte_count": 384253,
+      "sha256": "a911cefff1b0d35c055e2a98b9d5f9aa8c0746862e744ea8af1c546ffb83a79e"
+    },
+    {
+      "bucket": 104,
+      "path": "shards/generations/gen-20261217T125604Z/104.jsonl",
+      "record_count": 140,
+      "byte_count": 405217,
+      "sha256": "17f47ba6e3c2fe989552bd3a702cc2b5555edc95be64250d73395f7db707cfc3"
+    },
+    {
+      "bucket": 105,
+      "path": "shards/generations/gen-20261217T125604Z/105.jsonl",
+      "record_count": 142,
+      "byte_count": 447257,
+      "sha256": "a1e5be8e2b3103ed37f5f224dbd05443ca4bc0761fbc8618259e155ca380ff90"
+    },
+    {
+      "bucket": 106,
+      "path": "shards/generations/gen-20261217T125604Z/106.jsonl",
+      "record_count": 142,
+      "byte_count": 420852,
+      "sha256": "177333448f58b66bc56f70e8459f2302d7bc17adf8cba14ffd3b950c0cda61ff"
+    },
+    {
+      "bucket": 107,
+      "path": "shards/generations/gen-20261217T125604Z/107.jsonl",
+      "record_count": 152,
+      "byte_count": 448767,
+      "sha256": "fb95f9ceff116fa9acce967d5da40f08f3ebdd017c2f95796a7d54c9c20a1d52"
+    },
+    {
+      "bucket": 108,
+      "path": "shards/generations/gen-20261217T125604Z/108.jsonl",
+      "record_count": 141,
+      "byte_count": 434789,
+      "sha256": "843be756b2e405fed2ecb933a028d93dade8bb4cf5fc69861a3d83c65065c8f5"
+    },
+    {
+      "bucket": 109,
+      "path": "shards/generations/gen-20261217T125604Z/109.jsonl",
+      "record_count": 138,
+      "byte_count": 411889,
+      "sha256": "97be7d27f30296629db85a1356cd624c92538fd071c4f180804caba0b54192b1"
+    },
+    {
+      "bucket": 110,
+      "path": "shards/generations/gen-20261217T125604Z/110.jsonl",
+      "record_count": 127,
+      "byte_count": 379866,
+      "sha256": "8292ffb167ffbf5b10df6bb10d59e0f694bdc54b5d5e4533114aa07dea9d4b84"
+    },
+    {
+      "bucket": 111,
+      "path": "shards/generations/gen-20261217T125604Z/111.jsonl",
+      "record_count": 142,
+      "byte_count": 431695,
+      "sha256": "f0c2339ab3c02e9d6044b0ba69858dba53751f5c61e11c0d1372332397bc33f8"
+    },
+    {
+      "bucket": 112,
+      "path": "shards/generations/gen-20261217T125604Z/112.jsonl",
+      "record_count": 121,
+      "byte_count": 373306,
+      "sha256": "b9748547126438311d1159a873267a3330069aba0351bff293c4ae17be085d4f"
+    },
+    {
+      "bucket": 113,
+      "path": "shards/generations/gen-20261217T125604Z/113.jsonl",
+      "record_count": 119,
+      "byte_count": 355483,
+      "sha256": "d41bc8535f51c1ce81e3708a18e7189b17b552b200cf5c6ec03055a15364c4b9"
+    },
+    {
+      "bucket": 114,
+      "path": "shards/generations/gen-20261217T125604Z/114.jsonl",
+      "record_count": 142,
+      "byte_count": 424662,
+      "sha256": "8d1cc4c0087e79f91fd0df5d4c4cedfaa38b217b1a0dfe32eeb7693fed33ba70"
+    },
+    {
+      "bucket": 115,
+      "path": "shards/generations/gen-20261217T125604Z/115.jsonl",
+      "record_count": 117,
+      "byte_count": 359404,
+      "sha256": "2cf8d8ef8ede63c392881f721478a8e0c60fe27f16727e1a1eaa3b10774741ab"
+    },
+    {
+      "bucket": 116,
+      "path": "shards/generations/gen-20261217T125604Z/116.jsonl",
+      "record_count": 151,
+      "byte_count": 458299,
+      "sha256": "4a387cbae79c7cb35cd74b0147d84241ff58941ae4a0d1448b6ebb0dd90aff17"
+    },
+    {
+      "bucket": 117,
+      "path": "shards/generations/gen-20261217T125604Z/117.jsonl",
+      "record_count": 138,
+      "byte_count": 403295,
+      "sha256": "f2fdab69bcf7d4aeb872e041573a1945442e1b99367cd8d777a724e5ce83e949"
+    },
+    {
+      "bucket": 118,
+      "path": "shards/generations/gen-20261217T125604Z/118.jsonl",
+      "record_count": 133,
+      "byte_count": 371575,
+      "sha256": "1748ed2d5079a36c437717a7d576ec600331ef98464e74a825f5f72bb83eaec7"
+    },
+    {
+      "bucket": 119,
+      "path": "shards/generations/gen-20261217T125604Z/119.jsonl",
+      "record_count": 147,
+      "byte_count": 428954,
+      "sha256": "801181573e8e83f24bd9bcee2602cf5c29833d04628fa99c6a2c523db0a7685a"
+    },
+    {
+      "bucket": 120,
+      "path": "shards/generations/gen-20261217T125604Z/120.jsonl",
+      "record_count": 139,
+      "byte_count": 430728,
+      "sha256": "28e268bf752df9916a7757797bbcba747d4f832a8a37a69dab00010a8bee02f3"
+    },
+    {
+      "bucket": 121,
+      "path": "shards/generations/gen-20261217T125604Z/121.jsonl",
+      "record_count": 149,
+      "byte_count": 421420,
+      "sha256": "369a7ce4ffb7995656512a7540b071026d88044959ec2146dbc72f361e6c38c9"
+    },
+    {
+      "bucket": 122,
+      "path": "shards/generations/gen-20261217T125604Z/122.jsonl",
+      "record_count": 137,
+      "byte_count": 448145,
+      "sha256": "242bd2e77e6fa68f8c9ffbcb361cbad5f63bb01aca4e4208c1c086002af02935"
+    },
+    {
+      "bucket": 123,
+      "path": "shards/generations/gen-20261217T125604Z/123.jsonl",
+      "record_count": 124,
+      "byte_count": 361736,
+      "sha256": "7709fd564d483935ab9c54ff6b5282660fc84e842b9b046f181516088c2dcbb9"
+    },
+    {
+      "bucket": 124,
+      "path": "shards/generations/gen-20261217T125604Z/124.jsonl",
+      "record_count": 114,
+      "byte_count": 337228,
+      "sha256": "b0ce2d68d90582d598076bc659e23f074a1adbcddd6983eb9ba869427f705be4"
+    },
+    {
+      "bucket": 125,
+      "path": "shards/generations/gen-20261217T125604Z/125.jsonl",
+      "record_count": 120,
+      "byte_count": 350082,
+      "sha256": "64e4beafe5fb5b44b8231840b7cfb3f15da1ba2405e94767bd1ebc5617b0cd82"
+    },
+    {
+      "bucket": 126,
+      "path": "shards/generations/gen-20261217T125604Z/126.jsonl",
+      "record_count": 150,
+      "byte_count": 442108,
+      "sha256": "579b9eb819fa2775f96b0cb8bf095aac89d821a7b6e76e6febcb82ad374f02b2"
+    },
+    {
+      "bucket": 127,
+      "path": "shards/generations/gen-20261217T125604Z/127.jsonl",
+      "record_count": 143,
+      "byte_count": 440532,
+      "sha256": "cf1bfb78dd9c084801f0f0444d97b613bf4726546b2747587ce512d67c57aedc"
+    }
+  ]
+}
