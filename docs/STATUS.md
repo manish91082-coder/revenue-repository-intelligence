@@ -1,10 +1,58 @@
 # Current Project Status
 
 **As of:** 2026-12-17  
-**Checkpoint:** `GRRI-PHASE-2-002`  
-**Overall:** DISCOVERY OPERATIONAL ON CLASSIFIER V2.2; ECOSYSTEM REGISTER HAS 17 RECORDS; REPOSITORY STATIC AUDITS IN PROGRESS
+**Checkpoint:** `GRRI-PHASE-2-004`  
+**Overall:** DISCOVERY OPERATIONAL ON CLASSIFIER V2.3; RUN #34 VERIFIED; 28-RECORD INTEGRATION REGISTER; STATIC AUDITS IN PROGRESS; CATALOGUE SHARDING REQUIRED
 
-## Latest verified execution — Run #33
+## Current verified execution — Run #34
+
+| Item | Verified result |
+|---|---|
+| Workflow | [Run #34 — 50046660376](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50046660376) |
+| Conclusion | **SUCCESS** |
+| Scanner head SHA | `54948aa46f5e90acf50d1a01ecb03848359a66fd` |
+| Generated-data commit | [`bcd08129dc0d944895b3a62ad867be4a0c14799e`](https://github.com/manish91082-coder/revenue-repository-intelligence/commit/bcd08129dc0d944895b3a62ad867be4a0c14799e) |
+| Artifact | `revenue-repository-catalog-34`, ID `17113375543` |
+| Artifact SHA-256 | `e105a005a99330496d31bb06ef89c1ab92e14c75d9b94a9d7a1ec8158783e9e3` |
+| Artifact size | 12,732,152 bytes |
+| Workflow completed | 2026-12-17T12:06:58Z |
+| Classifier | `2.3-workflow-template-collection-gated` |
+| GRRI regression suite | **51 / 51 passed** |
+| Discovery | 33 query families / 132 search passes |
+| Search results | 8,806 |
+| Unique repositories observed | 4,696 |
+| README analyses | 1,500 |
+| Search errors | 0 |
+
+### Run #34 catalogue snapshot
+
+| Metric | Count |
+|---|---:|
+| Catalogue records | **16,913** |
+| README-verified relevance candidates | **1,484** |
+| Metadata-qualified leads awaiting README | 3,854 |
+| Raw-byte README SHA-256 verified | 5,783 |
+| README hash backlog | 10,951 |
+| README unavailable | 179 |
+| Current-v2.3 classifier README records | 1,498 |
+| Classification-version refresh backlog | 4,285 |
+| Combined README/type/classification queue | 15,236 |
+| Unknown repository types | 28 |
+| Above-threshold unknown records held for review | 3 |
+| Third-party API profile types | 17 |
+| Workflow-template collection types | 1 |
+| Independently verified actual revenue | **0** |
+| Independently verified net profit | **0** |
+
+README accounting: **5,783 verified + 10,951 pending + 179 unavailable = 16,913**.
+
+The 1,484 records are README/classifier-qualified discovery leads only. They have not automatically passed source, license, dependency, security, runtime, commercial or production gates. The 51 tests validate GRRI's own scanner/classifier; candidate repository test suites executed remain **0**.
+
+### Catalogue scale warning and next engineering gate
+
+Run #34 succeeded, but its publish logs warn that `data/catalog/repositories.jsonl` is **50.92 MB**, above the recommended 50 MB file size. A deterministic 128-shard JSONL catalogue with checksummed manifest, migration fallback, atomic publish and record-equivalence tests is now required before materially larger growth. Design: [Catalogue Scale and Sharding Plan](CATALOGUE_SCALE_AND_SHARDING_PLAN.md). Sharding is **not implemented yet**.
+
+## Historical execution — Run #33 (superseded by Run #34)
 
 | Item | Verified result |
 |---|---|
@@ -25,7 +73,7 @@
 | README analyses in run | 1,500 |
 | Search errors | 0 |
 
-## Catalogue snapshot — Run #33
+## Historical catalogue snapshot — Run #33
 
 | Metric | Count |
 |---|---:|
