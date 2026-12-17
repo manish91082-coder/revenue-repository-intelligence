@@ -19,8 +19,8 @@
 - [x] Fail closed for unknown/excluded repository types.
 - [x] Reconcile owner/name reuse while preserving historical IDs.
 - [x] Publish run #24 successfully with 11,136 records.
-- [ ] Validate overview-scoped relevance classifier and hard REVIEW_REQUIRED exclusion in run #25.
-- [ ] Confirm versioned refresh reduces false positive/saturated scores.
+- [ ] Validate overview-scoped relevance classifier and hard REVIEW_REQUIRED exclusion in run #26.
+- [ ] Confirm versioned refresh reduces false positive/saturated scores in run #26.
 - [ ] Verify targeted repository README SHA-256 completion.
 
 ## Phase 2 — Evidence-led catalogue quality

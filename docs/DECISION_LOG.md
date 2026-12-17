@@ -154,3 +154,12 @@
 - Added regression rules for official plugin catalogues, new-grad/remote-job collections, full-README table noise and candidate-only queue priority.
 - Added classification version `2.0-overview-scoped`; all previously hashed and classified README records are queued for recalculation. This is distinct from raw README hash backlog.
 - Run #25 is the acceptance gate. Do not claim the score-quality fix complete until the refreshed artifact is audited.
+
+
+## 2026-12-17 — GRRI-PHASE-1-005.1 — source completeness failure and repair
+
+- Run #25 failed before network discovery. Tests found that the committed scanner still contained the previous `is_rankable_candidate` and `classify_text`, while README analysis and queue functions already referenced the intended overview extractor and classifier version.
+- Root missing symbols: `extract_readme_signal_text` and the `CLASSIFICATION_VERSION` assignment. The plugin-catalogue filter was also not present, and the old ranking gate still admitted REVIEW_REQUIRED.
+- The failure was fail-closed: no discovery or generated catalogue refresh occurred. Run #24 remains latest successful published data.
+- Reconstruct the scanner source in smaller pieces, then inspect the committed source by SHA/branch before accepting a rerun. Add an explicit regression check for the presence and behaviour of the new implementation.
+- Run #26 is the next acceptance gate.

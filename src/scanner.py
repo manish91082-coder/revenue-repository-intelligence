@@ -36,6 +36,8 @@ STATE_PATH = STATE_DIR / "scan_state.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 NOW_ISO = NOW.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 TODAY = NOW.date().isoformat()
+CLASSIFICATION_VERSION = "2.0-overview-scoped"
+README_SIGNAL_MAX_CHARACTERS = 8000
 
 # Categories are intentionally broad. A repository can belong to multiple categories.
 CATEGORY_RULES: dict[str, dict[str, Any]] = {
@@ -150,12 +152,18 @@ REFERENCE_OR_DIRECTORY_PATTERNS = [
     r"\bworkflows? catalog\b",
     r"\bresource directory\b",
     r"\bperiodic table of code\b",
+    r"\bofficial .{0,60}plugins for (?:popular )?(?:developer tools|developers)\b",
+    r"\beach plugin is a standalone directory\b",
 ]
 OPPORTUNITY_DIRECTORY_PATTERNS = [
     r"\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:oas?|internships|interview (?:questions|problems)|job listings|job postings|online assessments)\b",
-    r"\b(?:collection|list|directory|tracker) of (?:[^.\n]{0,100}\b)?(?:internships|interview (?:questions|problems)|online assessments|job listings|job postings)\b",
+    r"\b(?:collection|list|directory|tracker|repository|repo|README) of (?:[^.\n]{0,100}\b)?(?:internships|interview (?:questions|problems)|online assessments|job listings|job postings|remote job opportunities|new[- ]grad jobs|open roles)\b",
     r"\b(?:summer|fall|spring|winter)[\s-]*20\d{2}[\s-]*internships\b",
     r"\binterview questions and problems\b",
+    r"\b(?:new[- ]grad|entry[- ]level) (?:full[- ]time )?(?:jobs|positions|roles|opportunities)\b",
+    r"\bremote job opportunities\b",
+    r"\bREADME collection of remote job opportunities\b",
+    r"\bjob repository (?:is|for) (?:sharing|listing|tracking|discovering)\b",
 ]
 SECURITY_RESEARCH_PATTERNS = [
     r"\bpoc auto collect\b",
@@ -207,36 +215,81 @@ def is_unclassified_repository_type(record: dict[str, Any]) -> bool:
 
 
 def is_rankable_candidate(record: dict[str, Any]) -> bool:
-    """Only classified software projects may enter the revenue-candidate shortlist."""
+    """Only positively classified software projects may enter the candidate shortlist."""
     if record.get("repository_type") != "SOFTWARE_OR_INFRASTRUCTURE_PROJECT":
         return False
     if record.get("repository_lifecycle_state") == "SUPERSEDED_NAME_REUSE":
         return False
-    if record.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY":
+    if record.get("revenue_relevance") in ("REFERENCE_OR_RESOURCE_DIRECTORY", "REVIEW_REQUIRED"):
         return False
     return int(record.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])
 
 
+def extract_readme_signal_text(text: str, max_characters: int = README_SIGNAL_MAX_CHARACTERS) -> str:
+    """Extract concise README overview/features, excluding long tables, code and catalog rows."""
+    output: list[str] = []
+    total = 0
+    in_fence = False
+    in_html_table = False
+    for raw_line in (text or "")[:50000].splitlines():
+        line = raw_line.strip()
+        if line.startswith("```") or line.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if re.search(r"<table\b", line, flags=re.IGNORECASE):
+            in_html_table = True
+        if in_html_table:
+            if re.search(r"</table>", line, flags=re.IGNORECASE):
+                in_html_table = False
+            continue
+        if not line:
+            if output and output[-1] != "":
+                output.append("")
+            continue
+        if line.startswith("|") or re.match(r"^[-| :]+$", line):
+            continue
+        if re.match(r"^!?\[[^]]*\]\([^)]*\)$", line):
+            continue
+        if re.match(r"^<img\b", line, flags=re.IGNORECASE):
+            continue
+        if len(line) > 1200:
+            line = line[:1200]
+        remaining = max_characters - total
+        if remaining <= 0:
+            break
+        line = line[:remaining]
+        output.append(line)
+        total += len(line) + 1
+    return "\n".join(output).strip()
 
-def classify_text(text: str) -> dict[str, Any]:
+
+def classify_text(text: str, signal_text: str | None = None) -> dict[str, Any]:
+    """Tag the full text, but calculate commercial relevance from concise core evidence only."""
     lowered = text.lower()
+    signal_lowered = (signal_text if signal_text is not None else text).lower()
     category_matches: dict[str, list[str]] = {}
+    signal_category_matches: dict[str, list[str]] = {}
     for key, rule in CATEGORY_RULES.items():
         found = match_terms(lowered, rule["terms"])
         if found:
             category_matches[key] = found
+        signal_found = match_terms(signal_lowered, rule["terms"])
+        if signal_found:
+            signal_category_matches[key] = signal_found
 
-    direct = match_terms(lowered, DIRECT_MONEY_TERMS)
-    acquisition = match_terms(lowered, ACQUISITION_TERMS)
-    trading = match_terms(lowered, TRADING_TERMS)
-    automation = match_terms(lowered, AUTOMATION_TERMS)
-    claims = match_terms(lowered, REVENUE_CLAIM_TERMS)
+    direct = match_terms(signal_lowered, DIRECT_MONEY_TERMS)
+    acquisition = match_terms(signal_lowered, ACQUISITION_TERMS)
+    trading = match_terms(signal_lowered, TRADING_TERMS)
+    automation = match_terms(signal_lowered, AUTOMATION_TERMS)
+    claims = match_terms(signal_lowered, REVENUE_CLAIM_TERMS)
 
-    # Weighted, explainable score; capped at 100. README and metadata signals are not proof of sales.
-    score = min(100, len(category_matches) * 9 + min(len(direct), 8) * 5 + min(len(acquisition), 5) * 3 + min(len(trading), 4) * 4 + min(len(automation), 5) * 2)
-    score = max(0, score)
-    if any(k in category_matches for k in ("payment_infrastructure", "saas_billing", "usage_based_billing", "affiliate_referral", "ecommerce_marketplace", "digital_products", "creator_membership", "donations_fundraising", "open_source_funding", "bounty_rewards", "freelance_services")):
-        score = min(100, score + 12)
+    # Full README tables can mention products unrelated to this repository.
+    # Only metadata + overview/features signals contribute to the relevance score.
+    score = min(95, len(signal_category_matches) * 8 + min(len(direct), 6) * 5 + min(len(acquisition), 4) * 3 + min(len(trading), 3) * 4 + min(len(automation), 4) * 2)
+    if any(k in signal_category_matches for k in ("payment_infrastructure", "saas_billing", "usage_based_billing", "affiliate_referral", "ecommerce_marketplace", "digital_products", "creator_membership", "donations_fundraising", "open_source_funding", "bounty_rewards", "freelance_services")):
+        score = min(95, score + 8)
 
     if score >= 65:
         confidence = "HIGH_RULE_SIGNAL"
@@ -247,20 +300,20 @@ def classify_text(text: str) -> dict[str, Any]:
     else:
         confidence = "INSUFFICIENT_SIGNAL"
 
-    if any(k in category_matches for k in ("payment_infrastructure", "saas_billing", "usage_based_billing", "affiliate_referral", "ecommerce_marketplace", "digital_products", "creator_membership", "donations_fundraising", "games_ad_monetization", "open_source_funding", "bounty_rewards", "freelance_services")):
+    if any(k in signal_category_matches for k in ("payment_infrastructure", "saas_billing", "usage_based_billing", "affiliate_referral", "ecommerce_marketplace", "digital_products", "creator_membership", "donations_fundraising", "games_ad_monetization", "open_source_funding", "bounty_rewards", "freelance_services")):
         relevance = "DIRECT_MONETIZATION"
     elif trading:
         relevance = "SPECULATIVE_FINANCIAL_ACTIVITY"
     elif acquisition:
         relevance = "CUSTOMER_ACQUISITION_AND_CONVERSION"
-    elif any(k in category_matches for k in ("business_automation", "ai_agents_automation", "hosting_infrastructure", "api_developer_monetization", "data_services")):
+    elif any(k in signal_category_matches for k in ("business_automation", "ai_agents_automation", "hosting_infrastructure", "api_developer_monetization", "data_services")):
         relevance = "REVENUE_ENABLING_INFRASTRUCTURE"
-    elif any(k in category_matches for k in ("content_automation", "content_monetization", "marketing_automation", "education_training")):
+    elif any(k in signal_category_matches for k in ("content_automation", "content_monetization", "marketing_automation", "education_training")):
         relevance = "AUDIENCE_OR_DEMAND_GENERATION"
     else:
         relevance = "REVIEW_REQUIRED"
 
-    if len(automation) >= 3 or ("ai_agents_automation" in category_matches and len(automation) >= 1):
+    if len(automation) >= 3 or ("ai_agents_automation" in signal_category_matches and len(automation) >= 1):
         automation_level = "HIGH_DOCUMENTED_AUTOMATION_SIGNAL"
     elif automation:
         automation_level = "SOME_AUTOMATION_SIGNAL"
@@ -291,13 +344,15 @@ def classify_text(text: str) -> dict[str, Any]:
         ("bounty_or_security_rewards", "bounty_rewards")
     ]
     for model, category in model_map:
-        if category in category_matches:
+        if category in signal_category_matches:
             business_models.append(model)
 
     return {
         "categories": sorted(category_matches),
         "category_labels": [CATEGORY_RULES[k]["label"] for k in sorted(category_matches)],
         "category_match_terms": category_matches,
+        "revenue_signal_categories": sorted(signal_category_matches),
+        "revenue_signal_terms": capability_terms[:40],
         "revenue_relevance": relevance,
         "revenue_relevance_score": score,
         "classification_confidence": confidence,

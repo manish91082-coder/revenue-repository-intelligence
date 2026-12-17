@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-005",
+  "checkpoint": "GRRI-PHASE-1-005.1",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 24,
@@ -61,6 +61,13 @@
       "artifact_id": 17075903642,
       "generated_data_commit": "15dfafb244a9ed755e51bf8f5af1d46d6a096777",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49965253506"
+    },
+    {
+      "run_number": 25,
+      "run_id": 49988215892,
+      "status": "failure_before_scan",
+      "reason": "Missing CLASSIFICATION_VERSION/helper and old candidate gate remained in executed scanner; 43 tests yielded 5 errors and 4 failures",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988215892"
     }
   ],
   "search_taxonomy": {
@@ -101,27 +108,27 @@
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-005-RUN25",
-      "action": "Validate overview-scoped classifier, REVIEW_REQUIRED exclusion, directory filters and versioned refresh in the next 33-family scan",
-      "status": "TRIGGER_EXPECTED_AFTER_CODE_COMMIT"
+      "id": "GRRI-PHASE-1-005.1-SOURCE",
+      "action": "Commit and verify complete overview-scoped scanner implementation and ranking gate",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "GRRI-PHASE-1-005.2-RUN26",
+      "action": "Validate regression tests, then execute 33-family scan and inspect artifact",
+      "status": "PENDING",
+      "depends_on": "GRRI-PHASE-1-005.1-SOURCE"
     },
     {
       "id": "GRRI-PHASE-1-006-README",
-      "action": "Continue versioned README classification refresh and raw-byte hash backlog separately; prioritize candidate-eligible leads",
+      "action": "Continue classification refresh and raw-byte README hashing as separate queues",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005-RUN25"
+      "depends_on": "GRRI-PHASE-1-005.2-RUN26"
     },
     {
       "id": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE",
-      "action": "Audit source, full license/dependencies, maintenance, security, deployment costs, buyer path, payment settlement and net unit economics",
+      "action": "Audit source, full licence/dependencies, maintenance, security, deployment costs, buyer path, settlements and unit economics",
       "status": "PENDING",
       "depends_on": "GRRI-PHASE-1-006-README"
-    },
-    {
-      "id": "GRRI-PHASE-2-001-DOWNSTREAM",
-      "action": "Prepare evidence-led Mission AI / Nexus integration shortlist; never execute discovered code",
-      "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE"
     }
   ],
   "phase_1_005": {
