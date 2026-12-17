@@ -116,3 +116,15 @@ Every repository must record immutable source revision, README and license prove
 8. Prove positive unit contribution after all variable costs and tax before scaling.
 
 **Current state:** v2.2 discovery is operational and its Run #33 artefact is published to main. Ecosystem design and static audits are active; no candidate is yet approved for production and no project revenue is independently verified.
+
+
+## GRRI-PHASE-2-003 — Audit intake / classifier v2.3
+
+- Source shortlist from Run #33 has been independently reconstructed as 1,464 entries. The 14-row curated static-audit cohort is saved in `data/ecosystem/repository_audit_intake.json`; three README-pending metadata leads (Aimeos, Paymenter, Dokan) are kept separately.
+- Human-readable plan: [AUDIT_INTAKE_QUEUE.md](AUDIT_INTAKE_QUEUE.md).
+- Repository integration register now has 28 records: 24 software/component candidates, one workflow-template asset, three third-party API-profile exclusions.
+- Recurso is P0 conditional billing candidate. Current main source has GSTR-1/GSTR-3B builder, mapper, test and API route. GSTR-3B ITC is zero without purchase-side data; GSTR-1 v1 omits CDNUR; GSTN offline-tool validation and CA review not evidenced; residency network proof not done; single-functional-currency/exponent coverage and NIC CancelIRN remain open.
+- Its CI config requires Postgres/Redis, migration up/down/up, `go test -race` and a non-skipped randomized ledger invariant test, but candidate CI was inspected rather than executed.
+- v2.3 adds `WORKFLOW_TEMPLATE_COLLECTION` for n8n JSON template portfolios and tests preserving the actual n8n platform as software. Branch: [grri/phase-2-audit-intake-v2.3](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3).
+- Run #33 v2.2 remains latest verified; v2.3 has not yet run in Actions.
+- No candidate project code, dependencies, scripts, workflows or test suites have been executed. Production integrations remain 0 and verified revenue/profit remain 0/0.
