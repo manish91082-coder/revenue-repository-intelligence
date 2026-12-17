@@ -2,8 +2,9 @@
 
 **Checkpoint:** GRRI-PHASE-2-003  
 **Source:** Run #33, classifier v2.2, 17 December 2026  
-**Curated cohort:** 14 repositories from the exact 1,464-record shortlist  
-**Separate README-pending leads:** 3  
+**Current curated software cohort:** 14 repositories from the exact Run #34 v2.3 shortlist  
+**Workflow-template asset lane:** 1 (Redsf/n8n-workflows; not deployable software)  
+**Separate README-pending leads:** 2  
 **Current catalogue:** Run #34, classifier v2.3 (17 December 2026)  
 **Frozen cohort source:** Run #33, classifier v2.2; refresh against Run #34 before promotion  
 **Candidate runtime tests:** 0  
@@ -11,7 +12,7 @@
 
 ## Exact shortlist predicate
 
-The frozen baseline shortlist was independently recomputed from Run #33's JSONL catalogue and equals **1,464**. Run #34 has since published a v2.3 catalogue with **1,484 reported README-verified relevance candidates**. Recompute the exact Run #34 admission predicate before changing this curated cohort or promoting new leads. The admission predicate requires:
+The Run #33 baseline cohort (14 rows) is retained in the machine file for history. The Run #34 catalogue artefact was downloaded and the exact predicate was recomputed record-by-record: **1,484 / 1,484** candidates. The current curated software cohort has 14 repositories: 13 continuing software candidates plus Paymenter. Redsf is separated into the template-asset lane. The admission predicate requires:
 
 1. Repository type `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
 2. Not a superseded owner/name identity.
@@ -37,12 +38,13 @@ This proves discovery evidence integrity only. It does not prove source safety, 
 | P2 | [eracle/OpenOutreach](https://github.com/eracle/OpenOutreach) | B2B lead research and outreach CLI | Paid data-provider and privacy/anti-spam/human-review hold |
 | P2 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | Self-hosted deployment platform | Internal infrastructure option, not a revenue engine |
 | P2 | [theopenlane/core](https://github.com/theopenlane/core) | B2B compliance automation | Conditional vertical-service option; broad cloud dependencies |
+| P2 | [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter) | Hosting subscriptions and service provisioning | Specialized only; not general marketplace or universal billing; validate provider webhooks, refunds, settlement and provisioning |
 | P1 | [frappe/erpnext](https://github.com/frappe/erpnext) | ERP, finance, inventory and manufacturing | Alternative ERP to Dolibarr; GPL/release review |
 | P2 | [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) | Customer support and retention | Conditional; reconcile catalogue NOASSERTION with file-level licenses |
 | P1 | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | SMB ERP, CRM, invoicing and stock | Alternative ERP to ERPNext; GPL and component review |
 | P3 | [Redsf/n8n-workflows](https://github.com/Redsf/n8n-workflows) | Importable workflow JSON templates | Asset-only; classifier v2.3 will separate it from deployable software |
 
-Full IDs, README hashes, evidence states, source-file digests, risk notes and next gates are in the [machine-readable intake](../data/ecosystem/repository_audit_intake.json).
+Full IDs, Run #34 README hashes, evidence states, source-file digests, risk notes and next gates are in the [machine-readable intake](../data/ecosystem/repository_audit_intake.json).
 
 ## Recurso: first conditional billing-core candidate
 
@@ -65,14 +67,18 @@ Current source inspection confirms the following exists:
 - An older India spec still says GSTR-3B is missing; current source/routes contradict that text, so documentation must be synchronized.
 - The project CI/test suite was inspected, not executed in this audit.
 
+## Separate workflow-template asset lane
+
+- [Redsf/n8n-workflows](https://github.com/Redsf/n8n-workflows): classified by Run #34 as `WORKFLOW_TEMPLATE_COLLECTION`, score 17, reference/resource relevance. It remains a manual-review asset, not an executable runtime or software integration. Do not count it among the 14 software audit candidates.
+
 ## Separate metadata-pending lane
 
-These are high-fit leads but are **not** members of the current verified shortlist:
+These leads are **not** members of the current verified shortlist:
 
 | Repository | Run #33 status | Next action |
 |---|---|---|
 | [aimeos/aimeos-laravel](https://github.com/aimeos/aimeos-laravel) | ID 31541210; score 36; README not attempted | Fetch/hash README; pin dev-master dependencies; compare with Saleor |
-| [Paymenter/Paymenter](https://github.com/Paymenter/Paymenter) | ID 547094968; score 45; README not attempted | Fetch/hash README; audit provisioning, refunds and settlement; hosting billing only |
+
 | [getdokan/dokan](https://github.com/getdokan/dokan) | ID 80500715; score 44; README not attempted | Fetch/hash README; inspect full GPL scope and WooCommerce compatibility |
 
 ## Architecture choice rules
