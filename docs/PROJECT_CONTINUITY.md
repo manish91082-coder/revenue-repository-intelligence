@@ -222,7 +222,7 @@ The canonical integration register now has **30 records**: 26 software/component
 - Architecture: immutable generations under `data/catalog/shards/generations/gen-<scan-id>/`, 128 deterministic repository-ID buckets, checksummed `CATALOG_MANIFEST.json`, generation-specific gzip export, legacy fallback only without manifest, fail-closed corruption handling, current + previous generation retention.
 - Local storage suite: **11/11 passed**. Full Run #34 artifact migration: **16,913/16,913 records preserved**, 1,484 exact shortlist members preserved, 5,783 README hashes, 10,951 pending, 179 unavailable, all repository-type counts and verification fields unchanged.
 - Dedicated PR workflow added: `.github/workflows/catalogue-storage-ci.yml`. It runs compile + all unit tests only and does not start the repository discovery scanner on pull requests.
-- **Not yet merged or hosted:** current `main` and its live catalogue remain unchanged; wait for the PR CI gate and first hosted sharded run before marking migration complete.
+- Historical staging note superseded: PR #8 merged, and hosted Runs #35 and #36 verified the sharded catalogue.
 
 
 ## Sharded storage deployment checkpoint — verified 17 December 2026
@@ -230,7 +230,7 @@ The canonical integration register now has **30 records**: 26 software/component
 - PR #8 merged to main; PR CI Run #3 and main CI Run #4 each passed 62/62 tests and Python compile checks.
 - Hosted Run #35 and its Actions artifact, all 128 shards, aggregate checksum, gzip export, README accounting, unique IDs and main Git tree were independently verified.
 - All 16,913 Run #34 identities were preserved; 891 new IDs added; none removed. The monolithic JSONL was removed only after successful sharded publication.
-- Run #36 remains required to provide the second consecutive hosted sharded success. See [Run #35 migration audit](RUN35_SHARDED_MIGRATION_AUDIT.md).
+- Run #36 provided the second consecutive hosted sharded success; storage stability gate is satisfied. See [Run #35 migration audit](RUN35_SHARDED_MIGRATION_AUDIT.md).
 
 ## Recurso P0 expanded audit — Phase 2B-004
 
@@ -240,3 +240,16 @@ The canonical integration register now has **30 records**: 26 software/component
 - P2 holds: webhook atomic claim/replay, IRN cancellation clock source, GSTN Offline Tool/CA validation, deployment-level residency egress proof.
 - Updated positive evidence: currency exponent helper exists for zero/two/three decimals; self-hosted mode has targeted egress unit tests; tenant-bound webhook checks exist; CI configuration includes a PostgreSQL/Redis migration cycle and race-enabled tests.
 - Candidate source/tests remain unexecuted; no live provider keys, GSTN/IRP credentials or payments were used. Verified revenue and profit remain 0/0.
+
+
+## Run #36 — second hosted sharded generation verified
+
+- Workflow [50074550088](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50074550088) SUCCESS; scan ID `20261217T142156Z`; generated-data commit `cfe819083aa9e2e9e7a650cdf972a7f1b515e57a`.
+- 18,844 catalogue records; 128 shards; all 18,844 immutable IDs; zero fallback; aggregate digest `88c4dfb71e44559fbb8c54cce324c28ea004e15bef80a39e4b0e2e9b92078654`.
+- Artifact ZIP digest `767691d93a9b8a09ae6841bf9f54dfd01a6f6481fa2ec8c8190a96853d4796a7`; gzip export digest `fc8a677463e969bc3c272841eca4314f526ede3afa4fcb6f2dc2ac43fecdc9d1`; record equivalence passed; Run #35 generation retained; monolith absent.
+- PR #9 merged; PR and main CI passed 65/65 tests, including 14 storage tests.
+- Two consecutive hosted sharded scans are complete. The stability gate is satisfied. Full evidence: [RUN36_SHARDED_SCAN_AUDIT.md](RUN36_SHARDED_SCAN_AUDIT.md).
+
+## Aimeos dependency pin status
+
+Ten direct and one transitive mutable Aimeos dependencies are inventoried in [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md). Aimeos is a Composer library; downstream deployed application must commit its own lockfile. Stable-tag provenance, consuming-app lock, SBOM and locked CI remain open.
