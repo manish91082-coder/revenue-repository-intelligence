@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Canonical record store: `data/catalog/repositories.jsonl` (one JSON object per line). CSV export mirrors the principal fields.
+Canonical record store: `data/catalog/CATALOG_MANIFEST.json` plus the immutable generation of deterministic JSONL shards under `data/catalog/shards/generations/`. The manifest records per-shard byte counts and SHA-256 digests, total/unique identity counts, partition algorithm and a deterministic gzip export. `data/catalog/repositories.csv` mirrors the principal fields. The old `repositories.jsonl` is read only as a one-time migration fallback when no manifest exists; a corrupt manifest fails closed.
 
 | Field | Type | Meaning |
 |---|---|---|
