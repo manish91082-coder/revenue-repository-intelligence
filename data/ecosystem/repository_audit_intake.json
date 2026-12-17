@@ -61,7 +61,7 @@
       "evidence": "SELF_REPORTED_REVENUE_CLAIM",
       "readme_sha256": "ba667211ad9d870b0ca264ed0fcee6344d560244f88e9be247d36d9e3e0d8ac6",
       "role": "India-first SaaS billing, usage metering and ledger",
-      "decision": "CONDITIONAL_FIRST_BILLING_CORE",
+      "decision": "P0_CONDITIONAL_FIRST_BILLING_CORE_HOLD_FOR_P1_GST_NIC_AND_LEDGER_GATES",
       "revenue": [
         "billing migration/setup",
         "usage and subscription billing implementation",
@@ -85,14 +85,16 @@
         "https://github.com/recurso-dev/recurso/blob/main/docs/india-data-residency.md"
       ],
       "risks": [
-        "GSTR-3B ITC values zero without purchase-side source data",
-        "GSTR-1 CDNUR unregistered credit notes omitted in v1",
-        "GSTN Returns Offline Tool validation and CA sign-off not verified",
-        "self-host egress unit tests exist but no network-level proof",
-        "single functional currency and exponent gaps need review",
-        "NIC CancelIRN is documented partial/soft no-op"
+        "GSTR-1/GSTR-3B export lacks an explicit INR-only guard while mapper converts minor units by /100",
+        "GSTR-1 CDNUR unregistered credit notes are explicitly omitted",
+        "GSTR-3B ITC remains zero without purchase-side records",
+        "NIC CancelIRN is a no-op but the service persists local CANCELLED status",
+        "Single-functional-currency ledger policy is documented but not enforced on posting",
+        "Webhook check-then-mark allows concurrent duplicate side-effect race",
+        "GSTN Returns Offline Tool/schema validation and CA sign-off not evidenced",
+        "Self-host egress network test not performed"
       ],
-      "next_gate": "CA_GSTN_SCHEMA_EGRESS_CURRENCY_AND_SECURITY_AUDIT"
+      "next_gate": "CLOSE_GST_INR_CDNUR_ITC_NIC_CANCELIRN_FUNCTIONAL_CURRENCY_GATES"
     },
     {
       "id": "8162715",
@@ -1171,5 +1173,24 @@
     "api_profile_exclusions": 3,
     "current_verified_shortlist_cohort": 14,
     "note": "Integration registry includes two manually inspected India gateway extension references. They are not added to the 14-row current catalogue shortlist cohort."
+  },
+  "recurso_audit_phase_2b_004": {
+    "report": "docs/RECURSO_PHASE_2B_004_AUDIT.md",
+    "source_revision": "f3eb050ff6d811031708d1da632dd631b9ade37b",
+    "p1_findings": [
+      "RECURSO-GST-INR-RETURN-CURRENCY",
+      "RECURSO-GSTR1-CDNUR-MISSING",
+      "RECURSO-GSTR3B-ITC-PLACEHOLDER",
+      "RECURSO-NIC-CANCELIRN-NOOP",
+      "RECURSO-LEDGER-FUNCTIONAL-CURRENCY-UNENFORCED"
+    ],
+    "p2_findings": [
+      "RECURSO-WEBHOOK-ATOMIC-DEDUPE",
+      "RECURSO-EINVOICE-CANCEL-TIME-BASE",
+      "RECURSO-GST-OFFLINE-CA-VALIDATION",
+      "RECURSO-SELFHOST-EGRESS-PROOF"
+    ],
+    "superseded_currency_exponent_gap": true,
+    "candidate_runtime_tests_executed": 0
   }
 }
