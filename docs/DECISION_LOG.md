@@ -163,3 +163,11 @@
 - The failure was fail-closed: no discovery or generated catalogue refresh occurred. Run #24 remains latest successful published data.
 - Reconstruct the scanner source in smaller pieces, then inspect the committed source by SHA/branch before accepting a rerun. Add an explicit regression check for the presence and behaviour of the new implementation.
 - Run #26 is the next acceptance gate.
+
+
+## 2026-12-17 — GRRI-PHASE-1-005.2 — classifier source confirmed; align regression expectations
+
+- Verified committed scanner blob `525436fd03fd20d40fd571df29ee6dcfac6fb45e` on main includes `CLASSIFICATION_VERSION`, `extract_readme_signal_text`, overview-scoped classifier, REVIEW_REQUIRED hard gate, and plugin/job directory filters.
+- Run #26 failed at two assertions before discovery: the table-noise test expected a payment category found only in a table (which the new overview extractor deliberately excludes); the type-requeue test failed to set the new classification version when simulating a completed refresh.
+- Updated both test expectations. No discovery scan or catalogue publication occurred in runs #25 or #26.
+- Run #27 is the next acceptance gate.

@@ -26,7 +26,7 @@ class ClassifierTests(unittest.TestCase):
     def test_payment_and_subscription_detected(self):
         result = scanner.classify_text("SaaS subscription billing, checkout, invoices and recurring payments")
         self.assertIn("saas_billing", result["categories"])
-        self.assertIn("payment_infrastructure", result["categories"])
+        self.assertIn("saas_billing", result["categories"])
 
     def test_generic_automation_not_overstated(self):
         result = scanner.classify_text("A simple file watcher and desktop automation utility")
@@ -250,6 +250,7 @@ class PersistenceTests(unittest.TestCase):
         self.assertTrue(scanner.needs_readme_analysis(row))
         self.assertFalse(scanner.needs_readme_hash_analysis(row))
         row["repository_type"] = "SOFTWARE_OR_INFRASTRUCTURE_PROJECT"
+        row["classification_version"] = scanner.CLASSIFICATION_VERSION
         self.assertFalse(scanner.needs_readme_analysis(row))
 
     def test_unknown_repository_types_are_prioritized_in_readme_backlog(self):

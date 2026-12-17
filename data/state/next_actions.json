@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-005.1",
+  "checkpoint": "GRRI-PHASE-1-005.2",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 24,
@@ -68,6 +68,13 @@
       "status": "failure_before_scan",
       "reason": "Missing CLASSIFICATION_VERSION/helper and old candidate gate remained in executed scanner; 43 tests yielded 5 errors and 4 failures",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988215892"
+    },
+    {
+      "run_number": 26,
+      "run_id": 49988716272,
+      "status": "failure_before_scan",
+      "reason": "Two stale tests: table-only payment category expected to survive; classifier version marker omitted in requeue fixture",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988716272"
     }
   ],
   "search_taxonomy": {
@@ -108,21 +115,15 @@
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-005.1-SOURCE",
-      "action": "Commit and verify complete overview-scoped scanner implementation and ranking gate",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "id": "GRRI-PHASE-1-005.2-RUN26",
-      "action": "Validate regression tests, then execute 33-family scan and inspect artifact",
-      "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005.1-SOURCE"
+      "id": "GRRI-PHASE-1-005.2-RUN27",
+      "action": "Validate aligned tests; then execute 33-family scan and inspect artifact",
+      "status": "AWAITING_CODE_COMMIT"
     },
     {
       "id": "GRRI-PHASE-1-006-README",
       "action": "Continue classification refresh and raw-byte README hashing as separate queues",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005.2-RUN26"
+      "depends_on": "GRRI-PHASE-1-005.2-RUN27"
     },
     {
       "id": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE",
