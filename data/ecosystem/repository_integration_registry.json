@@ -628,6 +628,97 @@
       },
       "next_gate": "CURRENT_SDK_RELEASE_API_TERMS_AND_SANDBOX_AUDIT",
       "integration_priority": 12
+    },
+    {
+      "full_name": "apache/superset",
+      "role": "READ_ONLY_BUSINESS_INTELLIGENCE_AND_ANALYTICS",
+      "decision": "CONDITIONAL_ANALYTICS_LAYER_CANDIDATE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "Paid management dashboard and KPI implementation projects",
+        "Recurring analytics/reporting operations support",
+        "Data modelling and reporting services for SMEs after consent and data governance review"
+      ],
+      "proposed_connections": [
+        "Revenue ledger -> read-only curated analytics schema or warehouse",
+        "ERP -> read-only finance, inventory and sales reporting",
+        "CRM/commerce -> funnel, customer and order metrics",
+        "No BI dashboard write-back into accounting, payment or order source-of-truth tables"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/apache/superset/blob/master/README.md",
+        "readme_blob_sha": "bf39ea8269505e7c64a9cb831ff64fb1638cade9",
+        "license_url": "https://github.com/apache/superset/blob/master/LICENSE.txt",
+        "license_blob_sha": "56313ab5a54a163e7d46224cb5470a814c3a2436",
+        "pyproject_url": "https://github.com/apache/superset/blob/master/pyproject.toml",
+        "pyproject_blob_sha": "25b689b7cfc206fbdf5e1f91660718ad120f0ce7",
+        "pinned_requirements_url": "https://github.com/apache/superset/blob/master/requirements/base.txt",
+        "pinned_requirements_blob_sha": "87d08130b3c62618d74d0fd1192ad182fcc14fa6",
+        "unittest_workflow_url": "https://github.com/apache/superset/blob/master/.github/workflows/superset-python-unittest.yml",
+        "unittest_workflow_blob_sha": "7f72f3d7ffc1fca381d6a51b71dfbbf5c9b60bd4",
+        "license_declared": "Apache-2.0",
+        "runtime_observed": "Python >=3.11; root pyproject plus uv-compiled pinned requirements/base.txt. Python unit-test workflow says full suite takes about 42 minutes on two-worker runners."
+      },
+      "risks": [
+        "Large Python BI application with a broad data-connector/dependency surface; complete SBOM and connector license review required",
+        "Full unit-test CI is resource-intensive; not suitable as an MVP prerequisite unless paid reporting demand exists",
+        "Database permissions must be read-only and filtered to tenant-safe curated views; dashboards must never write to financial records",
+        "Embedded analytics, third-party database drivers and plugins may introduce separate dependencies/licenses",
+        "No application build or tests run in this audit"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE.txt, pyproject.toml, pinned requirements and CI unit-test workflow inspected",
+        "test_suite": "Python unit test workflow exists; it reports ~42-minute full suite on two-worker runners; not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "READ_ONLY_DATA_MODEL_TENANT_SECURITY_AND_COST_REVIEW",
+      "integration_priority": 13
+    },
+    {
+      "full_name": "knadh/listmonk",
+      "role": "EMAIL_NEWSLETTER_ACQUISITION_AND_RETENTION",
+      "decision": "CONDITIONAL_EMAIL_MARKETING_CANDIDATE",
+      "status": "LICENSE_AND_COMPLIANCE_REVIEW_REQUIRED",
+      "revenue_pathways": [
+        "Email marketing setup and campaign operations for opted-in businesses",
+        "Recurring newsletter and customer-retention operations service",
+        "Lead nurture and repeat-purchase campaigns, only with documented consent and lawful sending basis"
+      ],
+      "proposed_connections": [
+        "CRM -> consented contact segments and suppression state",
+        "Offer/catalogue -> approved campaign content and campaign attribution codes",
+        "Listmonk -> newsletter, campaign, unsubscribe, bounce and click activity",
+        "Workflow orchestrator -> lifecycle automations with opt-in, frequency caps and approval",
+        "Revenue ledger/analytics -> attributed paid orders, not opens/clicks as revenue"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/knadh/listmonk/blob/master/README.md",
+        "readme_blob_sha": "0be3f3ef7ede5c229b6c1668e2c6639394335265",
+        "license_url": "https://github.com/knadh/listmonk/blob/master/LICENSE",
+        "license_blob_sha": "dbbe3558157f5861bff35dcb37b328b679b0ccfd",
+        "go_mod_url": "https://github.com/knadh/listmonk/blob/master/go.mod",
+        "go_mod_blob_sha": "0dd1ac94fcb26ca2182f03646855c484080c03d4",
+        "go_sum_url": "https://github.com/knadh/listmonk/blob/master/go.sum",
+        "go_sum_blob_sha": "5d7f9db8221f8ad17bbb58f3c409b0113236ea54",
+        "license_declared": "AGPL-3.0; network interaction with a modified version can create source-offer obligations under AGPLv3",
+        "runtime_observed": "Go 1.27.3; standalone self-hosted newsletter/list manager using PostgreSQL. go.mod pins direct and indirect versions; go.sum present. Go test files found by code search."
+      },
+      "risks": [
+        "AGPLv3 network copyleft means any modified hosted version needs a compliance/source-offer review",
+        "Requires PostgreSQL, SMTP/transactional email provider and strict sending reputation controls",
+        "Consent, unsubscribe, suppression, bounce/complaint handling, sender identity, SPF/DKIM/DMARC, data retention and applicable privacy/marketing rules must be validated",
+        "Email opens and clicks are marketing engagement signals, not collected revenue; sales attribution must tie back to paid settled orders",
+        "No Go tests or application code run; workflow/test depth not fully audited"
+      ],
+      "test_evidence": {
+        "static": "README, AGPL license, go.mod, go.sum and sampled Go test files inspected",
+        "test_suite": "Go test source files observed; complete workflow and test coverage inventory not completed; not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "AGPL_COMPLIANCE_CONSENT_DELIVERABILITY_AND_TEST_AUDIT",
+      "integration_priority": 14
     }
   ],
   "pending_discovery_targets": [
@@ -666,6 +757,14 @@
     {
       "capability": "India payment provider eligibility and settlement evidence",
       "reason": "Cashfree and Razorpay SDKs inspected; official merchant eligibility, KYC, fees, refund/dispute cost and payout policy remain unverified."
+    },
+    {
+      "capability": "Management BI and read-only analytics",
+      "reason": "Apache Superset static audit started; defer until a read-only curated warehouse/data model and paid dashboard need are proven."
+    },
+    {
+      "capability": "Consent-based email acquisition and retention",
+      "reason": "Listmonk static audit started; AGPL compliance, sending infrastructure, deliverability and marketing consent need validation."
     }
   ],
   "audit_limits": {
@@ -717,10 +816,12 @@
       "activepieces/activepieces",
       "kestra-io/kestra",
       "cashfree/cashfree-pg-sdk-php",
-      "razorpay/razorpay-php"
+      "razorpay/razorpay-php",
+      "apache/superset",
+      "knadh/listmonk"
     ],
-    "total_registry_records": 15,
-    "product_or_operational_candidates": 12,
+    "total_registry_records": 17,
+    "product_or_operational_candidates": 14,
     "explicit_profile_exclusions": 3,
     "source_execution_performed": false,
     "runtime_test_suites_executed": 0,
