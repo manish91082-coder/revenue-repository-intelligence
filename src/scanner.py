@@ -22,6 +22,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+from catalogue_storage import load_catalogue_rows, write_catalogue
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8"))
 QUERY_CONFIG = json.loads((ROOT / "config/search_queries.json").read_text(encoding="utf-8"))
@@ -696,23 +698,17 @@ def evidence_excerpts(text: str, matched_terms: list[str], max_items: int = 8) -
 
 def read_catalog() -> dict[str, dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
-    if JSONL_PATH.exists():
-        for line in JSONL_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-                # Backfill explicit conservative verification fields for records created
-                # before the schema carried net-profit status.
-                row.setdefault("actual_revenue_verified", False)
-                row.setdefault("net_profit_verified", False)
-                key = str(row.get("repository_id") or row.get("full_name", "")).lower()
-                if key:
-                    records[key] = row
-            except json.JSONDecodeError:
-                print("[WARN] Skipping malformed existing JSONL line", file=sys.stderr)
+    # A manifest-backed catalogue is authoritative and fully integrity-checked.
+    # Only when no manifest exists do we read the one-time legacy JSONL source.
+    for row in load_catalogue_rows(CATALOG_DIR, JSONL_PATH):
+        # Backfill explicit conservative verification fields for records created
+        # before the schema carried net-profit status.
+        row.setdefault("actual_revenue_verified", False)
+        row.setdefault("net_profit_verified", False)
+        key = str(row.get("repository_id") or row.get("full_name", "")).lower()
+        if key:
+            records[key] = row
     return records
-
 
 def has_valid_readme_sha256(record: dict[str, Any]) -> bool:
     """A README is integrity-verified only when a full SHA-256 hex digest exists."""
@@ -881,9 +877,16 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     rows = sorted(records.values(), key=lambda r: (-int(r.get("revenue_relevance_score") or 0), -int(r.get("stars") or 0), r.get("full_name", "").lower()))
 
-    with JSONL_PATH.open("w", encoding="utf-8") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    storage_manifest = write_catalogue(
+        rows,
+        CATALOG_DIR,
+        run_id=stats.get("scan_id") or NOW.strftime("%Y%m%dT%H%M%SZ"),
+        classifier_version=CLASSIFICATION_VERSION,
+        created_at=NOW_ISO,
+        bucket_count=128,
+        legacy_jsonl_path=JSONL_PATH,
+    )
+
 
     with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS, extrasaction="ignore")
@@ -935,7 +938,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
                 f"updated {str(row.get('pushed_at') or 'unknown')[:10]}"
             )
         if len(cat_rows) > int(CONFIG["category_index_max_repositories"]):
-            lines.append(f"- _{len(cat_rows) - int(CONFIG['category_index_max_repositories'])} more in `repositories.csv` / `repositories.jsonl`._")
+            lines.append(f"- _{len(cat_rows) - int(CONFIG['category_index_max_repositories'])} more in `repositories.csv` / `CATALOG_MANIFEST.json` plus deterministic shards._")
         lines.append("")
     INDEX_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -979,6 +982,18 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "relevance_counts": _count_by(rows, "revenue_relevance"),
         "repository_type_counts": _count_by(rows, "repository_type"),
         "category_counts": categories_count,
+        "catalogue_storage": {
+            "layout": "deterministic-sharded-jsonl",
+            "partition_algorithm": storage_manifest["partition_algorithm"],
+            "generation_dir": storage_manifest["generation_dir"],
+            "bucket_count": storage_manifest["bucket_count"],
+            "shard_count": storage_manifest["shard_count"],
+            "total_records": storage_manifest["total_records"],
+            "unique_repository_id_count": storage_manifest["unique_repository_id_count"],
+            "fallback_identity_count": storage_manifest["fallback_identity_count"],
+            "aggregate_shards_sha256": storage_manifest["aggregate_shards_sha256"],
+            "compressed_export": storage_manifest["compressed_export"],
+        },
         "top_candidates": [
             {"full_name": r.get("full_name"), "url": r.get("url"), "score": r.get("revenue_relevance_score"), "categories": r.get("revenue_signal_categories"), "evidence_status": r.get("evidence_status"), "actual_revenue_verified": r.get("actual_revenue_verified")}
             for r in rows if is_rankable_candidate(r)
