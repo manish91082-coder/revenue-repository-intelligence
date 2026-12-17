@@ -1,12 +1,242 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "audit_date": "2026-12-17",
+  "project": "github-revenue-repository-intelligence",
   "upstream": "aimeos/aimeos-laravel",
-  "revision": "883e939684f099f646484ce5c79053aac7519e11",
-  "direct_mutable_dependencies": 10,
-  "transitive_mutable_dependencies": 1,
-  "total_mutable_dependencies": 11,
-  "packages": [
+  "release_family": "2026.10 LTS",
+  "root_version": "2026.10.2",
+  "root_tag_commit": "b64ffddd87b0dc534b335f6fc615640a5f961d60",
+  "root_composer_blob": "b8124c2b8f1f191f7d1ea0abb56dfc050c4b9dba",
+  "root_composer_license": "MIT",
+  "minimum_stability": "dev",
+  "prefer_stable": true,
+  "internal_direct_package_count": 10,
+  "internal_transitive_package_count": 1,
+  "stable_internal_tags_resolved": 11,
+  "stable_family_requirements": "Root requires all ten direct components at 2026.10.*; core requires aimeos-base 2026.10.*.",
+  "stable_release_packages": [
+    {
+      "package": "aimeos/aimeos-laravel",
+      "version": "2026.10.2",
+      "tag_commit": "b64ffddd87b0dc534b335f6fc615640a5f961d60",
+      "commit_date": "2026-10-30T12:09:32Z",
+      "composer_blob": "b8124c2b8f1f191f7d1ea0abb56dfc050c4b9dba",
+      "composer_license": "MIT",
+      "direct_root": true,
+      "role": "Laravel package root"
+    },
+    {
+      "package": "aimeos/aimeos-core",
+      "version": "2026.10.6",
+      "tag_commit": "1d42d32ac5f2100d68cd266791f5b67a30b28a0d",
+      "commit_date": "2026-12-02T11:29:47Z",
+      "composer_blob": "00a52c8fd1947102a0942b805e9a57e69d5b7ba2",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "Commerce core",
+      "license_blob": "60510244ea003568b3deedf7e45d8b37121fa963",
+      "license_header": "LGPL-3.0"
+    },
+    {
+      "package": "aimeos/ai-laravel",
+      "version": "2026.10.1",
+      "tag_commit": "a1b1db0169a792df4bfc8a79982b997b2cdc92e6",
+      "commit_date": "2026-10-05T08:41:50Z",
+      "composer_blob": "ad7c499c6e81bf364d80354c03b5b51bd672b692",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "Laravel adapter",
+      "license_blob": "fb6d90b9fb43957e7ee3ab734c5393eb96f06e24",
+      "license_header": "LGPL-3.0"
+    },
+    {
+      "package": "aimeos/ai-admin-graphql",
+      "version": "2026.10.4",
+      "tag_commit": "adf4924d415f1a8c6f961ae1c31c52c87e568021",
+      "commit_date": "2026-12-01T09:36:30Z",
+      "composer_blob": "aace9e88952404fe2d4b90b44769b125590413a2",
+      "composer_license": "LGPL-3.0",
+      "direct_root": true,
+      "role": "GraphQL administration",
+      "license_blob": "8000a6faacf471c537530805ab29523c7732e11a",
+      "license_header": "LGPL-2.1",
+      "license_mismatch": true
+    },
+    {
+      "package": "aimeos/ai-admin-jqadm",
+      "version": "2026.10.3",
+      "tag_commit": "18d95fb2adf27e5900b876d77af8a63f6d1c6db6",
+      "commit_date": "2026-12-02T13:04:13Z",
+      "composer_blob": "ec75daa275360fcf2d114be9ec76b6f4579ed152",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "JQAdm administration",
+      "license_blob": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+      "license_header": "LGPL-3.0"
+    },
+    {
+      "package": "aimeos/ai-admin-mcp",
+      "version": "2026.10.2",
+      "tag_commit": "e44730b09837a3e13afb7d674aec1013440ead5f",
+      "commit_date": "2026-12-01T09:35:59Z",
+      "composer_blob": "e6af9d0eace36991dab27b4f341dd8d9c2c87a22",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "MCP administration",
+      "license_blob": "b885a535c6e8726d4ccc275bd1c36bfaad726a1e",
+      "license_header": "LGPL-2.1",
+      "license_mismatch": true
+    },
+    {
+      "package": "aimeos/ai-client-html",
+      "version": "2026.10.3",
+      "tag_commit": "3e0e67384613fb2d88fabba3f153af1400a439e7",
+      "commit_date": "2026-11-30T17:00:53Z",
+      "composer_blob": "2c02c2298c33f64d60a4b9eb572b7f4a9e6cb657",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "HTML storefront client",
+      "license_blob": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+      "license_header": "LGPL-3.0"
+    },
+    {
+      "package": "aimeos/ai-client-jsonapi",
+      "version": "2026.10.2",
+      "tag_commit": "2a7b90b5ade36dceb2770760464932e5c5444dd1",
+      "commit_date": "2026-11-19T16:23:18Z",
+      "composer_blob": "75e74bd5dea7bae265cd3622f9a834847e3fe47d",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "JSON:API client"
+    },
+    {
+      "package": "aimeos/ai-cms-grapesjs",
+      "version": "2026.10.3",
+      "tag_commit": "41c540f888f79c7ec9b25340d1cec06d4effbdab",
+      "commit_date": "2026-12-02T13:04:13Z",
+      "composer_blob": "c334747660e14bc9fbfdb4c2efa089b1b9931b8f",
+      "composer_license": "LGPL-3.0",
+      "direct_root": true,
+      "role": "GrapesJS CMS editor",
+      "license_blob": "8000a6faacf471c537530805ab29523c7732e11a",
+      "license_header": "LGPL-2.1",
+      "license_mismatch": true
+    },
+    {
+      "package": "aimeos/ai-controller-jobs",
+      "version": "2026.10.3",
+      "tag_commit": "3f25f30990156dae68daa5d7021157fde1a44b0c",
+      "commit_date": "2026-12-02T13:04:13Z",
+      "composer_blob": "a16f7476b99b12ffc48461386907365c1489f301",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "Background job controller"
+    },
+    {
+      "package": "aimeos/ai-controller-frontend",
+      "version": "2026.10.2",
+      "tag_commit": "323c614ebadd81a2b4f6a90264a12be852eaff4e",
+      "commit_date": "2026-11-30T17:52:58Z",
+      "composer_blob": "e092c44872bf39014723b357dc55837777f1bd1c",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": true,
+      "role": "Frontend controller"
+    },
+    {
+      "package": "aimeos/aimeos-base",
+      "version": "2026.10.2",
+      "tag_commit": "cda94bc2156516f8186c1d6079118e00b307dccf",
+      "commit_date": "2026-10-08T08:30:42Z",
+      "composer_blob": "380a545b29632cd224ff6ada03e2ba4b804e89a0",
+      "composer_license": "LGPL-3.0-or-later",
+      "direct_root": false,
+      "role": "Transitive base library via aimeos-core",
+      "license_blob": "60510244ea003568b3deedf7e45d8b37121fa963",
+      "license_header": "LGPL-3.0"
+    }
+  ],
+  "additional_semver_internal_ranges": [
+    {
+      "package": "aimeos/sanitizer",
+      "constraint": "~0.4"
+    },
+    {
+      "package": "aimeos/upscheme",
+      "constraint": "~1.0"
+    },
+    {
+      "package": "aimeos/macro",
+      "constraint": "~1.0"
+    },
+    {
+      "package": "aimeos/map",
+      "constraint": "~4.0"
+    },
+    {
+      "package": "aimeos/prisma",
+      "constraint": "~0.7"
+    }
+  ],
+  "development_branch_snapshot": {
+    "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
+    "direct_dev_master_dependencies": 10,
+    "transitive_dev_master_dependencies": 1,
+    "interpretation": "Development branch observations only. They do not describe the selected stable 2026.10 package family and should not be the deployment pin strategy."
+  },
+  "lockfile_semantics": "Aimeos is a Composer library. Its own lockfile does not constrain downstream consumers. Deployed Laravel composition root must own the authoritative composer.lock.",
+  "root_resolution_constraints": [
+    "Root minimum-stability=dev and prefer-stable=true must be reviewed in the consuming app.",
+    "All 2026.10.* packages must be resolved together with external dependencies and the chosen Laravel/PHP runtime.",
+    "Laravel 13 uses Symfony Mailer ^7.4||^8; ai-laravel 2026.10.1 accepts ^6||^7, yielding an intersection at ^7.4; still require a real solver check."
+  ],
+  "security_review": {
+    "core_release": "2026.10.6",
+    "advisories_found_in_packagist": true,
+    "version_specific_assessment": "Reviewed Core advisory affected ranges with upper bounds before 2026.10.6 exclude the selected core version; HTML client advisories reviewed are for older release lines and exclude 2026.10.3. This is not a substitute for composer audit against the complete consuming-app lock.",
+    "composer_audit_executed": false
+  },
+  "licensing": {
+    "root": "MIT",
+    "component_default": "LGPL family",
+    "discrepancies": [
+      {
+        "package": "aimeos/ai-admin-graphql",
+        "version": "2026.10.4",
+        "composer_spdx": "LGPL-3.0",
+        "license_header": "LGPL-2.1"
+      },
+      {
+        "package": "aimeos/ai-cms-grapesjs",
+        "version": "2026.10.3",
+        "composer_spdx": "LGPL-3.0",
+        "license_header": "LGPL-2.1"
+      },
+      {
+        "package": "aimeos/ai-admin-mcp",
+        "version": "2026.10.2",
+        "composer_spdx": "LGPL-3.0-or-later",
+        "license_header": "LGPL-2.1"
+      }
+    ],
+    "disposition": "P1 legal/maintainer clarification required before production distribution"
+  },
+  "provenance": {
+    "tag_names_resolved_to_commit_shas": true,
+    "cryptographic_tag_signature_verification": false,
+    "source_tag_commit_dates_recorded": true
+  },
+  "consuming_application_gate": {
+    "composition_root_created": false,
+    "composer_lock_generated": false,
+    "sbom_generated": false,
+    "locked_install_tested": false,
+    "composer_validate_executed": false,
+    "composer_audit_executed": false,
+    "runtime_tests_executed": false,
+    "dependencies_installed": false,
+    "production_approval": false
+  },
+  "previous_master_snapshot": [
     {
       "package_name": "aimeos/aimeos-core",
       "master_commit": "6a8429c05258208a41f1190e5e7b32ef325a6647",
@@ -85,31 +315,5 @@
       "requirement": "dev-master"
     }
   ],
-  "additional_semver_ranges": [
-    {
-      "aimeos/sanitizer": "~0.4"
-    },
-    {
-      "aimeos/upscheme": "~1.0"
-    },
-    {
-      "aimeos/macro": "~1.0"
-    },
-    {
-      "aimeos/map": "~4.0"
-    },
-    {
-      "aimeos/prisma": "~0.7"
-    }
-  ],
-  "lockfile_semantics": "Aimeos is a Composer library; a library lockfile does not constrain consuming apps. Deployed Laravel composition root must own authoritative composer.lock.",
-  "composer_inline_reference_warning": "dev-master#SHA is root-only; solver metadata is read from current branch and source/dist has limitations. Temporary audit use only.",
-  "tag_provenance": "stable tags and signatures not yet verified",
-  "execution_boundary": {
-    "dependencies_installed": false,
-    "code_executed": false,
-    "root_lock_created": false,
-    "sbom_created": false,
-    "production_approved": false
-  }
+  "next_gate": "Resolve a dedicated consuming Laravel application at root family 2026.10.*, reconcile 3 licence mismatches, run Composer audit/platform checks, generate SBOM and prove clean locked install."
 }
