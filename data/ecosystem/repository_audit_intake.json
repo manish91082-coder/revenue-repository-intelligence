@@ -602,15 +602,15 @@
     "workflow_run_id": 50057862732,
     "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732",
     "classifier": "2.3-workflow-template-collection-gated",
-    "catalogue_records": 17804,
+    "catalogue_records": 18844,
     "reported_readme_verified_relevance_candidates": 2754,
     "independently_recomputed_shortlist": 2754,
     "metadata_leads_waiting_readme": 2381,
-    "readme_hash_verified": 5819,
-    "readme_hash_pending": 11792,
-    "readme_unavailable": 193,
+    "readme_hash_verified": 6285,
+    "readme_hash_pending": 12283,
+    "readme_unavailable": 276,
     "current_classifier_readmes": 2942,
-    "classification_refresh_backlog": 2877,
+    "classification_refresh_backlog": 2009,
     "readme_analysis_queue": 14669,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0,
@@ -621,7 +621,14 @@
     "manifest_generation": "gen-20261217T125604Z",
     "shard_count": 128,
     "aggregate_shards_sha256": "eac220427d434da2017469355060a7c41099bdceae23bf63b35826d69ece7bfa",
-    "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926"
+    "compressed_export_sha256": "c46ac02c160e08572a7c639f0dc413a21cc053ead40dc989b4c59498bed8a926",
+    "run_number": 36,
+    "run_id": 50074550088,
+    "scan_id": "20261217T142156Z",
+    "revenue_relevant_records": 3958,
+    "metadata_leads_pending_readme": 1038,
+    "sharded_storage_generation": "gen-20261217T142156Z",
+    "aggregate_sha256": "88c4dfb71e44559fbb8c54cce324c28ea004e15bef80a39e4b0e2e9b92078654"
   },
   "intake_reconciliation": {
     "historical_run33_cohort_preserved": true,
@@ -649,7 +656,12 @@
       "aimeos/aimeos-laravel"
     ],
     "dokan_decision": "ALTERNATIVE_WATCH_ONLY_NOT_COSELECTED",
-    "commerce_delta_audit_report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md"
+    "commerce_delta_audit_report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md",
+    "aimeos_pin_manifest": "data/ecosystem/aimeos_dependency_pins.json",
+    "aimeos_pin_plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
+    "aimeos_direct_mutable_refs": 10,
+    "aimeos_transitive_mutable_refs": 1,
+    "lockfile_target": "consuming Laravel application root"
   },
   "historical_source_run33": {
     "run": 33,
@@ -1205,7 +1217,7 @@
     "candidate_runtime_tests_executed": 0
   },
   "latest_catalogue_observation": {
-    "run": 35,
+    "run": 36,
     "added_repository_ids_since_run34": 891,
     "run34_repository_ids_preserved": 16913,
     "run34_repository_ids_lost": 0,
@@ -1259,6 +1271,17 @@
         "comparator": true
       },
       "active_audit_cohort_count": 15
-    }
+    },
+    "run_id": 50074550088,
+    "scan_id": "20261217T142156Z",
+    "catalogue_records": 18844,
+    "readme_hash_verified": 6285,
+    "readme_hash_backlog": 12283,
+    "readme_unavailable": 276,
+    "classification_refresh_backlog": 2009,
+    "metadata_candidate_leads_pending_readme": 1038,
+    "sharded_storage_verified": true,
+    "sharded_generation": "gen-20261217T142156Z",
+    "active_audit_cohort_count": 15
   }
 }
