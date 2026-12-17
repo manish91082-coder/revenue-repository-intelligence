@@ -120,3 +120,16 @@ These are catalogue classification counts, not deployable products or evidence o
 8. Require positive contribution after delivery, gateway, infrastructure/API, support, customer acquisition, refunds and tax costs before scaling.
 
 **Current truth:** discovery is operational on v2.2; integration design and repository static audits are active; production integrations and independently verified revenue remain zero.
+
+
+## Phase 2B-003 — Prioritized audit intake and classifier v2.3
+
+- Exact Run #33 v2.2 shortlist independently reproduced: **1,464**.
+- Curated static-audit intake: **14 repositories**; three metadata-qualified leads are held separately pending README/hash verification.
+- Human queue: [`docs/AUDIT_INTAKE_QUEUE.md`](AUDIT_INTAKE_QUEUE.md).
+- Machine queue: [`data/ecosystem/repository_audit_intake.json`](../data/ecosystem/repository_audit_intake.json).
+- Integration registry expanded to **28 rows**: 24 software/component candidates, 1 template-only asset, 3 third-party API-profile exclusions.
+- Recurso is P0 conditional billing core. GSTR-1/GSTR-3B source builders, government JSON mappers, authenticated routes and a PostgreSQL ledger invariant CI harness were inspected. ITC, CDNUR, GSTN/CA sign-off, external egress proof, currency and NIC CancelIRN remain open.
+- Scanner target v2.3: `2.3-workflow-template-collection-gated`. Two tests separate Redsf's workflow-template portfolio from actual n8n runtime.
+- v2.3 is staged on [`grri/phase-2-audit-intake-v2.3`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3); Run #33 v2.2 remains latest verified until a new Actions run succeeds.
+- Candidate source/tests executed: **0**. Production-ready integrations: **0**. Independently verified revenue/net profit: **0 / 0**.
