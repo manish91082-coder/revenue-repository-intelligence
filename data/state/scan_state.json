@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "last_scan_started_at": "2026-12-16T18:09:52Z",
-  "last_scan_completed_at": "2026-12-16T18:09:52Z",
+  "last_scan_started_at": "2026-12-17T01:50:18Z",
+  "last_scan_completed_at": "2026-12-17T01:50:18Z",
   "last_scan_status": "SUCCESS",
-  "last_scan_id": "20261216T180952Z",
-  "catalog_total_records": 6244,
-  "last_run_unique_candidates": 3628,
+  "last_scan_id": "20261217T015018Z",
+  "catalog_total_records": 7879,
+  "last_run_unique_candidates": 3542,
   "last_run_readmes_analyzed": 1500,
-  "readme_backlog_records": 2952,
-  "readme_hash_verified_records": 3186,
+  "readme_backlog_records": 3498,
+  "readme_hash_verified_records": 4261,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
-  "next_action": "Continue README SHA-256 verification for 2952 pending records; then triage repository type, license, source/security, buyer demand and independent commercial evidence.",
-  "last_report": "data/reports/2026-12-16-summary.md"
+  "next_action": "Continue README SHA-256 verification for 3498 pending records; then triage repository type, license, source/security, buyer demand and independent commercial evidence.",
+  "last_report": "data/reports/2026-12-17-summary.md"
 }
