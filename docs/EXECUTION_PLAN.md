@@ -115,3 +115,12 @@
 - [ ] Select Activepieces Community vs Kestra after building a synthetic workflow matrix; avoid n8n commercial assumptions until license is cleared.
 - [ ] Complete Cashfree/Razorpay current SDK/API compatibility, merchant KYC, current fees, refunds/disputes, payout SLA and sandbox test verification.
 - [ ] Audit dependency SBOMs and upstream release/maintenance/advisory history for every candidate before isolated execution.
+
+
+## Phase 2B analytics and demand-generation work
+
+- [x] Static inspect Apache Superset license, Python manifest, pinned requirements and Python unit-test CI.
+- [x] Static inspect Listmonk AGPLv3 license, Go module/sums and selected Go unit-test files.
+- [ ] Implement a read-only curated analytics layer and select BI only after a paid reporting use case is confirmed.
+- [ ] Audit every Listmonk sending provider, sender domain authentication, consent source, unsubscribe/suppression, bounce/complaint and legal basis before sending customer email.
+- [ ] Tie campaign attribution to CRM and provider-settled orders; never book opens/clicks as revenue.
