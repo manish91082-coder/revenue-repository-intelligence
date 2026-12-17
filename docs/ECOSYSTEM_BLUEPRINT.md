@@ -302,3 +302,15 @@ The ecosystem register now extends beyond commerce and CRM into ERP, support/ret
 6. A revenue ledger that reconciles provider settlement, fees, refunds, chargebacks, bank credits and ERP postings.
 
 Do not deploy both ERPNext and Dolibarr as the same general-ledger/stock master; do not select both Activepieces and Kestra for the first thin workflow; do not assume provider SDK presence means merchant eligibility or payment rail access. All seven new records remain static-audit candidates/alternatives and no runtime tests were run.
+
+
+## Phase 2B analytics and customer-acquisition extensions — 2026-12-17
+
+| Layer | Candidate | Revenue role | Integration contract | Gate |
+|---|---|---|---|---|
+| Read-only analytics | Apache Superset | Dashboard implementation and recurring analytics/reporting services | Read-only curated warehouse views fed from ERP, CRM, commerce and the revenue ledger | Apache-2.0; Python >=3.11; broad dependencies; full unit CI is ~42 minutes on two-worker runners. Keep analytics read-only and defer heavy deployment until a paying reporting use case exists. |
+| Email acquisition / retention | Listmonk | Campaign setup, newsletter operations and opted-in lifecycle marketing services | CRM consented segments → approved campaign → unsubscribe/bounce/suppression events → campaign attribution → settled paid-order attribution | AGPLv3; Go 1.27.3 + PostgreSQL; Go tests exist. Require AGPL review, sender reputation and consent compliance before customer use. |
+
+**Reporting boundary:** Superset consumes curated, read-only data. It cannot post payments, change orders, issue refunds or edit accounting entries. The revenue ledger remains authoritative.
+
+**Email boundary:** Listmonk receives only consented, purpose-appropriate contacts and must process unsubscribe, bounce, complaint and suppression signals. Opens/clicks are not revenue. Only a paid, reconciled order counts as sales attribution.
