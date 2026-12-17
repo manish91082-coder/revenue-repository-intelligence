@@ -130,3 +130,21 @@ India policy evidence: [Stripe India invite-only](https://support.stripe.com/que
 **Audit boundary:** This is focused static source review, not a full-source, dependency/SBOM, legal, security or runtime approval. No dependencies were installed, no candidate code/tests were executed, and no production credentials or payments were used. The registry stores file SHAs and detailed findings.
 
 **Next gate:** inspect Cashfree/Razorpay-compatible custom gateway feasibility; audit provider refund idempotency and webhook event storage; complete lockfile/SBOM/security review; then execute isolated tests only after all gates pass.
+
+
+## India gateway adapter references — focused static review
+
+Two Paymenter-specific community adapters were discovered and inspected. They are not promoted into the 14-row revenue-software shortlist; they are reference integrations only.
+
+| Repository | Last source push | Stars / forks | License | Compatibility claim | Decision |
+|---|---|---:|---|---|---|
+| [sarthakjainxyz/Cashfree-Paymenter](https://github.com/sarthakjainxyz/Cashfree-Paymenter) | 11 Apr 2025 | 4 / 2 | MIT | Paymenter v1.x | Reference only; rebuild required |
+| [sarthakjainxyz/Razorpay-Paymenter](https://github.com/sarthakjainxyz/Razorpay-Paymenter) | 10 Apr 2025 | 2 / 1 | MIT | Paymenter v1.x | Reference only; rebuild required |
+
+Both repositories have only eight tracked files and no test directory or CI workflow in the inspected trees. Both store API/webhook credential configuration without Paymenter's `encrypted => true` option; the current Paymenter `EditGateway` writer defaults missing encryption metadata to false. Both webhook routes also omit the explicit `PreventRequestForgery` removal seen in the inspected first-party Stripe/Mollie routes, so the route middleware must be verified. Neither adapter implements the base Gateway refund contract. Cashfree uses order ID/order amount rather than a stored payment identity and lacks local invoice amount/currency reconciliation. Razorpay does not persist the provider `x-razorpay-event-id`, does not use `hash_equals`, and lacks explicit invoice amount/currency reconciliation.
+
+**Decision:** do not copy/deploy unchanged. Rebuild from current Paymenter extension contract and official provider APIs, using [India Gateway Adapter Specification](INDIA_GATEWAY_ADAPTER_SPEC.md). The spec requires encrypted secrets, CSRF-scoped webhook handling, event inbox/dedup, amount/currency validation, monotonic payment state, idempotent/refund-state reconciliation, provider settlement matching and provisioning outbox/retries.
+
+Official engineering references: [Cashfree signature verification](https://www.cashfree.com/devstudio/preview/pg/tools/webhookVerification), [Cashfree PHP integration](https://www.cashfree.com/blog/payment-gateway-integration-in-php/), [Razorpay webhook event IDs and idempotency](https://razorpay.com/blog/payment-gateway-webhooks-india/), [Razorpay security checklist](https://security.razorpay.com/security/checklist/).
+
+No candidate code or dependencies were executed or installed. No merchant credentials were used and no payment/refund was attempted.
