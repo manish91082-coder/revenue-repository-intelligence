@@ -10,11 +10,12 @@
   "last_run_readmes_analyzed": 1500,
   "readme_backlog_records": 3658,
   "repository_type_review_backlog_records": 0,
-  "readme_analysis_queue_records": 3658,
+  "readme_analysis_queue_records": 10971,
   "readme_hash_verified_records": 7313,
   "readme_unavailable_records": 165,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
-  "next_action": "Continue raw-byte SHA-256 verification for 3658 unprocessed READMEs; 165 files are unavailable and 28 unknown-type repositories remain excluded from ranking.",
-  "last_report": "data/reports/2026-12-17-summary.md"
+  "next_action": "Refresh 7313 hash-verified READMEs with the overview-scoped classifier; continue raw-byte SHA-256 for 3658 pending READMEs and keep 165 unavailable files separate.",
+  "last_report": "data/reports/2026-12-17-summary.md",
+  "classification_refresh_backlog_records": 7313
 }

@@ -95,6 +95,7 @@ CSV_FIELDS = [
     "license_name", "license_review", "stars", "forks", "open_issues", "created_at", "updated_at",
     "pushed_at", "default_branch", "archived", "disabled", "is_fork", "parent_full_name", "topics", "categories", "category_labels",
     "repository_type", "repository_type_reason", "repository_lifecycle_state", "superseded_by_repository_id", "revenue_relevance", "revenue_relevance_score", "classification_confidence", "automation_level",
+    "revenue_signal_categories", "revenue_signal_terms", "classification_version",
     "revenue_capabilities", "business_model_candidates", "evidence_status", "actual_revenue_verified", "net_profit_verified",
     "revenue_capability_summary", "research_evidence_note", "research_caveat", "actual_revenue_verified_reason",
     "revenue_claims_detected", "readme_status", "readme_url", "readme_sha256", "readme_size_bytes", "readme_analyzed_at",
@@ -421,6 +422,8 @@ def merge_record(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
         merged["categories"] = sorted(set(old.get("categories", [])) | set(new.get("categories", [])))
         merged["category_labels"] = sorted(set(old.get("category_labels", [])) | set(new.get("category_labels", [])))
         merged["revenue_capabilities"] = sorted(set(old.get("revenue_capabilities", [])) | set(new.get("revenue_capabilities", [])))
+        merged["revenue_signal_categories"] = sorted(set(old.get("revenue_signal_categories", [])) | set(new.get("revenue_signal_categories", [])))
+        merged["revenue_signal_terms"] = sorted(set(old.get("revenue_signal_terms", [])) | set(new.get("revenue_signal_terms", [])))
         merged["revenue_claims_detected"] = sorted(set(old.get("revenue_claims_detected", [])) | set(new.get("revenue_claims_detected", [])))
         merged["category_match_terms"] = {**old.get("category_match_terms", {}), **new.get("category_match_terms", {})}
 
@@ -624,19 +627,33 @@ def needs_readme_hash_analysis(record: dict[str, Any]) -> bool:
     return record.get("readme_status") == "FETCHED_AND_ANALYZED" and not has_valid_readme_sha256(record)
 
 
+def needs_readme_classification_refresh(record: dict[str, Any]) -> bool:
+    """True for hash-verified READMEs whose score still uses the pre-overview classifier."""
+    return (
+        record.get("readme_status") == "FETCHED_AND_ANALYZED"
+        and has_valid_readme_sha256(record)
+        and not is_unclassified_repository_type(record)
+        and record.get("classification_version") != CLASSIFICATION_VERSION
+    )
+
+
 def needs_readme_analysis(record: dict[str, Any]) -> bool:
-    """Return true when hashing or a repository-type classification refresh is required."""
+    """Return true when hashing, type review, or versioned classification refresh is required."""
     if needs_readme_hash_analysis(record):
         return True
-    # Reanalyse full text for legacy records whose hashed README has not yet supplied a type.
-    return record.get("readme_status") == "FETCHED_AND_ANALYZED" and is_unclassified_repository_type(record)
+    if record.get("readme_status") == "FETCHED_AND_ANALYZED" and is_unclassified_repository_type(record):
+        return True
+    return needs_readme_classification_refresh(record)
 
 
-def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, str, int]:
-    """Prioritize unknown repository types, then preserve oldest-first README processing."""
+def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, int, int, str, int]:
+    """Prioritize unknown types, then candidate-quality refreshes, then oldest records."""
     type_priority = 0 if is_unclassified_repository_type(record) else 1
+    candidate_priority = 0 if is_rankable_candidate(record) else 1
     return (
         type_priority,
+        candidate_priority,
+        -int(record.get("revenue_relevance_score") or 0),
         record.get("first_discovered_at") or "",
         -int(record.get("stars") or 0),
     )
@@ -693,11 +710,14 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
         result["evidence_status"] = "CAPABILITY_DOCUMENTED_METADATA_ONLY"
         return result
 
-    combined = "\n".join([
+    metadata_text = "\n".join([
         record.get("full_name") or "", record.get("description") or "",
-        " ".join(normalise_topics(record.get("topics"))), text
+        " ".join(normalise_topics(record.get("topics")))
     ])
-    classification = apply_repository_type(classify_text(combined), combined, record.get("full_name", ""))
+    combined = metadata_text + "\n" + text
+    overview = extract_readme_signal_text(text)
+    signal_text = metadata_text + "\n" + overview
+    classification = apply_repository_type(classify_text(combined, signal_text=signal_text), combined, record.get("full_name", ""))
     # Preserve existing categories if README provides fewer terms than metadata.
     all_categories = sorted(set(record.get("categories", [])) | set(classification["categories"]))
     all_labels = [CATEGORY_RULES[k]["label"] for k in all_categories if k in CATEGORY_RULES]
@@ -714,21 +734,25 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
         merged_classification["classification_confidence"] = "TYPE_FILTERED_REFERENCE_COLLECTION"
         merged_classification["business_model_candidates"] = []
     else:
-        merged_classification["revenue_relevance_score"] = max(record.get("revenue_relevance_score", 0), classification.get("revenue_relevance_score", 0))
-        merged_classification["business_model_candidates"] = sorted(set(record.get("business_model_candidates", [])) | set(classification.get("business_model_candidates", [])))
-    merged_classification["revenue_capabilities"] = sorted(set(record.get("revenue_capabilities", [])) | set(classification.get("revenue_capabilities", [])))[:50]
-    merged_classification["revenue_claims_detected"] = sorted(set(record.get("revenue_claims_detected", [])) | set(classification.get("revenue_claims_detected", [])))
+        # Recompute from the current overview-scoped signal. Never preserve a legacy
+        # maximum score produced by incidental terms deeper in the README.
+        merged_classification["revenue_relevance_score"] = classification.get("revenue_relevance_score", 0)
+        merged_classification["business_model_candidates"] = classification.get("business_model_candidates", [])
+    merged_classification["revenue_signal_categories"] = classification.get("revenue_signal_categories", [])
+    merged_classification["revenue_signal_terms"] = classification.get("revenue_signal_terms", [])
+    merged_classification["revenue_capabilities"] = classification.get("revenue_capabilities", [])[:50]
+    merged_classification["revenue_claims_detected"] = classification.get("revenue_claims_detected", [])
     for key, value in merged_classification.items():
         result[key] = value
 
-    claim_terms = match_terms(text, REVENUE_CLAIM_TERMS)
-    # Directory entries can mention MRR/profit/payment terms for unrelated third parties.
+    claim_terms = classification.get("revenue_claims_detected", [])
+    # Only claims in the concise project overview are surfaced; table references and unrelated deep-document mentions are ignored.
     if result.get("repository_type") in EXCLUDED_REFERENCE_TYPES:
         result["evidence_status"] = "REFERENCE_CONTENT_ONLY"
     # Claims in a README remain self-reported and never count as independently verified revenue.
     elif claim_terms:
         result["evidence_status"] = "SELF_REPORTED_REVENUE_CLAIM"
-    elif any(term in text.lower() for term in ("payment", "checkout", "subscription", "affiliate", "commission", "orders", "billing")):
+    elif any(term in signal_text.lower() for term in ("payment", "checkout", "subscription", "affiliate", "commission", "orders", "billing")):
         result["evidence_status"] = "CAPABILITY_DOCUMENTED"
     else:
         result["evidence_status"] = "CAPABILITY_SIGNAL_IN_README"
@@ -737,7 +761,8 @@ def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
     result["readme_url"] = url
     result["readme_sha256"] = digest
     result["readme_size_bytes"] = size_bytes
-    result["evidence_excerpts"] = evidence_excerpts(text, result.get("revenue_capabilities", []))
+    result["classification_version"] = CLASSIFICATION_VERSION
+    result["evidence_excerpts"] = evidence_excerpts(overview, result.get("revenue_capabilities", []))
     result["verification_gaps"] = [
         "README is project-authored documentation, not independent proof of earnings.",
         "Source code has not been fully audited or executed.",
@@ -763,7 +788,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         writer.writeheader()
         for row in rows:
             flat = dict(row)
-            for field in ("topics", "categories", "category_labels", "revenue_capabilities", "business_model_candidates", "revenue_claims_detected", "search_discovery_queries", "verification_gaps"):
+            for field in ("topics", "categories", "category_labels", "revenue_signal_categories", "revenue_signal_terms", "revenue_capabilities", "business_model_candidates", "revenue_claims_detected", "search_discovery_queries", "verification_gaps"):
                 flat[field] = "; ".join(str(x) for x in (row.get(field) or []))
             flat["evidence_excerpts"] = " | ".join(compact(x.get("excerpt"), 250) for x in (row.get("evidence_excerpts") or []))
             writer.writerow(flat)
@@ -840,6 +865,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_unavailable_records": readme_unavailable,
         "readme_backlog_records": sum(1 for r in rows if needs_readme_hash_analysis(r)),
         "repository_type_review_backlog_records": sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED" and has_valid_readme_sha256(r) and is_unclassified_repository_type(r)),
+        "classification_refresh_backlog_records": sum(1 for r in rows if needs_readme_classification_refresh(r)),
         "readme_analysis_queue_records": sum(1 for r in rows if needs_readme_analysis(r)),
         "actual_revenue_verified_records": sum(1 for r in rows if r.get("actual_revenue_verified") is True),
         "net_profit_verified_records": sum(1 for r in rows if r.get("net_profit_verified") is True),
@@ -881,7 +907,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- README files unavailable/not found: {summary['readme_unavailable_records']}",
         f"- README accounting: {summary['readme_hash_verified_records']} verified + {summary['readme_backlog_records']} pending + {summary['readme_unavailable_records']} unavailable = {summary['catalog_total_records']} catalogue records",
         f"- Hashed README records pending repository-type review: {summary['repository_type_review_backlog_records']}",
-        f"- Combined README/type analysis queue: {summary['readme_analysis_queue_records']}",
+        f"- README records pending classification-version refresh: {summary['classification_refresh_backlog_records']}",
+        f"- Combined README/type/classification analysis queue: {summary['readme_analysis_queue_records']}",
         f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
         f"- Independently verified net-profit records: {summary['net_profit_verified_records']}",
         "", "## Category counts", ""
@@ -903,17 +930,20 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "last_run_readmes_analyzed": stats.get("readmes_analyzed_this_run", 0),
         "readme_backlog_records": summary["readme_backlog_records"],
         "repository_type_review_backlog_records": summary["repository_type_review_backlog_records"],
+        "classification_refresh_backlog_records": summary["classification_refresh_backlog_records"],
         "readme_analysis_queue_records": summary["readme_analysis_queue_records"],
         "readme_hash_verified_records": summary["readme_hash_verified_records"],
         "readme_unavailable_records": summary["readme_unavailable_records"],
         "actual_revenue_verified_records": summary["actual_revenue_verified_records"],
         "net_profit_verified_records": summary["net_profit_verified_records"],
         "next_action": (
-            f"Prioritize {summary['repository_type_review_backlog_records']} hashed READMEs awaiting repository-type classification; {summary['readme_backlog_records']} README hashes remain pending and {summary['readme_unavailable_records']} README files are unavailable."
+            f"Prioritize {summary['repository_type_review_backlog_records']} hashed READMEs awaiting repository-type classification; {summary['readme_backlog_records']} README hashes remain pending and {summary['readme_unavailable_records']} files are unavailable."
             if summary["repository_type_review_backlog_records"] > 0 else
+            f"Refresh {summary['classification_refresh_backlog_records']} hashed READMEs with the overview-scoped classifier; {summary['readme_backlog_records']} README hashes remain pending and {summary['readme_unavailable_records']} files are unavailable."
+            if summary["classification_refresh_backlog_records"] > 0 else
             f"Continue raw-byte SHA-256 verification for {summary['readme_backlog_records']} unprocessed READMEs; {summary['readme_unavailable_records']} files are unavailable and {summary['unclassified_repository_type_records']} unknown-type repositories remain excluded from ranking."
             if summary["readme_backlog_records"] > 0 else
-            f"Investigate metadata and alternate README paths for {summary['unclassified_repository_type_records']} unknown-type repositories; {summary['readme_unavailable_records']} README files are unavailable and remain held out of ranking."
+            f"Investigate metadata and alternate README paths for {summary['unclassified_repository_type_records']} unknown-type repositories; {summary['readme_unavailable_records']} files are unavailable and remain held out of ranking."
             if summary["unclassified_repository_type_records"] > 0 else
             "Begin evidence-first commercial diligence on the highest-ranked candidates: inspect source, license, deployment/security, buyer demand, payment settlement and net unit economics."
         ),

@@ -4,8 +4,8 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. The full scanner, 33 query families / 132 bounded search passes, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Run #20 succeeded with 9,553 records and 6,160 raw-byte README SHA-256 hashes; 3,236 remain pending and 157 are unavailable. Run #24 validates improved directory filtering, evidence-claim precision and README accounting. TinyFish is excluded.**  
-Current checkpoint: `GRRI-PHASE-1-003`  
+Project status: **LIVE. Run #24 succeeded with 11,136 catalogue records, 7,313 raw-byte README hashes and a 33-family / 132-pass discovery plan. The next scanner revision prevents incidental README-table terms from inflating commercial relevance, holds REVIEW_REQUIRED records out of the candidate shortlist, excludes job/plugin directories and refreshes legacy scores using versioned README overviews.**
+Current checkpoint: `GRRI-PHASE-1-005`  
 Last updated: 2026-12-17
 
 > This project discovers public repositories and evaluates their documented capabilities. It does **not** claim that a repository or its users have earned money merely because code can create content, find leads, trade, accept payments, or automate a business. Revenue claims must be separately evidenced and classified.

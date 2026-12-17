@@ -33,6 +33,44 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
         self.assertEqual(result["classification_confidence"], "INSUFFICIENT_SIGNAL")
 
+    def test_full_readme_tables_do_not_inflate_revenue_score(self):
+        full_readme = """# AWS SDK for Ruby
+
+The official AWS SDK for Ruby helps developers integrate with AWS services.
+
+| Service | Module |
+| --- | --- |
+| AWS Marketplace | Aws::MarketplaceCatalog |
+| Payment services | Aws::Payment |
+| Subscription services | Aws::Subscriptions |
+"""
+        overview = scanner.extract_readme_signal_text(full_readme)
+        result = scanner.classify_text(full_readme, signal_text="aws/aws-sdk-ruby Official AWS SDK for Ruby " + overview)
+        self.assertNotIn("AWS Marketplace", overview)
+        self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
+        self.assertLess(result["revenue_relevance_score"], scanner.CONFIG["minimum_revenue_relevance_score"])
+        self.assertIn("payment_infrastructure", result["categories"])
+
+    def test_official_plugin_catalog_is_reference_directory(self):
+        text = "Official Cursor plugins for popular developer tools. Each plugin is a standalone directory at the repository root with its own plugin manifest."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "cursor/plugins")
+        self.assertEqual(result["repository_type"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertFalse(scanner.is_rankable_candidate(result))
+
+    def test_new_grad_and_remote_job_collections_are_opportunity_directories(self):
+        new_grad = "2026 & 2027 New grad full-time roles in SWE, Quant, and PM. Use this repo to share and keep track of entry-level software jobs."
+        remote_jobs = "README collection of remote job opportunities from around the world."
+        a = scanner.apply_repository_type(scanner.classify_text(new_grad), new_grad, "vanshb03/New-Grad-2027")
+        b = scanner.apply_repository_type(scanner.classify_text(remote_jobs), remote_jobs, "maurobonfietti/remote-jobs")
+        self.assertEqual(a["repository_type"], "OPPORTUNITY_DIRECTORY")
+        self.assertEqual(b["repository_type"], "OPPORTUNITY_DIRECTORY")
+
+    def test_review_required_records_never_enter_candidate_ranking(self):
+        row = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "repository_lifecycle_state": "ACTIVE", "revenue_relevance": "REVIEW_REQUIRED", "revenue_relevance_score": 95}
+        self.assertFalse(scanner.is_rankable_candidate(row))
+        row["revenue_relevance"] = "DIRECT_MONETIZATION"
+        self.assertTrue(scanner.is_rankable_candidate(row))
+
     def test_resource_directory_is_not_ranked_as_a_revenue_product(self):
         text = "A list of free self-hosted services and web applications with ecommerce, payment, billing, subscriptions and affiliate integrations."
         base = scanner.classify_text(text)
@@ -216,8 +254,20 @@ class PersistenceTests(unittest.TestCase):
 
     def test_unknown_repository_types_are_prioritized_in_readme_backlog(self):
         unknown = {"repository_type": None, "first_discovered_at": "2025-01-01T00:00:00Z", "stars": 1}
-        classified = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "first_discovered_at": "2020-01-01T00:00:00Z", "stars": 999999}
+        classified = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 90, "first_discovered_at": "2020-01-01T00:00:00Z", "stars": 999999}
         self.assertLess(scanner.readme_backlog_sort_key(unknown), scanner.readme_backlog_sort_key(classified))
+
+    def test_candidate_readmes_are_prioritized_over_review_required_records(self):
+        candidate = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 50, "first_discovered_at": "2026-01-01", "stars": 10}
+        review = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "revenue_relevance": "REVIEW_REQUIRED", "revenue_relevance_score": 95, "first_discovered_at": "2020-01-01", "stars": 999999}
+        self.assertLess(scanner.readme_backlog_sort_key(candidate), scanner.readme_backlog_sort_key(review))
+
+    def test_old_hashed_readmes_are_queued_for_classification_version_refresh(self):
+        stale = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "readme_status": "FETCHED_AND_ANALYZED", "readme_sha256": "a" * 64, "classification_version": "1.0"}
+        current = dict(stale, classification_version=scanner.CLASSIFICATION_VERSION)
+        self.assertTrue(scanner.needs_readme_classification_refresh(stale))
+        self.assertTrue(scanner.needs_readme_analysis(stale))
+        self.assertFalse(scanner.needs_readme_classification_refresh(current))
 
     def test_merge_preserves_first_discovered_and_never_verifies_revenue(self):
         old = {
@@ -284,11 +334,13 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(len(unavailable), report["readme_unavailable_records"])
         pending = [row for row in records if scanner.needs_readme_hash_analysis(row)]
         type_review = [row for row in records if row.get("readme_status") == "FETCHED_AND_ANALYZED" and scanner.has_valid_readme_sha256(row) and scanner.is_unclassified_repository_type(row)]
+        classification_refresh = [row for row in records if scanner.needs_readme_classification_refresh(row)]
         analysis_queue = [row for row in records if scanner.needs_readme_analysis(row)]
         self.assertEqual(len(verified), report["readme_hash_verified_records"])
         self.assertEqual(len(pending), report["readme_backlog_records"])
         self.assertEqual(len(verified) + len(unavailable) + len(pending), len(records))
-        self.assertEqual(len(analysis_queue), len(pending) + len(type_review))
+        self.assertEqual(len(classification_refresh), report["classification_refresh_backlog_records"])
+        self.assertEqual(len(analysis_queue), len(pending) + len(type_review) + len(classification_refresh))
         self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in verified))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))

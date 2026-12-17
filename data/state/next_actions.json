@@ -1,22 +1,29 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-004",
+  "checkpoint": "GRRI-PHASE-1-005",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 20,
-    "run_id": 49960847131,
+    "run_number": 24,
+    "run_id": 49965253506,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960847131",
-    "artifact_id": 17075476740,
-    "generated_data_commit": "fd098bb779357a556f1fe2143b378efa07faac26",
-    "scan_id": "20261217T024407Z",
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49965253506",
+    "artifact_id": 17075903642,
+    "artifact_name": "revenue-repository-catalog-24",
+    "generated_data_commit": "15dfafb244a9ed755e51bf8f5af1d46d6a096777",
+    "scan_id": "20261217T030945Z",
     "query_families": 33,
     "search_passes": 132,
-    "catalog_records": 9553,
-    "readme_hash_verified": 6160,
-    "readme_hash_backlog": 3236,
-    "readme_unavailable": 157,
+    "search_results_received": 8806,
+    "unique_repositories_seen": 4646,
+    "catalog_records": 11136,
+    "old_keyword_candidate_count": 6844,
+    "review_required_with_score_above_threshold": 53,
+    "score_100_records": 863,
+    "readme_hash_verified": 7313,
+    "readme_hash_backlog": 3658,
+    "readme_unavailable": 165,
+    "classification_refresh_backlog": 7313,
     "repository_type_review_backlog": 0,
     "unknown_repository_types": 28,
     "superseded_name_reuse_records": 2,
@@ -35,15 +42,25 @@
       "run_number": 22,
       "run_id": 49964751114,
       "status": "failure_before_scan",
-      "reason": "Unavailable list was asserted before assignment",
+      "reason": "Unavailable list assertion ran before local list assignment",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964751114"
     },
     {
       "run_number": 23,
       "run_id": 49964827714,
       "status": "failure_before_scan",
-      "reason": "Run #20 summary fixture did not yet include readme_unavailable_records",
+      "reason": "Run #20 summary fixture lacked unavailable metric",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964827714"
+    },
+    {
+      "run_number": 24,
+      "run_id": 49965253506,
+      "status": "success",
+      "query_families": 33,
+      "search_passes": 132,
+      "artifact_id": 17075903642,
+      "generated_data_commit": "15dfafb244a9ed755e51bf8f5af1d46d6a096777",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49965253506"
     }
   ],
   "search_taxonomy": {
@@ -84,27 +101,57 @@
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-004-RUN24",
-      "action": "Validate latest regression tests, run 33-family discovery and inspect artifact plus data publication",
-      "status": "TRIGGER_EXPECTED_AFTER_BASELINE_COMMIT"
+      "id": "GRRI-PHASE-1-005-RUN25",
+      "action": "Validate overview-scoped classifier, REVIEW_REQUIRED exclusion, directory filters and versioned refresh in the next 33-family scan",
+      "status": "TRIGGER_EXPECTED_AFTER_CODE_COMMIT"
     },
     {
-      "id": "GRRI-PHASE-1-005-README",
-      "action": "Continue bounded raw-byte README hashing; track unavailable files separately",
+      "id": "GRRI-PHASE-1-006-README",
+      "action": "Continue versioned README classification refresh and raw-byte hash backlog separately; prioritize candidate-eligible leads",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-004-RUN24"
+      "depends_on": "GRRI-PHASE-1-005-RUN25"
     },
     {
-      "id": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE",
-      "action": "Audit source, license, dependency obligations, maintenance, deployment/security costs, buyer path, settlement and net unit economics",
+      "id": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE",
+      "action": "Audit source, full license/dependencies, maintenance, security, deployment costs, buyer path, payment settlement and net unit economics",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005-README"
+      "depends_on": "GRRI-PHASE-1-006-README"
     },
     {
       "id": "GRRI-PHASE-2-001-DOWNSTREAM",
       "action": "Prepare evidence-led Mission AI / Nexus integration shortlist; never execute discovered code",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE"
+      "depends_on": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE"
     }
-  ]
+  ],
+  "phase_1_005": {
+    "classification_version": "2.0-overview-scoped",
+    "targeted_leads": [
+      {
+        "full_name": "aimeos/aimeos-laravel",
+        "repository_id": "31541210",
+        "license": "MIT",
+        "readme_status": "NOT_ATTEMPTED"
+      },
+      {
+        "full_name": "Paymenter/Paymenter",
+        "repository_id": "547094968",
+        "license": "MIT",
+        "readme_status": "NOT_ATTEMPTED"
+      },
+      {
+        "full_name": "getdokan/dokan",
+        "repository_id": "80500715",
+        "license": "GPL-2.0-or-later per plugin header/readme; repository license field null",
+        "readme_status": "NOT_ATTEMPTED"
+      }
+    ],
+    "false_positive_examples": [
+      "cursor/plugins",
+      "vanshb03/New-Grad-2027",
+      "maurobonfietti/remote-jobs",
+      "jobright-ai/2026-Software-Engineer-New-Grad",
+      "aws/aws-sdk-ruby"
+    ]
+  }
 }

@@ -141,3 +141,16 @@
 - Reconciled run #20's checked-in summary, daily report and scan state with the verified unavailable count of 157.
 - Added a regression test for the broad supplemental queries; query taxonomy remains 33 families / 132 passes.
 - Run #24 is the acceptance gate. No run #21–#23 discovery scan completed; run #20 remains the latest successful catalogue snapshot.
+
+
+## 2026-12-17 — GRRI-PHASE-1-005 — overview-scoped scoring and versioned classification refresh
+
+- Run #24 completed SUCCESS: 132 search requests; 8,806 results; 4,646 unique repositories discovered; 11,136 immutable catalogue records; artifact ID `17075903642`; generated data commit `15dfafb244a9ed755e51bf8f5af1d46d6a096777`.
+- Recounted the exact README partition: 7,313 full raw-byte SHA-256 verified + 3,658 pending + 165 unavailable = 11,136.
+- Confirmed target repository IDs entered through normal scan: Aimeos `31541210`, Paymenter `547094968`, Dokan `80500715`. Actual license files show MIT, MIT and GPLv2-or-later, respectively; README hashing remains pending.
+- Audited run #24 catalogue and found 53 `REVIEW_REQUIRED` records admitted by score-only candidate eligibility; 863 rows saturated at score 100. Full README tables caused false direct-monetization signals for SDKs and job/plugin catalogue repositories.
+- New classifier scores only metadata plus a concise README overview/features extract. Full README remains available for repository-type exclusions and enrichment tags but cannot inflate commercial relevance merely through deep table references.
+- Candidate eligibility now explicitly excludes `REVIEW_REQUIRED`.
+- Added regression rules for official plugin catalogues, new-grad/remote-job collections, full-README table noise and candidate-only queue priority.
+- Added classification version `2.0-overview-scoped`; all previously hashed and classified README records are queued for recalculation. This is distinct from raw README hash backlog.
+- Run #25 is the acceptance gate. Do not claim the score-quality fix complete until the refreshed artifact is audited.

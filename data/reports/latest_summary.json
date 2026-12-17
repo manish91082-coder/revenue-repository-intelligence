@@ -24,7 +24,7 @@
   "readme_unavailable_records": 165,
   "readme_backlog_records": 3658,
   "repository_type_review_backlog_records": 0,
-  "readme_analysis_queue_records": 3658,
+  "readme_analysis_queue_records": 10971,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
   "evidence_status_counts": {
@@ -940,5 +940,7 @@
     "execution_boundary": "Bounded connector-assisted research sample only. This was not a hosted GitHub Actions scan and is not an exhaustive GitHub crawl.",
     "readme_integrity_boundary": "Connector-assisted research reviewed the README content for all 41 selected repositories. The hosted scanner now streams the complete raw README response through SHA-256 while retaining only a bounded decoded prefix for classification; all imported records remain pending that byte-level verification.",
     "verification_boundary": "All 41 records remain capability/relevance leads only. No independently verified realised revenue or net profit evidence was established."
-  }
+  },
+  "classification_version": "2.0-overview-scoped",
+  "classification_refresh_backlog_records": 7313
 }
