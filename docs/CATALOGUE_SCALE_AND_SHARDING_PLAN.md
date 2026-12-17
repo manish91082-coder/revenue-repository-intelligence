@@ -151,3 +151,11 @@ Run #34 remains the canonical recoverable baseline. Merge this branch only after
 The staged branch now includes `.github/workflows/catalogue-storage-ci.yml`, which runs Python compile checks and all GRRI/storage unit tests on pull requests and on relevant pushes to main. It is intentionally separate from the discovery workflow: PR validation does **not** run a GitHub repository scan or write catalogue data.
 
 The local 11-test storage suite passed, and the complete Run #34 baseline migration preserved all 16,913 records and the exact 1,484-candidate shortlist, README accounting and repository-type distribution. The 128-shard implementation is staged; GitHub Actions PR validation is still pending. Main remains on the legacy format until the PR is merged and a hosted sharded scan succeeds.
+
+
+## 11. Merge and first hosted execution
+
+- Pull request [#8](https://github.com/manish91082-coder/revenue-repository-intelligence/pull/8) merged to main at `9054324f42f58bb202ce0dfffe1a5387edcf2980`.
+- Isolated PR CI Run #3: **62/62 passed**. Main CI Run #4: **62/62 passed**. Compile checks passed.
+- First hosted scan: Run #35, [workflow](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732). Its regression-test gate is green; discovery is still in progress.
+- Run #34 is still the last verified data catalogue. The first hosted migration will be accepted only after the artifact/manifest/shards and all prior counts/shortlist fields are checked. A second consecutive hosted sharded scan is required before the sharded format is fully established.
