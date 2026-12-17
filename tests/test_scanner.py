@@ -369,6 +369,18 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(len(config["queries"]), 33)
         self.assertEqual(combinations, 132)
 
+    def test_supplemental_discovery_queries_are_broad_enough_for_known_categories(self):
+        config = json.loads((ROOT / "config/search_queries.json").read_text(encoding="utf-8"))
+        queries = config["queries"]
+        laravel = next(row for row in queries if row["query"] == "Laravel ecommerce")
+        hosting = next(row for row in queries if row["query"] == "Paymenter hosting")
+        woo = next(row for row in queries if row["query"] == "WooCommerce marketplace")
+        india = next(row for row in queries if row["query"] == "Razorpay")
+        self.assertEqual(laravel["readme_query"], "Laravel ecommerce")
+        self.assertEqual(hosting["readme_query"], "hosting billing")
+        self.assertEqual(woo["readme_query"], "WooCommerce marketplace")
+        self.assertEqual(india["readme_query"], "UPI payment India")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,15 +9,11 @@
     "conclusion": "success",
     "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960847131",
     "artifact_id": 17075476740,
-    "artifact_name": "revenue-repository-catalog-20",
     "generated_data_commit": "fd098bb779357a556f1fe2143b378efa07faac26",
     "scan_id": "20261217T024407Z",
     "query_families": 33,
     "search_passes": 132,
-    "search_results_received": 8002,
-    "unique_repositories_seen": 4101,
     "catalog_records": 9553,
-    "rankable_typed_software_leads": 5301,
     "readme_hash_verified": 6160,
     "readme_hash_backlog": 3236,
     "readme_unavailable": 157,
@@ -27,23 +23,27 @@
     "actual_revenue_verified": 0,
     "net_profit_verified": 0
   },
-  "prior_executions": [
+  "latest_executions": [
     {
-      "run_number": 18,
-      "run_id": 49960177212,
-      "status": "success",
-      "query_families": 29,
-      "search_passes": 116,
-      "artifact_id": 17074577029,
-      "generated_data_commit": "a6aa18aba4b9f7b83e2fd3759e8d2e9a0c5f551b",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212"
+      "run_number": 21,
+      "run_id": 49964674582,
+      "status": "failure_before_scan",
+      "reason": "Regression test used len() on a generator",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964674582"
     },
     {
-      "run_number": 19,
-      "run_id": 49960594103,
-      "status": "cancelled_before_start",
-      "reason": "Replaced while waiting for serialized workflow concurrency; no scan ran",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960594103"
+      "run_number": 22,
+      "run_id": 49964751114,
+      "status": "failure_before_scan",
+      "reason": "Unavailable list was asserted before assignment",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964751114"
+    },
+    {
+      "run_number": 23,
+      "run_id": 49964827714,
+      "status": "failure_before_scan",
+      "reason": "Run #20 summary fixture did not yet include readme_unavailable_records",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49964827714"
     }
   ],
   "search_taxonomy": {
@@ -61,47 +61,48 @@
       "vanshb03/Summer2027-Internships",
       "perixtar/Tech-OA-Interview-Questions"
     ],
-    "revenue_claim_precision": "Generic profit/earnings/GMV/trading-volume tokens removed; explicit revenue/monetary context required.",
-    "readme_accounting": "6160 verified + 3236 pending + 157 unavailable = 9553"
+    "revenue_claim_precision": "Generic profit/earnings/GMV/trading-volume tokens removed; contextual revenue/monetary phrases required.",
+    "readme_accounting": "6160 verified + 3236 pending + 157 unavailable = 9553",
+    "test_baseline": "Run #20 summary, dated report and scan state reconciled with 157 unavailable README rows."
   },
   "targeted_leads": [
     {
       "full_name": "aimeos/aimeos-laravel",
       "repository_id": "31541210",
-      "catalogue_status": "pending run #21 confirmation"
+      "catalogue_status": "pending run #24 confirmation"
     },
     {
       "full_name": "Paymenter/Paymenter",
       "repository_id": "547094968",
-      "catalogue_status": "pending run #21 confirmation"
+      "catalogue_status": "pending run #24 confirmation"
     },
     {
       "full_name": "getdokan/dokan",
       "repository_id": "80500715",
-      "catalogue_status": "pending run #21 confirmation"
+      "catalogue_status": "pending run #24 confirmation"
     }
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-004-RUN21",
-      "action": "Run regression tests, execute 33-family scan, inspect artifact and generated-data publication",
-      "status": "AWAITING_WORKFLOW_TRIGGER"
+      "id": "GRRI-PHASE-1-004-RUN24",
+      "action": "Validate latest regression tests, run 33-family discovery and inspect artifact plus data publication",
+      "status": "TRIGGER_EXPECTED_AFTER_BASELINE_COMMIT"
     },
     {
       "id": "GRRI-PHASE-1-005-README",
-      "action": "Continue bounded raw-byte README hashing and track unavailable READMEs separately",
+      "action": "Continue bounded raw-byte README hashing; track unavailable files separately",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-004-RUN21"
+      "depends_on": "GRRI-PHASE-1-004-RUN24"
     },
     {
       "id": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE",
-      "action": "Audit candidate source, license, maintenance, deployment/security costs, buyer demand, settlement and net unit economics",
+      "action": "Audit source, license, dependency obligations, maintenance, deployment/security costs, buyer path, settlement and net unit economics",
       "status": "PENDING",
       "depends_on": "GRRI-PHASE-1-005-README"
     },
     {
       "id": "GRRI-PHASE-2-001-DOWNSTREAM",
-      "action": "Prepare evidence-led Mission AI / Nexus integration shortlist; do not execute discovered repositories",
+      "action": "Prepare evidence-led Mission AI / Nexus integration shortlist; never execute discovered code",
       "status": "PENDING",
       "depends_on": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE"
     }

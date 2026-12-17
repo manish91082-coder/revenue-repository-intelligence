@@ -2,7 +2,7 @@
 
 **As of:** 2026-12-17  
 **Checkpoint:** `GRRI-PHASE-1-004`  
-**Overall:** LIVE; RUN #20 SUCCESSFUL; RUN #21 CODE-QUALITY VALIDATION PENDING
+**Overall:** LIVE; RUN #20 SUCCESSFUL; RUNS #21–#23 FAILED CLOSED AT TESTS; RUN #24 ACCEPTANCE PENDING
 
 | Area | Current state | Evidence |
 |---|---|---|
@@ -22,20 +22,26 @@
 | Explicit reference/resource/security exclusions | 849 | Run #20 report |
 | Rankable typed software leads | 5,301 | Keyword-based triage pool, not vetted recommendations |
 | Actual revenue / net profit independently verified | 0 / 0 | All financial flags remain false |
-| Latest fixes | Run #21 pending | Directory false-positive rules, revenue-claim precision, unavailable README accounting, broad query recall |
+| Latest fixes | Run #24 pending | Directory false-positive rules, revenue-claim precision, unavailable README accounting, broad query recall and corrected test fixture |
 
 ## Findings from run #20
 
 - The scan completed 132 search requests, received 8,002 results and saw 4,101 unique repositories during that run.
 - Its catalogue contains 9,553 unique GitHub repository IDs.
 - The README partition reconciles: 6,160 verified + 3,236 pending + 157 unavailable = 9,553.
-- Two known opportunity directories (`vanshb03/Summer2027-Internships` and `perixtar/Tech-OA-Interview-Questions`) were incorrectly classed as software candidates and are being addressed in run #21.
-- Generic words such as “profit”, “earnings”, “GMV” and “trading volume” were too permissive as revenue-claim markers. Run #21 tightens those markers to contextual revenue/monetary phrases.
+- Two known opportunity directories (`vanshb03/Summer2027-Internships` and `perixtar/Tech-OA-Interview-Questions`) were incorrectly classed as software candidates and are being addressed in run #24.
+- Generic words such as “profit”, “earnings”, “GMV” and “trading volume” were too permissive as revenue-claim markers. Run #24 tightens those markers to contextual revenue/monetary phrases.
 - Three commercial leads (Aimeos, Paymenter, Dokan) were independently checked against GitHub metadata and README, but are not yet confirmed as records in the run #20 catalogue. Search recall is being corrected, not silently patched into the registry.
+
+## Acceptance history
+
+- Run #21 failed before discovery due to a generator-length assertion in the newly added test.
+- Run #22 failed before discovery because the unavailable-README assertion ran before its local list was assigned.
+- Run #23 failed before discovery because the checked-in run #20 report did not yet contain the new unavailable metric. The baseline summary, report and state are now reconciled.
 
 ## Immediate next actions
 
-1. Validate run #21 regression tests and the fresh 33-family scan.
+1. Validate run #24 regression tests and the fresh 33-family scan.
 2. Reconcile README verified + pending + unavailable against catalogue total.
 3. Confirm the two directory false positives are filtered and recheck the Aimeos, Paymenter and Dokan repo IDs.
 4. Continue bounded README hashing; keep unknown-type and unavailable records out of candidate ranking.

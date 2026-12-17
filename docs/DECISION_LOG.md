@@ -132,3 +132,12 @@
 - Three leads were checked directly against GitHub metadata and README: `aimeos/aimeos-laravel` (ID 31541210), `Paymenter/Paymenter` (ID 547094968), and `getdokan/dokan` (ID 80500715). They are not inserted manually; run #21 must surface the IDs through normal discovery to be accepted.
 - Relevance scores are documented as keyword triage signals only. No actual revenue or net profit is independently verified.
 - Acceptance criterion: run #21's regression tests and resulting artifact must prove the new rules work before marking this checkpoint complete.
+
+
+## 2026-12-17 — GRRI-PHASE-1-004.1 — acceptance-test fixture reconciliation
+
+- Runs #21–#23 failed closed before network discovery, exposing three test issues in sequence: using `len()` on a generator, asserting before the local unavailable list was assigned, and a stale baseline report missing `readme_unavailable_records`.
+- Corrected the expression and assertion ordering. Recounted run #20's canonical JSONL: 9,553 records = 6,160 `FETCHED_AND_ANALYZED` + 3,236 `NOT_ATTEMPTED` + 157 `NOT_FOUND_OR_UNAVAILABLE`.
+- Reconciled run #20's checked-in summary, daily report and scan state with the verified unavailable count of 157.
+- Added a regression test for the broad supplemental queries; query taxonomy remains 33 families / 132 passes.
+- Run #24 is the acceptance gate. No run #21–#23 discovery scan completed; run #20 remains the latest successful catalogue snapshot.

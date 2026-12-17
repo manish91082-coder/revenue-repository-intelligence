@@ -14,6 +14,7 @@
   "readme_hash_verified_records": 6160,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
-  "next_action": "Classify 28 records with unknown repository type first, using the bounded README queue; 3236 README records remain pending overall.",
-  "last_report": "data/reports/2026-12-17-summary.md"
+  "next_action": "Continue raw-byte SHA-256 verification for 3236 unprocessed READMEs; 157 README files are unavailable and 28 unknown-type repositories remain excluded from ranking.",
+  "last_report": "data/reports/2026-12-17-summary.md",
+  "readme_unavailable_records": 157
 }

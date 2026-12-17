@@ -4,7 +4,7 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. The full scanner, 33 query families / 132 bounded search passes, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Run #20 succeeded with 9,553 records and 6,160 raw-byte README SHA-256 hashes; 3,236 remain pending and 157 are unavailable. Run #21 validates improved directory filtering, evidence-claim precision and README accounting. TinyFish is excluded.**  
+Project status: **LIVE. The full scanner, 33 query families / 132 bounded search passes, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Run #20 succeeded with 9,553 records and 6,160 raw-byte README SHA-256 hashes; 3,236 remain pending and 157 are unavailable. Run #24 validates improved directory filtering, evidence-claim precision and README accounting. TinyFish is excluded.**  
 Current checkpoint: `GRRI-PHASE-1-003`  
 Last updated: 2026-12-17
 

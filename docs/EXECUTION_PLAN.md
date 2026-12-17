@@ -18,8 +18,8 @@
 - [x] Maintain README raw-byte SHA-256 and bounded queue.
 - [x] Fail closed for unknown and excluded repository types.
 - [x] Reconcile owner/name reuse while preserving historical IDs.
-- [ ] Validate run #21 precision/recall fixes: directories, claim terms, README-unavailable metrics and broad queries.
-- [ ] Review false positives and false negatives from run #21 artifact.
+- [ ] Validate run #24 precision/recall fixes: directories, claim terms, README-unavailable metrics and broad queries.
+- [ ] Review false positives and false negatives from run #24 artifact.
 
 ## Phase 2 — Evidence-led catalogue quality
 
