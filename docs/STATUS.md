@@ -204,3 +204,6 @@ No candidate project runtime tests were executed and production approval remains
 ## India gateway adapter discovery — reference-only
 
 Two Paymenter-specific community repositories were found and statically inspected: Cashfree-Paymenter and Razorpay-Paymenter. Both are MIT but stale (last pushed April 2025), claim Paymenter v1.x compatibility, have no tests/CI in the inspected repository trees, do not mark secret settings encrypted, do not implement refunds, and lack durable event-dedup/complete invoice reconciliation. The exact findings and source SHAs are in the registry. **Neither should be deployed unchanged.** A hardened rebuild specification is now committed at [INDIA_GATEWAY_ADAPTER_SPEC.md](INDIA_GATEWAY_ADAPTER_SPEC.md).
+
+
+**Latest integration registry size:** 30 records (26 software/component or integration-reference rows, including 2 reference-only Paymenter India gateway adapters; 1 template asset; 3 API-profile exclusions). The 14-row current Run #34 software audit cohort is unchanged; the two gateway-reference repositories are not members of the catalogue shortlist.
