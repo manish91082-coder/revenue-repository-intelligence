@@ -4,7 +4,7 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #34 succeeded on classifier v2.3: 16,913 catalogue records, 5,783 raw-byte README hashes, 1,498 current-v2.3 README classifications and 1,484 README-verified relevance candidates. All 51 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 28 records (24 software/component candidates, 1 workflow-template asset and 3 manually reviewed profile exclusions).**  
+Project status: **LIVE. Run #34 succeeded on classifier v2.3: 16,913 catalogue records, 5,783 raw-byte README hashes, 1,498 current-v2.3 README classifications and 1,484 README-verified relevance candidates. All 51 GRRI regression tests passed; 33 query families / 132 search passes completed without errors. The ecosystem integration registry contains 30 records (26 software/component or integration-reference rows, including 2 reference-only Paymenter India gateway adapters; 1 workflow-template asset and 3 API-profile exclusions).**  
 Current checkpoint: `GRRI-PHASE-2-004`  
 Last updated: 2026-12-17
 
