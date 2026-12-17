@@ -31,10 +31,10 @@ The Run #34 publish log warned that `data/catalog/repositories.jsonl` had reache
 
 ### Current execution decisions
 
-1. Recompute the exact Run #34 v2.3 shortlist before refreshing the 14-row audit cohort; preserve the Run #33 cohort as a frozen comparison baseline.
-2. Keep the three Aimeos, Paymenter and Dokan leads in the README/hash-pending lane until current evidence proves otherwise.
-3. Implement and CI-test catalogue sharding before materially larger catalogue growth.
-4. Continue evidence-led source, license, dependency/SBOM, security and CI audit, starting with conditional P0 Recurso and the selected P1 components.
+1. **Complete:** exact Run #34 shortlist recomputed from the raw artifact: 1,484. Current software audit cohort refreshed to 14 (13 retained from Run #33 + Paymenter); the Run #33 cohort remains archived for comparison.
+2. **Complete:** Paymenter has moved out of the metadata-pending lane and is now a current v2.3 shortlist member. Aimeos and Dokan remain README/hash-pending. Redsf/n8n-workflows is separated into the single workflow-template asset lane.
+3. **Next engineering gate:** implement and CI-test deterministic catalogue sharding before materially larger catalogue growth.
+4. Continue evidence-led source, license, dependency/SBOM, security and CI audit, starting with conditional P0 Recurso and specialist Paymenter billing in parallel.
 5. Keep candidate execution, production selection, outreach, payments and money movement blocked until their separate legal, technical and buyer-economics gates pass.
 
 ## Mission lock
@@ -148,7 +148,7 @@ Every repository must record immutable source revision, README and license prove
 
 ## GRRI-PHASE-2-003 — Audit intake / classifier v2.3
 
-- Source shortlist from Run #33 has been independently reconstructed as 1,464 entries. The 14-row curated static-audit cohort is saved in `data/ecosystem/repository_audit_intake.json`; three README-pending metadata leads (Aimeos, Paymenter, Dokan) are kept separately.
+- Historical Run #33/v2.2 shortlist: 1,464. Current Run #34/v2.3 exact shortlist: 1,484, independently recomputed from the raw JSONL artifact. Current curated software audit cohort: 14 entries (13 carried forward + Paymenter); the Run #33 cohort is preserved in `historical_selected_cohort_run33`. Redsf/n8n-workflows is separately held as one template asset; Aimeos and Dokan remain the two README/hash-pending metadata leads.
 - Human-readable plan: [AUDIT_INTAKE_QUEUE.md](AUDIT_INTAKE_QUEUE.md).
 - Repository integration register now has 28 records: 24 software/component candidates, one workflow-template asset, three third-party API-profile exclusions.
 - Recurso is P0 conditional billing candidate. Current main source has GSTR-1/GSTR-3B builder, mapper, test and API route. GSTR-3B ITC is zero without purchase-side data; GSTR-1 v1 omits CDNUR; GSTN offline-tool validation and CA review not evidenced; residency network proof not done; single-functional-currency/exponent coverage and NIC CancelIRN remain open.
@@ -156,3 +156,12 @@ Every repository must record immutable source revision, README and license prove
 - v2.3 adds `WORKFLOW_TEMPLATE_COLLECTION` for n8n JSON template portfolios and tests preserving the actual n8n platform as software. Branch: [grri/phase-2-audit-intake-v2.3](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3).
 - Run #34 v2.3 is now the latest verified hosted scan; its 51-test gate and full 132-pass discovery both succeeded.
 - No candidate project code, dependencies, scripts, workflows or test suites have been executed. Production integrations remain 0 and verified revenue/profit remain 0/0.
+
+
+## Run #34 exact intake reconciliation — completed
+
+- Raw artifact `revenue-repository-catalog-34` was downloaded and parsed record-by-record. The full eight-condition Run #34/v2.3 admission predicate independently returns **1,484**, matching the published summary.
+- The prior 14-row cohort was checked individually: 13 software candidates still pass. `Redsf/n8n-workflows` is moved to the separate template-only asset lane.
+- `Paymenter/Paymenter` (ID 547094968, score 67, stars 2,895, README SHA-256 `0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2`) newly passes the exact gate and is added as P2 specialist hosting subscription billing, not a general marketplace or first billing ledger.
+- `aimeos/aimeos-laravel` and `getdokan/dokan` remain NOT_ATTEMPTED and are held outside the shortlist.
+- Machine intake and human queue are refreshed. Reconciliation action is complete. Candidate source/tests remain unexecuted.
