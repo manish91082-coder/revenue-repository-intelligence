@@ -170,6 +170,7 @@ class PersistenceTests(unittest.TestCase):
             "analyzed_pushed_at": "2026-12-16T00:00:00Z",
         }
         self.assertTrue(scanner.needs_readme_analysis(row))
+        self.assertFalse(scanner.needs_readme_hash_analysis(row))
         row["repository_type"] = "SOFTWARE_OR_INFRASTRUCTURE_PROJECT"
         self.assertFalse(scanner.needs_readme_analysis(row))
 
@@ -239,10 +240,13 @@ class PersistenceTests(unittest.TestCase):
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]
         report = json.loads((ROOT / "data/reports/latest_summary.json").read_text(encoding="utf-8"))
         unavailable = [row for row in records if row.get("readme_status") == "NOT_FOUND_OR_UNAVAILABLE"]
-        pending = [row for row in records if scanner.needs_readme_analysis(row)]
+        pending = [row for row in records if scanner.needs_readme_hash_analysis(row)]
+        type_review = [row for row in records if row.get("readme_status") == "FETCHED_AND_ANALYZED" and scanner.has_valid_readme_sha256(row) and scanner.is_unclassified_repository_type(row)]
+        analysis_queue = [row for row in records if scanner.needs_readme_analysis(row)]
         self.assertEqual(len(verified), report["readme_hash_verified_records"])
         self.assertEqual(len(pending), report["readme_backlog_records"])
         self.assertEqual(len(verified) + len(unavailable) + len(pending), len(records))
+        self.assertEqual(len(analysis_queue), len(pending) + len(type_review))
         self.assertTrue(all(row.get("readme_status") == "FETCHED_AND_ANALYZED" for row in verified))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
@@ -267,9 +271,9 @@ class PersistenceTests(unittest.TestCase):
             "pushed_at": "2026-12-16T00:00:00Z",
             "analyzed_pushed_at": "2026-12-16T00:00:00Z",
         }
-        self.assertTrue(scanner.needs_readme_analysis(row))
+        self.assertTrue(scanner.needs_readme_hash_analysis(row))
         row["readme_sha256"] = "a" * 64
-        self.assertFalse(scanner.needs_readme_analysis(row))
+        self.assertFalse(scanner.needs_readme_hash_analysis(row))
 
     def test_readme_sha256_must_be_a_full_hex_digest(self):
         for bad_digest in (None, "abc", "g" * 64, "a" * 63):

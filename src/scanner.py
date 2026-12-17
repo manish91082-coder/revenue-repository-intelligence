@@ -604,18 +604,21 @@ def has_valid_readme_sha256(record: dict[str, Any]) -> bool:
     return isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None
 
 
-def needs_readme_analysis(record: dict[str, Any]) -> bool:
-    """Return true when README evidence is absent, stale, unhashed, or needed for type classification."""
+def needs_readme_hash_analysis(record: dict[str, Any]) -> bool:
+    """Return true when a README is absent, stale, or lacks a complete raw-byte SHA-256."""
     if record.get("readme_status") in (None, "NOT_ATTEMPTED"):
         return True
     if record.get("pushed_at") and record.get("analyzed_pushed_at") != record.get("pushed_at"):
         return True
-    if record.get("readme_status") == "FETCHED_AND_ANALYZED":
-        # Re-fetch connector-imported records without a raw-byte digest, and legacy records
-        # whose already-hashed README has not yet been used to classify repository type.
-        return (not has_valid_readme_sha256(record)) or is_unclassified_repository_type(record)
-    # Unavailable READMEs are not retried every day solely because their type is unknown.
-    return False
+    return record.get("readme_status") == "FETCHED_AND_ANALYZED" and not has_valid_readme_sha256(record)
+
+
+def needs_readme_analysis(record: dict[str, Any]) -> bool:
+    """Return true when hashing or a repository-type classification refresh is required."""
+    if needs_readme_hash_analysis(record):
+        return True
+    # Reanalyse full text for legacy records whose hashed README has not yet supplied a type.
+    return record.get("readme_status") == "FETCHED_AND_ANALYZED" and is_unclassified_repository_type(record)
 
 
 def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, str, int]:
@@ -783,7 +786,9 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_analyzed_records": readme_hash_verified,
         "readme_hash_verified_records": readme_hash_verified,
         "readme_research_reviewed_records": readme_research_reviewed,
-        "readme_backlog_records": sum(1 for r in rows if needs_readme_analysis(r)),
+        "readme_backlog_records": sum(1 for r in rows if needs_readme_hash_analysis(r)),
+        "repository_type_review_backlog_records": sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED" and has_valid_readme_sha256(r) and is_unclassified_repository_type(r)),
+        "readme_analysis_queue_records": sum(1 for r in rows if needs_readme_analysis(r)),
         "actual_revenue_verified_records": sum(1 for r in rows if r.get("actual_revenue_verified") is True),
         "net_profit_verified_records": sum(1 for r in rows if r.get("net_profit_verified") is True),
         "evidence_status_counts": _count_by(rows, "evidence_status"),
@@ -818,7 +823,9 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- Excluded reference/resource records: {summary['excluded_reference_records']}",
         f"- Unclassified repository types held for review: {summary['unclassified_repository_type_records']}",
         f"- Unclassified records above the score threshold, held out of shortlist: {summary['unclassified_above_threshold_records']}",
-        f"- README backlog: {summary['readme_backlog_records']}",
+        f"- README SHA-256 backlog: {summary['readme_backlog_records']}",
+        f"- Hashed README records pending repository-type review: {summary['repository_type_review_backlog_records']}",
+        f"- Combined README/type analysis queue: {summary['readme_analysis_queue_records']}",
         f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
         f"- Independently verified net-profit records: {summary['net_profit_verified_records']}",
         "", "## Category counts", ""
@@ -839,6 +846,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "last_run_unique_candidates": stats.get("unique_repositories_seen", 0),
         "last_run_readmes_analyzed": stats.get("readmes_analyzed_this_run", 0),
         "readme_backlog_records": summary["readme_backlog_records"],
+        "repository_type_review_backlog_records": summary["repository_type_review_backlog_records"],
+        "readme_analysis_queue_records": summary["readme_analysis_queue_records"],
         "readme_hash_verified_records": summary["readme_hash_verified_records"],
         "actual_revenue_verified_records": summary["actual_revenue_verified_records"],
         "net_profit_verified_records": summary["net_profit_verified_records"],
