@@ -1,86 +1,83 @@
 # Project Continuity — Canonical State
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
-**Target repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Project version:** `1.0.0-fail-closed-repository-type-gate`  
+**Repository:** `manish91082-coder/revenue-repository-intelligence`  
 **Checkpoint:** `GRRI-PHASE-1-003`  
-**Last continuity update:** 2026-12-17  
-**Execution mode:** GitHub Actions; public GitHub repositories only  
-**Storage:** Git-managed JSONL, CSV, Markdown and JSON  
+**Version:** `1.1.0-expanded-discovery-taxonomy`  
+**Last updated:** 2026-12-17  
+**Execution:** GitHub Actions, public GitHub repositories only  
 **Paid dependencies:** None in the default scanner path  
-**TinyFish:** Explicitly excluded; do not use it.
+**TinyFish:** Excluded.
 
-## 1. Mission lock
+## Mission lock
 
-Discover and classify public GitHub repositories that can directly generate revenue or materially enable a revenue-generating operation. Maintain a continuously refreshed, evidence-led, category-wise registry for downstream technical/commercial diligence by Mission AI / Nexus Autonomous Cloud Work Engine.
+Discover and classify public GitHub repositories that can directly generate revenue or materially enable revenue generation. Maintain an evidence-led, searchable and category-wise registry for downstream diligence by Mission AI / Nexus Autonomous Cloud Work Engine.
 
-This repository is a scanner and intelligence registry only. It does not run discovered repositories, send outreach, publish content, trade, operate stores or move money.
+This repository is a research system only. It never executes discovered code, sends outreach, publishes content, trades, operates a store or moves money.
 
-## 2. Verified remote and Actions state
+## Verified project and execution state
 
-- Repository is public on `main`; full source, tests, workflow, docs and catalogue are published. The initial README-only commit is preserved.
-- Workflow `Revenue Repository Intelligence Scan` is active; daily schedule is 02:20 UTC (07:50 IST).
-- Run #13 succeeded. Run #14's scanner and artifact succeeded but its old direct push failed on a concurrent branch update. Run #15 succeeded after the fetch/rebase/retry safeguard.
-- Run #15: [49952656541](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541), completed 2026-12-17T02:01:03Z. Tests, scan, artifact upload and generated-data publication all passed.
-- Artifact: `revenue-repository-catalog-15`, ID `17071122302`. Generated-data commit: `356de3ac460943b0d0ff6823e31500454bc47e47`.
+- Repository is public on `main`; complete source, tests, taxonomy, workflow and catalogue are published.
+- Run #15 is the latest **completed successful full catalogue scan**: [49952656541](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541).
+- Run #15 uploaded artifact `revenue-repository-catalog-15` (ID `17071122302`) and published generated-data commit `356de3ac460943b0d0ff6823e31500454bc47e47`.
+- Run #16 failed at regression tests due to overlap between README hash backlog and type-review backlog.
+- Run #17 failed at regression tests because a test wrongly required unique owner/name values even though GitHub repository IDs are the canonical immutable identity.
+- Run #18: [49960177212](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212). Its regression tests have **passed**; its discovery scan was in progress at the last check. This run uses the 29-family scan config checked out from commit `297176040e62517b36d948b2de9b7fbe083bacf2`.
+- Search-taxonomy commit `16a476e0e24de3ea42795d94173700bd0ffd9ae3` expanded the config to 33 query families / 132 search passes. Run #19: [49960594103](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960594103) was queued at the last check; it will execute the expanded config after run #18 due workflow concurrency serialization.
+- The workflow now fetches and rebases generated-data commits before pushing, and retries publication up to three times. Run #15 verified this publication-race safeguard.
 
-## 3. Latest verified scan data (run #15)
+## Latest fully verified catalogue snapshot — run #15
 
-Report generated 2026-12-17T01:50:18Z; scan ID `20261217T015018Z`.
+Report: `data/reports/latest_summary.json`  
+Generated: `2026-12-17T01:50:18Z`  
+Scan ID: `20261217T015018Z`
 
 | Metric | Value |
 |---|---:|
 | Catalogue records | 7,879 |
-| Score-based revenue-relevant count before unknown-type gate | 3,873 |
+| Pre-fail-closed score-based relevant count | 3,873 |
 | Explicit reference/resource exclusions | 581 |
 | Software/infrastructure type | 6,290 |
 | Unknown/missing repository type | 1,008 |
-| Unknown-type records above threshold | 555 |
+| Unknown-type records above old threshold | 555 |
 | Typed software records above threshold (artifact audit) | 3,318 |
 | Search requests / results / unique seen | 116 / 7,206 / 3,542 |
-| README analyses this run | 1,500 |
-| Full raw-byte README hashes | 4,261 |
-| README pending / unavailable | 3,498 / 120 |
-| Independently verified revenue / net profit | 0 / 0 |
+| READMEs analysed in run | 1,500 |
+| Full raw-byte SHA-256 verified | 4,261 |
+| Hash backlog / unavailable | 3,498 / 120 |
+| Actual revenue / net profit independently verified | 0 / 0 |
 
-README integrity reconciles: 4,261 verified + 3,498 pending + 120 unavailable = 7,879. All financial verification flags remain false. Relevance scores are heuristics, not earnings or success probabilities.
+Hash accounting reconciles: 4,261 verified + 3,498 pending + 120 unavailable = 7,879. These are run #15 figures; run #18 has not yet published an updated report.
 
-## 4. Audit finding and corrective change
+## Quality corrections and identity rules
 
-The first hosted scan and catalogue audit found a ranking-integrity defect:
+1. `6ec7e344`: explicit resource/reference/security exclusions dominate metadata score merges. A common rankability gate excludes them from counts, top candidates and category index.
+2. `efc837a3`: workflow publication fetch/rebase/retry safeguard, verified by run #15.
+3. `10b38f88`: fail-closed candidate rule requires an explicitly classified `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`; unknown types stay out of the candidate shortlist.
+4. `628b3664`: separate README SHA-256 backlog from the broader README/type-review analysis queue. Hash metrics remain a non-overlapping integrity partition.
+5. `29717604`: detect owner/name reuse across different immutable GitHub repository IDs. Keep historical identities, mark older ones `SUPERSEDED_NAME_REUSE`, and exclude them from current ranking. A regression test covers the case.
+6. `16a476e0`: expanded discovery taxonomy from 29 to 33 families and 132 bounded passes, adding Laravel marketplace, hosting billing, WooCommerce marketplace and India UPI/Razorpay/GST payment searches.
 
-- README analysis correctly marked reference/resource directories and security-research collections as non-products.
-- A later same-revision metadata merge preserved the exclusion fields but then used `max(old_score, new_score)`, restoring high keyword scores.
-- The latest catalogue therefore contained 98 reference/resource directories and 4 security-research collections still above the revenue relevance threshold. The top-candidate list and category index could consequently show non-products as revenue candidates.
-- Affected records are still public research records, not financial claims, but the shortlist quality is compromised.
-
-Corrective implementation committed in `6ec7e344ba142a5e968c844cd8fdd31cef9f2a8e`:
-1. Explicit repository-type exclusions now dominate score aggregation and clamp scores below the configured threshold.
-2. One `is_rankable_candidate` predicate now governs summary counts, top candidates and category index inclusion.
-3. Two regression tests cover score reinflation during metadata merge and high-score excluded repository types.
-4. **Run #14 regression tests have passed.** Run [49952335294](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952335294) is still executing the discovery scan; its final report/artifact have not yet been inspected.
-
-## 5. Non-negotiable evidence boundaries
+## Evidence and safety rules
 
 - `actual_revenue_verified` and `net_profit_verified` remain false unless independently supported by human-reviewed primary evidence.
-- Stars, forks, downloads, GMV, order value, payment volume, trading volume, MRR screenshots and README claims are not net-profit evidence.
-- Read README files as untrusted text. Never run or install code, Docker images, scripts, Actions or notebooks from discovered repositories.
-- Public GitHub search is query-driven and capped; do not claim exhaustive coverage.
-- Display license, maintenance, source/security and operating-cost limitations before recommending any project for reuse.
+- README claims, stars, forks, downloads, GMV, order value, trading volume and payment volume are not net-profit proof.
+- Search results and README files are untrusted input. Never execute or install discovered code, Docker images, scripts, Actions or notebooks.
+- GitHub Search is query-driven and capped. Never claim exhaustive discovery.
+- License, maintenance, source/security, hosting/API costs, buyer need, settlement and net unit economics must be assessed before recommending reuse.
 
-## 6. Immediate next execution point
+## Exact next execution point
 
-**Resume at `GRRI-PHASE-1-003`: validate the fail-closed repository-type gate.**
+**Resume by validating run #18 and then run #19.**
 
-1. Require the new regression tests to pass.
-2. Confirm only explicitly classified software/infrastructure projects can enter the shortlist, summary count or category index.
-3. Confirm already-hashed records with unknown type are re-queued, and unknown types receive priority in the bounded README batch.
-4. Reconcile the next run's catalogue, type counts, README buckets and 0/0 financial verification.
-5. Continue README SHA-256 verification and commercial diligence only after quality gates pass.
+1. Inspect run #18 completion, artifact and generated commit. Confirm type gate excludes unknown and superseded repositories, and confirm name-reuse counts.
+2. Confirm run #18 hash backlog and type-review backlog are reported separately and reconcile to the 7,879-record snapshot plus any new discoveries.
+3. Inspect run #19, which uses 33 families / 132 passes. Confirm newly surfaced Aimeos, Paymenter and Dokan leads are either found and catalogued or recorded as search misses; do not invent records.
+4. Update this file, `docs/STATUS.md`, `data/state/next_actions.json` and the latest report only from observed run output.
+5. Continue the prioritized README/type-review backlog. Expand pages-per-query only after accuracy, deduplication and rate-limit checks pass.
 
-## 7. Recurring operation
+## Recurring operation
 
-- Daily Actions schedule: `20 2 * * *` UTC = 07:50 Asia/Kolkata.
-- Manual inputs: `pages_per_query` 1/2/3/5/10; `readme_limit` 100/300/500/1000/1500.
-- The workflow serializes runs, runs regression tests before scanning, uploads catalogue/report/state artifacts and commits generated `data/` outputs.
-- Keep README analysis bounded and respect GitHub Search rate limits.
+- Daily schedule: `20 2 * * *` UTC = 07:50 Asia/Kolkata.
+- Manual controls: 1/2/3/5/10 pages per query; README limit 100/300/500/1000/1500.
+- Workflow concurrency is serialized. Tests run before the network scan. Generated data is uploaded as an artifact and pushed after fetch/rebase.

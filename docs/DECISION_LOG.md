@@ -94,3 +94,19 @@
 - Require `SOFTWARE_OR_INFRASTRUCTURE_PROJECT` explicitly for shortlist/category eligibility. Keep unclassified records in the registry but out of candidate counts/top candidates/category index.
 - Re-queue successfully hashed records whose type remains unknown; prioritize unknown types ahead of ordinary README backlog. Do not repeatedly retry unavailable README records solely due to unknown type.
 - Added regression coverage for fail-closed ranking, README requeue after hashing, and unknown-type queue priority. Run #16 is the acceptance gate.
+
+
+## 2026-12-17 — GRRI-PHASE-1-003 — immutable repository identity and test recovery
+
+- Run #16 and #17 reached the test gate but failed on test assumptions; neither executed the discovery scan.
+- Run #18 passed the regression tests after separating the README SHA-256 backlog from the broader repository-type review queue.
+- A legitimate GitHub owner/name reuse was found: `InteliFactu/ventanilla-unica` exists in historical data under two different repository IDs. The immutable repository ID, not owner/name, is the primary identity key.
+- Added `repository_lifecycle_state`, name-reuse reconciliation and a test ensuring the older identity is marked `SUPERSEDED_NAME_REUSE` and omitted from active candidate ranking.
+- Run #18 is scanning. Its generated artifact/report is the acceptance gate for the reconciliation logic.
+
+## 2026-12-17 — GRRI-PHASE-1-003 — targeted discovery expansion
+
+- Added four query families to address discovery gaps found while inspecting current candidates: Laravel multivendor e-commerce, hosting billing/provisioning, WooCommerce marketplace plugins and India UPI/Razorpay/GST payments.
+- Search taxonomy expanded from 29 families / 116 requests to 33 families / 132 requests at one page per pass.
+- Added corresponding test assertion and updated README, architecture, execution plan and status. Run #19 is queued to execute this expanded plan.
+- Targeted GitHub metadata and README review identified three leads not present in the run-15 catalogue: `aimeos/aimeos-laravel` (MIT, 8,716 stars), `Paymenter/Paymenter` (MIT, 2,893 stars) and `getdokan/dokan` (license undeclared in GitHub metadata; review required). These remain leads until the expanded scan records them with raw README evidence.
