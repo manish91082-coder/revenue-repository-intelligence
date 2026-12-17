@@ -165,3 +165,15 @@ Every repository must record immutable source revision, README and license prove
 - `Paymenter/Paymenter` (ID 547094968, score 67, stars 2,895, README SHA-256 `0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2`) newly passes the exact gate and is added as P2 specialist hosting subscription billing, not a general marketplace or first billing ledger.
 - `aimeos/aimeos-laravel` and `getdokan/dokan` remain NOT_ATTEMPTED and are held outside the shortlist.
 - Machine intake and human queue are refreshed. Reconciliation action is complete. Candidate source/tests remain unexecuted.
+
+
+## Paymenter focused source audit — 17 December 2026
+
+- Source revision inspected: `Paymenter/Paymenter@e36ffddff4a713a9a3a9b7cfddf0eb924a275791`.
+- Decision remains **conditional hosting-billing component only**. It is not selected as a general billing core or India domestic payment engine.
+- Four P1 findings are recorded in the integration registry and human audit queue: India provider fit; refund remote/local atomicity and lack of explicit idempotency keys; Stripe webhook timestamp/event replay handling; Mollie invoice amount/currency verification.
+- Three P2 findings: incomplete provider fee/payout reconciliation; provisioning state set active before async server jobs complete (jobs use tries=1/timeout=120); provider refund/replay/settlement tests absent from inspected test files.
+- Positive evidence: MIT; invoice/subscription and gateway adapter architecture; payment transaction upsert with invoice lock; Stripe HMAC verification; PayPal provider signature verification; Mollie provider API status fetch; declared PHP 8.3/8.4 x SQLite/MariaDB CI matrix.
+- Official India provider restrictions checked: Stripe invite-only with local UPI/netbanking/BNPL/EMI unavailable; PayPal domestic receipt unavailable for India accounts; Mollie merchant onboarding restricted to EEA/Switzerland/UK. A custom India-compatible gateway is a separate required audit.
+- Candidate code/dependencies/tests were not executed; no production credentials or payments used.
+- Machine registry: `data/ecosystem/repository_integration_registry.json`; detailed human findings: `docs/AUDIT_INTAKE_QUEUE.md`.
