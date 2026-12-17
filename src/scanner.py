@@ -81,7 +81,14 @@ ACQUISITION_TERMS = [
 ]
 TRADING_TERMS = ["trading bot", "algorithmic trading", "market making", "arbitrage", "yield farming", "liquidity pool", "staking"]
 AUTOMATION_TERMS = ["automation", "automated", "workflow", "agent", "bot", "scheduler", "cron", "webhook", "background worker", "pipeline", "integration"]
-REVENUE_CLAIM_TERMS = ["we generated", "generated $", "generated revenue", "monthly recurring revenue", "mrr", "arr", "profit", "earnings", "gmv", "trading volume", "revenue generated", "customers pay"]
+# Revenue claims require explicit monetary/revenue context. Generic references to profit,
+# earnings, GMV or trading volume are not sufficient and create false positives.
+REVENUE_CLAIM_TERMS = [
+    "we generated", "generated $", "generated revenue", "monthly recurring revenue",
+    "mrr", "arr", "revenue generated", "customers pay", "net profit of $",
+    "gross profit of $", "profit of $", "earned $", "made $",
+    "annual recurring revenue", "monthly revenue of $"
+]
 
 CSV_FIELDS = [
     "repository_id", "full_name", "url", "description", "primary_language", "license_spdx",
@@ -144,8 +151,9 @@ REFERENCE_OR_DIRECTORY_PATTERNS = [
     r"\bperiodic table of code\b",
 ]
 OPPORTUNITY_DIRECTORY_PATTERNS = [
-    r"\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:internships|interview questions|job listings|job postings|online assessments)\b",
-    r"\b(?:summer|fall|spring|winter)[ -]20\d{2}[ -]internships\b",
+    r"\b(?:daily |weekly |regularly )?updated list of (?:tech company )?(?:oas?|internships|interview (?:questions|problems)|job listings|job postings|online assessments)\b",
+    r"\b(?:collection|list|directory|tracker) of (?:[^.\n]{0,100}\b)?(?:internships|interview (?:questions|problems)|online assessments|job listings|job postings)\b",
+    r"\b(?:summer|fall|spring|winter)[\s-]*20\d{2}[\s-]*internships\b",
     r"\binterview questions and problems\b",
 ]
 SECURITY_RESEARCH_PATTERNS = [
@@ -806,6 +814,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
     categories_count = {k: len(v) for k, v in by_category.items()}
     readme_hash_verified = sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED" and has_valid_readme_sha256(r))
     readme_research_reviewed = sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED")
+    readme_unavailable = sum(1 for r in rows if r.get("readme_status") == "NOT_FOUND_OR_UNAVAILABLE")
     research_snapshot = None
     research_snapshot_path = REPORT_DIR / "research_snapshot_summary.json"
     if research_snapshot_path.exists():
@@ -828,6 +837,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_analyzed_records": readme_hash_verified,
         "readme_hash_verified_records": readme_hash_verified,
         "readme_research_reviewed_records": readme_research_reviewed,
+        "readme_unavailable_records": readme_unavailable,
         "readme_backlog_records": sum(1 for r in rows if needs_readme_hash_analysis(r)),
         "repository_type_review_backlog_records": sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED" and has_valid_readme_sha256(r) and is_unclassified_repository_type(r)),
         "readme_analysis_queue_records": sum(1 for r in rows if needs_readme_analysis(r)),
@@ -844,6 +854,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "limitations": [
             "GitHub Search is query-driven and capped; this is not an exhaustive scan of every public repository.",
             "Repository-authored README content is not independent proof of revenue.",
+            "Relevance scores and top-candidate order are keyword-based triage signals, not commercial-viability or revenue verification.",
             "No repository source code is executed or fully audited by this scanner.",
             "actual_revenue_verified remains false until a human adds independent primary evidence."
         ]
@@ -867,6 +878,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- Unclassified records above the score threshold, held out of shortlist: {summary['unclassified_above_threshold_records']}",
         f"- Older repository identities superseded by owner/name reuse: {summary['superseded_name_reuse_records']}",
         f"- README SHA-256 backlog: {summary['readme_backlog_records']}",
+        f"- README files unavailable/not found: {summary['readme_unavailable_records']}",
+        f"- README accounting: {summary['readme_hash_verified_records']} verified + {summary['readme_backlog_records']} pending + {summary['readme_unavailable_records']} unavailable = {summary['catalog_total_records']} catalogue records",
         f"- Hashed README records pending repository-type review: {summary['repository_type_review_backlog_records']}",
         f"- Combined README/type analysis queue: {summary['readme_analysis_queue_records']}",
         f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
@@ -892,13 +905,16 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "repository_type_review_backlog_records": summary["repository_type_review_backlog_records"],
         "readme_analysis_queue_records": summary["readme_analysis_queue_records"],
         "readme_hash_verified_records": summary["readme_hash_verified_records"],
+        "readme_unavailable_records": summary["readme_unavailable_records"],
         "actual_revenue_verified_records": summary["actual_revenue_verified_records"],
         "net_profit_verified_records": summary["net_profit_verified_records"],
         "next_action": (
-            f"Classify {summary['unclassified_repository_type_records']} records with unknown repository type first, using the bounded README queue; {summary['readme_backlog_records']} README records remain pending overall."
-            if summary["unclassified_repository_type_records"] > 0 else
-            f"Continue README SHA-256 verification for {summary['readme_backlog_records']} pending records, then audit source, license, security, buyer demand and unit economics."
+            f"Prioritize {summary['repository_type_review_backlog_records']} hashed READMEs awaiting repository-type classification; {summary['readme_backlog_records']} README hashes remain pending and {summary['readme_unavailable_records']} README files are unavailable."
+            if summary["repository_type_review_backlog_records"] > 0 else
+            f"Continue raw-byte SHA-256 verification for {summary['readme_backlog_records']} unprocessed READMEs; {summary['readme_unavailable_records']} files are unavailable and {summary['unclassified_repository_type_records']} unknown-type repositories remain excluded from ranking."
             if summary["readme_backlog_records"] > 0 else
+            f"Investigate metadata and alternate README paths for {summary['unclassified_repository_type_records']} unknown-type repositories; {summary['readme_unavailable_records']} README files are unavailable and remain held out of ranking."
+            if summary["unclassified_repository_type_records"] > 0 else
             "Begin evidence-first commercial diligence on the highest-ranked candidates: inspect source, license, deployment/security, buyer demand, payment settlement and net unit economics."
         ),
         "last_report": f"data/reports/{TODAY}-summary.md"

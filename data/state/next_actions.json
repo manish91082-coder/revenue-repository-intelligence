@@ -1,86 +1,109 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-003",
+  "checkpoint": "GRRI-PHASE-1-004",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
-    "run_number": 15,
-    "run_id": 49952656541,
+    "run_number": 20,
+    "run_id": 49960847131,
     "conclusion": "success",
-    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49952656541",
-    "artifact_id": 17071122302,
-    "generated_data_commit": "356de3ac460943b0d0ff6823e31500454bc47e47",
-    "catalog_records": 7879,
-    "readme_hash_verified": 4261,
-    "readme_hash_backlog": 3498,
-    "readme_unavailable": 120,
+    "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960847131",
+    "artifact_id": 17075476740,
+    "artifact_name": "revenue-repository-catalog-20",
+    "generated_data_commit": "fd098bb779357a556f1fe2143b378efa07faac26",
+    "scan_id": "20261217T024407Z",
+    "query_families": 33,
+    "search_passes": 132,
+    "search_results_received": 8002,
+    "unique_repositories_seen": 4101,
+    "catalog_records": 9553,
+    "rankable_typed_software_leads": 5301,
+    "readme_hash_verified": 6160,
+    "readme_hash_backlog": 3236,
+    "readme_unavailable": 157,
+    "repository_type_review_backlog": 0,
+    "unknown_repository_types": 28,
+    "superseded_name_reuse_records": 2,
     "actual_revenue_verified": 0,
     "net_profit_verified": 0
   },
-  "latest_executions": [
+  "prior_executions": [
     {
       "run_number": 18,
       "run_id": 49960177212,
-      "status": "in_progress",
-      "regression_tests": "success",
-      "scanner": "in_progress",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212",
-      "head_sha": "297176040e62517b36d948b2de9b7fbe083bacf2",
+      "status": "success",
       "query_families": 29,
-      "search_passes": 116
+      "search_passes": 116,
+      "artifact_id": 17074577029,
+      "generated_data_commit": "a6aa18aba4b9f7b83e2fd3759e8d2e9a0c5f551b",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960177212"
     },
     {
       "run_number": 19,
       "run_id": 49960594103,
       "status": "cancelled_before_start",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960594103",
-      "reason": "Replaced while queued by newer pending run"
-    },
-    {
-      "run_number": 20,
-      "run_id": 49960847131,
-      "status": "pending",
-      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960847131",
-      "trigger_commit": "6b4023de70cfd05f91d19a09c37b2a7f8bc6c6fc",
-      "query_families": 33,
-      "search_passes": 132,
-      "workflow_safeguard": "Checkout ref main after concurrency slot is acquired"
+      "reason": "Replaced while waiting for serialized workflow concurrency; no scan ran",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49960594103"
     }
   ],
   "search_taxonomy": {
     "families": 33,
     "passes": 132,
-    "commit": "16a476e0e24de3ea42795d94173700bd0ffd9ae3"
+    "broadened_families": [
+      "Laravel ecommerce",
+      "Paymenter hosting",
+      "WooCommerce marketplace",
+      "Razorpay / UPI payment India"
+    ]
   },
+  "quality_corrections": {
+    "directory_false_positives": [
+      "vanshb03/Summer2027-Internships",
+      "perixtar/Tech-OA-Interview-Questions"
+    ],
+    "revenue_claim_precision": "Generic profit/earnings/GMV/trading-volume tokens removed; explicit revenue/monetary context required.",
+    "readme_accounting": "6160 verified + 3236 pending + 157 unavailable = 9553"
+  },
+  "targeted_leads": [
+    {
+      "full_name": "aimeos/aimeos-laravel",
+      "repository_id": "31541210",
+      "catalogue_status": "pending run #21 confirmation"
+    },
+    {
+      "full_name": "Paymenter/Paymenter",
+      "repository_id": "547094968",
+      "catalogue_status": "pending run #21 confirmation"
+    },
+    {
+      "full_name": "getdokan/dokan",
+      "repository_id": "80500715",
+      "catalogue_status": "pending run #21 confirmation"
+    }
+  ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-003-RUN18",
-      "action": "Inspect run #18 output, type-gate counts, hash/type queue reconciliation and name-reuse supersession",
-      "status": "IN_PROGRESS"
+      "id": "GRRI-PHASE-1-004-RUN21",
+      "action": "Run regression tests, execute 33-family scan, inspect artifact and generated-data publication",
+      "status": "AWAITING_WORKFLOW_TRIGGER"
     },
     {
-      "id": "GRRI-PHASE-1-003-RUN20",
-      "action": "Validate run #20 starts from latest main and completes 33 families / 132 passes; inspect artifact and data commit",
-      "status": "QUEUED",
-      "depends_on": "GRRI-PHASE-1-003-RUN18"
-    },
-    {
-      "id": "GRRI-PHASE-1-004-README",
-      "action": "Continue prioritized README hash and repository-type review queue after run #18/#20 reconcile",
+      "id": "GRRI-PHASE-1-005-README",
+      "action": "Continue bounded raw-byte README hashing and track unavailable READMEs separately",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-003-RUN20"
+      "depends_on": "GRRI-PHASE-1-004-RUN21"
     },
     {
-      "id": "GRRI-PHASE-1-005-QUALITY",
-      "action": "Audit the highest-ranked typed software candidates for licence, maintenance, source/security, deployment costs, buyer and payment pathway",
+      "id": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE",
+      "action": "Audit candidate source, license, maintenance, deployment/security costs, buyer demand, settlement and net unit economics",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-004-README"
+      "depends_on": "GRRI-PHASE-1-005-README"
     },
     {
       "id": "GRRI-PHASE-2-001-DOWNSTREAM",
-      "action": "Prepare separate evidence-led integration shortlist for Mission AI / Nexus; never execute discovered code in GRRI",
+      "action": "Prepare evidence-led Mission AI / Nexus integration shortlist; do not execute discovered repositories",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005-QUALITY"
+      "depends_on": "GRRI-PHASE-1-006-COMMERCIAL-DILIGENCE"
     }
   ]
 }

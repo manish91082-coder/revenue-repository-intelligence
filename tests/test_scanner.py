@@ -54,6 +54,22 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["repository_type"], "OPPORTUNITY_DIRECTORY")
         self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
 
+    def test_known_internship_directory_false_positive_is_excluded(self):
+        text = "Collection of Summer, Fall, Spring 2027 tech internships!"
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "vanshb03/Summer2027-Internships")
+        self.assertEqual(result["repository_type"], "OPPORTUNITY_DIRECTORY")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+    def test_interview_oa_directory_false_positive_is_excluded(self):
+        text = "Daily updated list of Tech Company OAs and Interview Problems. Save your time from finding them all over the internet."
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "perixtar/Tech-OA-Interview-Questions")
+        self.assertEqual(result["repository_type"], "OPPORTUNITY_DIRECTORY")
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+    def test_generic_profit_and_volume_terms_are_not_revenue_claim_evidence(self):
+        result = scanner.classify_text("A guide to improve profit margins and analyse trading volume.")
+        self.assertFalse(result["revenue_claims_detected"])
+
     def test_security_poc_collection_is_not_direct_monetization(self):
         text = "Reproduce DeFi hacked incidents using Foundry. A security research collection of exploit proof-of-concepts."
         result = scanner.apply_repository_type(scanner.classify_text(text), text, "SunWeb3Sec/DeFiHackLabs")
@@ -260,6 +276,8 @@ class PersistenceTests(unittest.TestCase):
         self.assertGreaterEqual(len(records), 41)
         # Repository ID is immutable; owner/name can legitimately be reused after deletion.
         self.assertEqual(len(identities), len(set(identities)))
+        self.assertEqual(len(unavailable), report["readme_unavailable_records"])
+        self.assertEqual(len(row for row in records if row.get("readme_status") == "NOT_ATTEMPTED"), report["readme_backlog_records"])
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]

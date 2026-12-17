@@ -119,3 +119,16 @@
 - Updated the workflow so each serialized scan checks out `main` only after acquiring its concurrency slot, not its potentially stale push-event SHA.
 - Workflow commit: `6b4023de70cfd05f91d19a09c37b2a7f8bc6c6fc`.
 - Run #20 is queued and will execute the 33-family / 132-pass taxonomy from current main. Its publication rebase still protects against concurrent documentation/data changes.
+
+
+## 2026-12-17 — GRRI-PHASE-1-004 — candidate precision, README accounting and search recall
+
+- Runs #18 and #20 completed successfully. Run #20 used 33 query families / 132 passes, saw 4,101 unique repositories and published 9,553 immutable repository IDs.
+- Audited run #20's artifact and found two opportunity-directory false positives in the software candidate pool: `vanshb03/Summer2027-Internships` and `perixtar/Tech-OA-Interview-Questions`. Added contextual filters and exact regression cases.
+- Found that generic `profit`, `earnings`, `GMV` and `trading volume` tokens could mislabel unrelated READMEs as self-reported revenue claims. Replaced them with explicit revenue/monetary-context phrases; claims remain separate from independently verified revenue.
+- The README integrity partition reconciled from records: 6,160 hashed + 3,236 pending + 157 unavailable = 9,553. Added an explicit unavailable metric and report equation to prevent silently omitted records.
+- Fixed misleading next-action semantics: unknown types whose README was unavailable cannot be classified via the hashed README review queue.
+- Broadened supplemental discovery phrases for Laravel ecommerce, hosting billing, WooCommerce marketplace and UPI/payment integration without changing the 33-family / 132-pass architecture.
+- Three leads were checked directly against GitHub metadata and README: `aimeos/aimeos-laravel` (ID 31541210), `Paymenter/Paymenter` (ID 547094968), and `getdokan/dokan` (ID 80500715). They are not inserted manually; run #21 must surface the IDs through normal discovery to be accepted.
+- Relevance scores are documented as keyword triage signals only. No actual revenue or net profit is independently verified.
+- Acceptance criterion: run #21's regression tests and resulting artifact must prove the new rules work before marking this checkpoint complete.

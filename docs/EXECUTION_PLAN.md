@@ -1,60 +1,62 @@
 # Execution Plan
 
-## Phase 0 — Bootstrap (current)
+## Phase 0 — Bootstrap — COMPLETE
 
 - [x] Define mission, scope and no-drift boundary.
-- [x] Define revenue capability and verification taxonomy.
-- [x] Design JSONL canonical storage plus CSV/Markdown/JSON outputs.
-- [x] Implement Python scanner and GitHub Actions workflow scaffold.
-- [x] Add tests and operating documentation.
-- [ ] Create public GitHub repository `manish91082-coder/revenue-repository-intelligence`.
-- [ ] Publish bootstrap files to default branch.
-- [ ] Verify the first GitHub Actions execution.
+- [x] Define revenue capability and evidence-verification taxonomy.
+- [x] Build JSONL canonical store plus CSV/Markdown/JSON exports.
+- [x] Implement scanner and GitHub Actions workflow.
+- [x] Publish source, tests, configuration and operating documentation.
+- [x] Create public repository and preserve initial commit.
+- [x] Verify hosted scans and rebase-safe data publication.
 
-## Phase 1 — First live scan
+## Phase 1 — Discovery engine — LIVE
 
-- [ ] Run default scan: 33 query families × 4 bounded search passes, one page per metadata/README/fork search pass.
-- [ ] Inspect query failures, API throttling and workflow duration.
-- [ ] Check deduplication and search provenance.
-- [ ] Check README coverage and backlog.
-- [ ] Review category distributions and false positives.
-- [ ] Freeze initial JSONL schema as v1.0 after first successful run.
+- [x] Run 33 query families × 4 bounded search passes, one page per pass.
+- [x] Run tests before discovery.
+- [x] Deduplicate by immutable GitHub repository ID.
+- [x] Maintain README raw-byte SHA-256 and bounded queue.
+- [x] Fail closed for unknown and excluded repository types.
+- [x] Reconcile owner/name reuse while preserving historical IDs.
+- [ ] Validate run #21 precision/recall fixes: directories, claim terms, README-unavailable metrics and broad queries.
+- [ ] Review false positives and false negatives from run #21 artifact.
 
-## Phase 2 — Expand discovery coverage
+## Phase 2 — Evidence-led catalogue quality
 
-- [ ] Use 2–3 pages per query where result diversity warrants it.
-- [ ] Add more search phrases from false-negative review.
-- [ ] Add a rotating strategy for queries with different `sort` and date windows.
-- [ ] Evaluate repository search and code search separately; code search requires a different quota and auth model.
-- [ ] Track query-to-repo yield, unique yield, duplicate rate and category coverage.
+- [ ] Continue bounded README hash coverage; retain the unavailable queue separately.
+- [ ] Review unknown type records with accessible metadata or newly available README evidence.
+- [ ] Add source-path and dependency metadata for high-priority leads without executing target code.
+- [ ] Track release/commit cadence, CI status, issue/PR health and known vulnerabilities.
+- [ ] Maintain a human review queue for license, deployment, security and business-model assumptions.
+- [ ] Add independent revenue-evidence records with reviewer provenance; never auto-promote flags.
 
-## Phase 3 — Deep verification and scoring
+## Phase 3 — Commercial reuse diligence
 
-- [ ] Add source-path inspection for high-priority projects (README only is insufficient for technical due diligence).
-- [ ] Add release, commit cadence, CI status, issue/PR health and dependency/security metadata.
-- [ ] Add human review queue for license, deployment, security and business model.
-- [ ] Add independent revenue-evidence records with explicit reviewer controls.
-- [ ] Build a reuse score distinct from revenue relevance and actual revenue evidence.
+- [ ] Build a reuse score distinct from revenue relevance and revenue evidence.
+- [ ] Audit full license and transitive dependency obligations.
+- [ ] Estimate deployment, hosting, model/API, payment, support and maintenance costs.
+- [ ] Validate buyer demand, distribution path, settlement, refunds, tax and net unit economics.
+- [ ] Produce reuse / fork / integrate / reject decisions with testable rationale.
 
-## Phase 4 — Integration intelligence
+## Phase 4 — Mission AI / Nexus integration intelligence
 
-- [ ] Map candidate repositories to Mission AI / Nexus capabilities.
-- [ ] Identify overlap, dependency chains and incompatible licenses.
-- [ ] Generate reuse/fork/reject decisions with testable rationale.
-- [ ] Produce integration plans only; no automatic deployment or transaction.
+- [ ] Map vetted candidates to concrete orchestration, billing, commerce, acquisition and operations capabilities.
+- [ ] Identify overlap, dependency chains and license conflicts.
+- [ ] Prepare integration plans only. No automatic deployment, outreach or transaction from GRRI.
 
-## Phase 5 — Scale architecture (only when necessary)
+## Phase 5 — Scale only when justified
 
-- [ ] If Git repository storage/clone size is no longer practical, migrate the canonical data store to PostgreSQL/object storage while retaining JSON exports.
-- [ ] Add a searchable UI only after catalog quality and volume justify it.
-- [ ] Add optional LLM-assisted classification only as a secondary layer, with deterministic baseline, source excerpts, spend cap and human override.
+- [ ] Increase pages per query only after deduplication, precision and rate-limit checks.
+- [ ] Introduce query rotation/date windows where evidence shows additional recall.
+- [ ] Migrate from Git-managed files only when repository size or access patterns justify it.
+- [ ] Add a searchable UI only after data quality and volume justify it.
 
 ## Acceptance criteria
 
-- Successful scheduled/manual workflow execution.
-- Repositories deduplicated and stored with source provenance.
-- Category index, JSONL, CSV, summary and state files all updated.
-- `actual_revenue_verified` never auto-promoted.
-- Scanner never executes discovered code.
-- Tests pass.
-- Workflow and data history are publicly accessible.
+- All tests pass before network discovery.
+- Search provenance, caps and failures are recorded.
+- JSONL, CSV, category index, reports and state update together.
+- README verified + pending + unavailable reconciles exactly to catalogue total.
+- Only explicitly typed software projects enter candidate ranking.
+- `actual_revenue_verified` and `net_profit_verified` never auto-promote.
+- No discovered code is executed.

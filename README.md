@@ -4,7 +4,7 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. The full scanner, 29 query families, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Actions run #15 succeeded, producing 7,879 records and 4,261 full-byte README hashes. The current quality gate holds unclassified repository types out of the commercial shortlist and prioritizes their README classification. TinyFish is excluded.**  
+Project status: **LIVE. The full scanner, 33 query families / 132 bounded search passes, 26-category taxonomy, regression tests and generated catalogue are published on `main`. Run #20 succeeded with 9,553 records and 6,160 raw-byte README SHA-256 hashes; 3,236 remain pending and 157 are unavailable. Run #21 validates improved directory filtering, evidence-claim precision and README accounting. TinyFish is excluded.**  
 Current checkpoint: `GRRI-PHASE-1-003`  
 Last updated: 2026-12-17
 
@@ -20,7 +20,7 @@ Build a continuously updated, searchable, category-wise intelligence registry of
 4. provide revenue-enabling infrastructure (AI agents, workflow automation, API monetisation, data services, developer tools, hosting);
 5. execute financial activity (algorithmic trading, market making, arbitrage, DeFi), with risk and realised-profit evidence clearly distinguished.
 
-The long-term objective is to identify reusable, maintained, legally usable and technically credible components for an autonomous revenue system such as Mission AI / Nexus Autonomous Cloud Work Engine. The registry itself is a research and decision-support system. It does not operate a business, send outreach, trade, or move money.
+The long-term objective is to identify reusable, maintained, legally usable and technically credible components for an autonomous revenue system such as Mission AI / Nexus Autonomous Cloud Work Engine. The registry itself is a research and decision-support system. Its rule-based relevance scores are discovery/triage signals, not commercial recommendations or proof of revenue. It does not operate a business, send outreach, trade, or move money.
 
 ## 2. What this system will and will not claim
 

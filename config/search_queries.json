@@ -439,7 +439,7 @@
     },
     {
       "category": "ecommerce_marketplace",
-      "query": "Laravel ecommerce marketplace multi vendor SaaS",
+      "query": "Laravel ecommerce",
       "metadata_sorts": [
         "updated",
         "stars"
@@ -447,14 +447,14 @@
       "readme_sorts": [
         "updated"
       ],
-      "readme_query": "Laravel ecommerce marketplace multi vendor",
+      "readme_query": "Laravel ecommerce",
       "fork_sorts": [
         "updated"
       ]
     },
     {
       "category": "hosting_infrastructure",
-      "query": "open source hosting billing panel subscription provisioning",
+      "query": "Paymenter hosting",
       "metadata_sorts": [
         "updated",
         "stars"
@@ -462,14 +462,14 @@
       "readme_sorts": [
         "updated"
       ],
-      "readme_query": "hosting billing panel subscriptions provisioning",
+      "readme_query": "hosting billing",
       "fork_sorts": [
         "updated"
       ]
     },
     {
       "category": "ecommerce_marketplace",
-      "query": "WooCommerce WordPress multi vendor marketplace plugin",
+      "query": "WooCommerce marketplace",
       "metadata_sorts": [
         "updated",
         "stars"
@@ -477,14 +477,14 @@
       "readme_sorts": [
         "updated"
       ],
-      "readme_query": "WooCommerce multivendor marketplace vendors commissions",
+      "readme_query": "WooCommerce marketplace",
       "fork_sorts": [
         "updated"
       ]
     },
     {
       "category": "payment_infrastructure",
-      "query": "India UPI Razorpay GST ecommerce payment open source",
+      "query": "Razorpay",
       "metadata_sorts": [
         "updated",
         "stars"
@@ -492,7 +492,7 @@
       "readme_sorts": [
         "updated"
       ],
-      "readme_query": "Razorpay UPI GST billing payments India",
+      "readme_query": "UPI payment India",
       "fork_sorts": [
         "updated"
       ]
