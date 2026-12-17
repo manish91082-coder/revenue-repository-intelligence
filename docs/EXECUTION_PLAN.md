@@ -149,3 +149,23 @@
 ## Current prioritization rule
 
 Do not add every catalogue candidate to the live architecture. Score audit intake candidates by: (1) direct buyer pain and willingness-to-pay evidence, (2) revenue path clarity, (3) license and distribution rights, (4) maintenance/security/CI quality, (5) dependency reproducibility, (6) time-to-first-customer, and (7) positive contribution margin potential. A repository earns integration only after all applicable promotion states in the Ecosystem Blueprint.
+
+
+## Phase 2B-003 — Prioritized audit intake and classifier precision — ACTIVE
+
+- [x] Recompute the exact Run #33 shortlist from the raw JSONL artifact: 1,464.
+- [x] Select 14 audit candidates from the verified shortlist and keep Aimeos/Paymenter/Dokan in a separate README-pending lane.
+- [x] Inspect Recurso's billing, GSTR-1/GSTR-3B, mapper, routes, ledger invariant CI and residency guard source.
+- [x] Record Recurso's outstanding CA/GSTN, ITC/CDNUR, network-egress, currency and NIC CancelIRN gaps.
+- [x] Inspect commerce/billing/provider/starter/ERP/lead-gen candidates: Saleor, Lago, Polar, Paymug, Meteroid, Velobase, OpenOutreach, Coolify, Openlane, ERPNext, Chatwoot, Dolibarr and workflow-template portfolio.
+- [x] Add human-readable and machine-readable audit intake files.
+- [x] Extend integration registry to 28 records, separating a workflow-template asset from deployable software.
+- [x] Stage classifier v2.3 type `WORKFLOW_TEMPLATE_COLLECTION` and two regression tests.
+- [ ] Merge v2.3 and verify the next scan; until then Run #33 v2.2 remains latest verified.
+- [ ] Continue v2.2 README hash and classifier refresh queues (9,940 hash pending; 4,426 classification refresh).
+- [ ] Re-verify README/license/current classifier for Aimeos, Paymenter, Dokan, Twenty and Listmonk.
+- [ ] Complete Recurso independent CA/GSTN, egress, currency, webhook and NIC cancellation diligence.
+- [ ] Complete file-level/transitive license, SBOM, security and CI/test audit for P0/P1 components.
+- [ ] Validate a real paid B2B Lead-to-Cash offer before deploying any broad stack.
+- [ ] Run candidate tests only after license, security and reproducibility gates, in isolated synthetic-data environments.
+- [ ] Build one thin vertical slice and reconcile provider settlement, refunds, fees and contribution economics.
