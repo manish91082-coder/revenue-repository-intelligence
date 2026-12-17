@@ -96,3 +96,16 @@ These are capability signals, not proof that a repository or its users earn mone
 ## Next gate
 
 Merge the v2.2 classifier change and its 3 new regression tests, run the workflow, verify the new artifact removes known API profile false positives while preserving first-party APIs/SDKs, then continue the README hash and classifier refresh queues in parallel with the deeper static repository audits.
+
+
+## Parallel repository audit expansion
+
+- Added 7 additional records to the integration registry: Dolibarr, ERPNext, Chatwoot, Activepieces, Kestra, Cashfree PHP SDK and Razorpay PHP SDK.
+- Current registry size: 15 records (12 software/component candidates and 3 third-party API profile exclusions).
+- Key decisions:
+  - ERPNext and Dolibarr are ERP alternatives; choose one source of truth.
+  - Activepieces is the first workflow-orchestration candidate for the service-led MVP; Kestra is the heavier data/event orchestration alternative. n8n remains on commercial-use hold.
+  - Chatwoot is a support/retention candidate; enterprise directory requires separate subscription licensing.
+  - Cashfree and Razorpay are payment SDK candidates only; no live gateway approval, merchant status, or fees verified.
+  - Cashfree's inspected API test samples include TODO/incomplete placeholders, so test coverage needs stronger independent validation.
+- Candidate code, dependencies, containers and project tests executed: **none**. GRRI scanner test step in Run #33 has succeeded; full scan/publish still in progress at the time of this checkpoint.
