@@ -349,8 +349,8 @@ class PersistenceTests(unittest.TestCase):
     def test_search_plan_covers_metadata_readme_and_forks(self):
         config = json.loads((ROOT / "config/search_queries.json").read_text(encoding="utf-8"))
         combinations = sum(len(row["metadata_sorts"]) + len(row["readme_sorts"]) + len(row["fork_sorts"]) for row in config["queries"])
-        self.assertEqual(len(config["queries"]), 29)
-        self.assertEqual(combinations, 116)
+        self.assertEqual(len(config["queries"]), 33)
+        self.assertEqual(combinations, 132)
 
 
 if __name__ == "__main__":

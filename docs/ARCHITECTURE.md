@@ -30,7 +30,7 @@
 
 ### Stage A: Search
 
-For each configured query family, run `updated` and `stars` search orders. Default one page (up to 100 results) per query-sort pair. The workflow keeps requests paced because GitHub Search has a separate rate limit. Search results are not a complete enumeration of all GitHub public repositories.
+For each of the 33 configured query families, run two metadata sorts (`updated`, `stars`), one README-content search and one fork-inclusive README-content search. Default one page (up to 100 results) per pass, for 132 bounded search requests. The workflow keeps requests paced because GitHub Search has a separate rate limit. Search results are not a complete enumeration of all GitHub public repositories.
 
 ### Stage B: Normalize and deduplicate
 

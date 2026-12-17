@@ -7,7 +7,7 @@
 | Area | Current state | Evidence |
 |---|---|---|
 | Mission and no-drift rules | COMPLETE | `docs/PROJECT_RULES.md` |
-| Search taxonomy | COMPLETE — 29 query families | `config/search_queries.json` |
+| Search taxonomy | COMPLETE — 33 query families | `config/search_queries.json` |
 | Category taxonomy | COMPLETE — 26 categories | `src/scanner.py`, `docs/CLASSIFICATION_TAXONOMY.md` |
 | Scanner and raw README SHA-256 | LIVE | Full raw response bytes hashed |
 | GitHub Actions workflow | ACTIVE | Daily + manual scan |

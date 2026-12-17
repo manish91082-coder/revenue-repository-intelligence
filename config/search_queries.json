@@ -436,6 +436,66 @@
         "updated"
       ],
       "readme_query": "bug bounty security rewards"
+    },
+    {
+      "category": "ecommerce_marketplace",
+      "query": "Laravel ecommerce marketplace multi vendor SaaS",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "Laravel ecommerce marketplace multi vendor",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "hosting_infrastructure",
+      "query": "open source hosting billing panel subscription provisioning",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "hosting billing panel subscriptions provisioning",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "ecommerce_marketplace",
+      "query": "WooCommerce WordPress multi vendor marketplace plugin",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "WooCommerce multivendor marketplace vendors commissions",
+      "fork_sorts": [
+        "updated"
+      ]
+    },
+    {
+      "category": "payment_infrastructure",
+      "query": "India UPI Razorpay GST ecommerce payment open source",
+      "metadata_sorts": [
+        "updated",
+        "stars"
+      ],
+      "readme_sorts": [
+        "updated"
+      ],
+      "readme_query": "Razorpay UPI GST billing payments India",
+      "fork_sorts": [
+        "updated"
+      ]
     }
   ]
 }

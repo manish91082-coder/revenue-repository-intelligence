@@ -13,7 +13,7 @@
 
 ## Phase 1 — First live scan
 
-- [ ] Run default scan: 26 query families × 2 sort orders, one page per query-sort pair.
+- [ ] Run default scan: 33 query families × 4 bounded search passes, one page per metadata/README/fork search pass.
 - [ ] Inspect query failures, API throttling and workflow duration.
 - [ ] Check deduplication and search provenance.
 - [ ] Check README coverage and backlog.
