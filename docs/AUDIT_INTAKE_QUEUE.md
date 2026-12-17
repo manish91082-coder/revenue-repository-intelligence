@@ -4,12 +4,14 @@
 **Source:** Run #33, classifier v2.2, 17 December 2026  
 **Curated cohort:** 14 repositories from the exact 1,464-record shortlist  
 **Separate README-pending leads:** 3  
+**Current catalogue:** Run #34, classifier v2.3 (17 December 2026)  
+**Frozen cohort source:** Run #33, classifier v2.2; refresh against Run #34 before promotion  
 **Candidate runtime tests:** 0  
 **Production-approved integrations:** 0
 
 ## Exact shortlist predicate
 
-The source shortlist was independently recomputed from Run #33's JSONL catalogue and equals **1,464**. The admission predicate requires:
+The frozen baseline shortlist was independently recomputed from Run #33's JSONL catalogue and equals **1,464**. Run #34 has since published a v2.3 catalogue with **1,484 reported README-verified relevance candidates**. Recompute the exact Run #34 admission predicate before changing this curated cohort or promoting new leads. The admission predicate requires:
 
 1. Repository type `SOFTWARE_OR_INFRASTRUCTURE_PROJECT`.
 2. Not a superseded owner/name identity.
@@ -87,4 +89,4 @@ These are high-fit leads but are **not** members of the current verified shortli
 
 Static source audit → file-level/transitive license review → security and secrets review → dependency lock/SBOM → isolated synthetic-data tests → adapter contract tests → real buyer and price validation → settlement/refund/fee reconciliation → production approval.
 
-No candidate repositories, scripts, actions, packages, workflows, containers or binaries have been executed. No candidate test suites have been run. No outreach or payment was attempted.
+Run #34 validates the GRRI scanner only (51 tests); no candidate repositories, scripts, actions, packages, workflows, containers or binaries have been executed. No candidate test suites have been run. No outreach or payment was attempted.
