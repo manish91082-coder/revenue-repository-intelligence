@@ -1,8 +1,8 @@
 # Current Project Status
 
 **As of:** 2026-12-17  
-**Checkpoint:** `GRRI-PHASE-1-007.2`  
-**Overall:** RUN #30 SUCCESSFUL; CLASSIFIER v2.1 AND README-INTEGRITY CANDIDATE GATE OPERATIONAL; ONE KNOWN API-PROFILE FALSE-POSITIVE CLASS STILL NEEDS FILTERING
+**Checkpoint:** `GRRI-PHASE-2-001`  
+**Overall:** RUN #30 IS LATEST VERIFIED SCAN; CLASSIFIER v2.2 PATCH AND ECOSYSTEM BLUEPRINT STAGED ON FEATURE BRANCH; NEXT SCAN PENDING MERGE
 
 ## Latest verified execution
 
@@ -103,3 +103,17 @@ Run #29 failed closed at tests before discovery. It exposed two stale fixtures. 
 - `actual_revenue_verified` and `net_profit_verified` remain false unless independently corroborated primary evidence is human-reviewed.
 - Discovered repositories are never executed or installed.
 - GitHub Search is query-driven and capped; this is not an exhaustive public-repository crawl.
+
+
+## Parallel revenue ecosystem workstream — GRRI-PHASE-2-001
+
+- Blueprint: [docs/ECOSYSTEM_BLUEPRINT.md](ECOSYSTEM_BLUEPRINT.md)
+- Machine-readable register: [data/ecosystem/repository_integration_registry.json](../data/ecosystem/repository_integration_registry.json)
+- Feature branch: [grri/phase-2-ecosystem-blueprint](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-ecosystem-blueprint)
+- Initial records: 8 (Aimeos, Paymenter, Dokan, Twenty, n8n, and three API Evangelist profile exclusions).
+- Integration states: Aimeos conditional primary commerce candidate; Paymenter hosting-billing candidate; Dokan alternative to Aimeos; Twenty CRM candidate with AGPL/file-level review; n8n held for commercial licensing; API Evangelist profile repositories excluded as products.
+- Candidate source execution, installation, builds and runtime tests: **not performed**. Only public README, license and selected manifest/config files were statically inspected.
+- Production-ready integrations: **0**. All components still require the promotion gates defined in the blueprint.
+- First preferred revenue validation path: sell a narrowly scoped B2B automation/implementation service, then connect CRM → offer/quote → invoice/payment adapter → delivery → settlement ledger. Do not build a full marketplace before validating a paying buyer and fulfilment model.
+- Aimeos is a candidate, not selected for deployment: multiple `dev-master` dependencies and no root composer.lock found at the inspected path; reproducibility/test inventory is open.
+- The next catalogue scan is pending merge of the classifier v2.2/test patch; Run #30 remains the latest verified scan.
