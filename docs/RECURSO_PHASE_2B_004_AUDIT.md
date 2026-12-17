@@ -27,6 +27,8 @@ The current issue is different and more material: **currency exponent support ex
 - `internal/core/domain/invoice.go` contains `Currency`, `ExchangeRate`, `BaseCurrencyTotal` and `BaseCurrency`, but a repository-wide code search for `BaseCurrencyTotal` / `base_currency_total` found only the domain declaration and migration; the current invoice-generation and posting paths inspected do not populate or consume a translated amount.
 - `docs/decisions/ADR-010-multi-currency-general-ledger.md` explicitly says foreign-currency documents are supported.
 
+**Test-coverage note:** the PostgreSQL GSTR-1 integration test `internal/adapter/db/gstr1_export_pg_test.go` seeds invoice and credit-note rows with currency fixed to `INR` and does not include a foreign-currency negative fixture. It skips when `TEST_DATABASE_URL` is not set. The existing fixture therefore does not prove that non-INR rows are excluded or converted.
+
 **Risk**  
 A non-INR invoice included in an India GST period can be converted by the mapper as if its minor units were INR paise. The exported GSTN amounts may therefore be incorrectly represented.
 
@@ -48,6 +50,8 @@ Add tests containing INR, JPY and KWD invoices so a non-INR document can never s
 
 **Risk**  
 The return-ready label would be misleading for a business that issues unregistered-recipient credit/debit notes. The missing records can cause GSTR-1 and other return calculations to diverge.
+
+**Test-coverage note:** `internal/service/gstr1_test.go` explicitly asserts that an unregistered-recipient credit note is skipped; the SQL export integration test only seeds a registered-recipient refund note. This is a known, tested exclusion, not an untested accidental omission.
 
 **Required gate**  
 Implement CDNUR categories (including the correct B2CL/export note types), source them from the credit-note repository, add fixture tests and reconcile GSTR-1 with GSTR-3B.
@@ -72,6 +76,8 @@ Add purchase-side bill/ITC ingestion, reconciliation and eligibility classificat
 - `internal/service/einvoice.go`, SHA `fbcb9c92d7bbfd6e9fe9db5d4b139626c2afad7f`: `CancelEInvoice` calls `gspAdapter.CancelIRN`; if it returns nil, it changes the local invoice `EInvoiceStatus` to `CANCELLED` and persists it.
 - `internal/service/einvoice_test.go`, SHA `f90c91fe063f1c696144b20da4a206e416f05a07`, tests service success through its mock GSP adapter; it does not prove the real NIC adapter cancels remotely.
 - GSTN's published FAQ says cancellation must be submitted through the Cancel API within 24 hours of reporting to IRP and is not permitted while a linked e-way bill is active or verified.
+
+**Test-coverage note:** `internal/service/einvoice_test.go` tests the service against a mock GSP that returns nil for cancellation. Its within-window fixture sets `CreatedAt` and `AckDate` to approximately the same time, so it does not expose the incorrect time base. There is no inspected integration test asserting a real NIC Cancel API response.
 
 **Risk**  
 The local application can state that an e-invoice was cancelled while the IRP still has an active IRN. That can create a direct mismatch between local accounting records and the government system.
