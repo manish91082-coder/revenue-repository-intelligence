@@ -246,3 +246,10 @@ The discovery catalogue is now paired with a second, stricter integration regist
 **Important distinction:** Run #31's 2,484 records are current-classifier README-verified relevance leads, not deployment-ready components. The integration register starts with 8 audited/held/excluded records. Production-ready integrations: 0; candidate repository runtime tests executed: 0; independently verified actual revenue and net profit: 0. Source audit work is static only.
 
 Run #31 used classifier v2.1. A v2.2 correction is staged on [grri/phase-2-ecosystem-blueprint-v2](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-ecosystem-blueprint-v2). It separates third-party API profile repositories from actual API products while retaining first-party API products and SDKs. The scan must run again after merge before v2.2 counts are reported.
+
+
+## Expanded revenue ecosystem repository audit
+
+The integration register now covers 12 software/component candidates plus 3 explicit third-party API profile exclusions. Added static audit records for Dolibarr, ERPNext, Chatwoot, Activepieces, Kestra, Cashfree PHP SDK and Razorpay PHP SDK. See [the detailed registry](data/ecosystem/repository_integration_registry.json) for source hashes, proposed connections, revenue pathways, licensing, dependency risks and next gates.
+
+Architecture decisions: ERPNext vs Dolibarr are alternatives for the single finance/inventory source of truth; Activepieces Community is the first workflow-orchestration candidate and Kestra is the heavier event/data alternative; Chatwoot is conditional for support/retention; Cashfree and Razorpay SDKs are payment adapters, not revenue generators. No candidate code or tests have been run. Run #33 regression tests have passed and catalogue discovery is still in progress.

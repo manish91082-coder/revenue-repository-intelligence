@@ -106,3 +106,22 @@ Every repository must have immutable source revision, readme/license/dependency 
 7. Build one thin vertical slice and reconcile provider settlement, refund, fees, fulfilment and contribution economics.
 
 Actual revenue/net profit remains independently verified at 0 / 0. The project is at repository selection and architecture stage, not live revenue operations.
+
+
+## Expanded repository audit — Phase 2B-002
+
+Seven additional repositories were statically inspected and added to the JSON register (12 software candidates/component adapters plus three explicit third-party API profile exclusions):
+- Dolibarr — GPL-3+ SMB ERP/CRM/stock/invoicing; dependency inventory in COPYRIGHT; CC BY 4.0 documentation images and trademark usage rules require care.
+- ERPNext — GPLv3 ERP for accounting, inventory and manufacturing; Python >=3.14 and Frappe >=17 development dependency in current pyproject; CI workflow uses a MariaDB test environment.
+- Chatwoot — MIT outside enterprise directory; enterprise/LICENSE requires a valid subscription/seat for production enterprise code; committed Gemfile.lock and frontend tests.
+- Activepieces — MIT core; Enterprise/cloud directory separately licensed; Bun lockfile and unit/E2E test scripts present.
+- Kestra — Apache-2.0 root project; Java 25 Gradle toolchain; Enterprise features/plugins need separate license mapping.
+- Cashfree PHP SDK — Apache-2.0; settlement, reconciliation and webhook verification docs inspected; generated API test source contains incomplete/TODO tests.
+- Razorpay PHP SDK — MIT; settlement/refund/webhook documentation and HMAC signature source/tests inspected; README's PHP support text appears dated.
+No new candidate source was executed, built or tested. Static test inventory is not test execution. See the updated [repository integration registry](../data/ecosystem/repository_integration_registry.json) for hashes, paths, intended revenue paths, connection contracts, risks and next gate.
+
+## Run #33
+- Workflow: [50037618256](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256).
+- At this checkpoint, regression-test step passed and repository discovery was still in progress.
+- Do not use Run #33 figures until artifact and catalogue commit are confirmed.
+- Run #31 remains the latest fully verified scan in this document; it ran with classifier v2.1. Run #32 failed before discovery due a historical-report test assumption; PR #3 corrected report version provenance. Run #33 will be the first attempt to validate v2.2.
