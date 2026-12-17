@@ -24,12 +24,15 @@ The implementation target is a logical collection backed by deterministic JSONL 
 data/catalog/
   CATALOG_MANIFEST.json
   shards/
-    000.jsonl
-    001.jsonl
-    ...
-    127.jsonl
-  repositories.csv                 # human review export
-  CATALOG_BY_CATEGORY.md            # browsable index
+    generations/
+      gen-<scan-id>/
+        000.jsonl
+        001.jsonl
+        ...
+        127.jsonl
+        repositories.jsonl.gz      # deterministic portable export
+  repositories.csv                  # human review export
+  CATALOG_BY_CATEGORY.md             # browsable index
 ```
 
 Initial layout: **128 deterministic shards**.
@@ -53,9 +56,9 @@ The manifest contains:
 
 1. **Read:** if a valid manifest exists, load only the listed shards and verify byte count, SHA-256, record count and global unique repository-ID count. Fail closed on mismatch; never silently skip a corrupt shard.
 2. **Migration fallback:** if no manifest exists, read the current `repositories.jsonl` as the one-time legacy source. Do not mix partial shards with the legacy file.
-3. **Write:** partition the merged record set deterministically, serialize each shard to a temporary file, fsync where supported, then atomically replace the target shard.
+3. **Write:** partition the merged record set deterministically into a new temporary generation directory, serialize each non-empty shard and its deterministic gzip export, fsync, verify all outputs, then atomically rename the generation directory.
 4. **Publish:** write the new manifest only after every shard passes verification. The manifest is the atomic pointer to the complete catalogue generation.
-5. **Export:** keep CSV and category Markdown as derived review artifacts. The full monolithic JSONL may remain in the Actions artifact for portability, but should not remain the canonical Git-tracked data object once the sharded migration is proven.
+5. **Export:** keep CSV and category Markdown as derived review artifacts. Each immutable generation includes `repositories.jsonl.gz`; the manifest records its byte count and SHA-256. The monolithic JSONL is only a one-time migration fallback and is removed after the first successful sharded publication.
 6. **Rollback:** preserve a manifest-backed prior generation or a recoverable Run #34 artifact until at least two consecutive sharded scans pass. Never delete the only recoverable legacy source during the first migration.
 
 ## 4. Required regression and migration tests
@@ -141,3 +144,10 @@ Local dedicated storage suite: **11/11 passed**.
 ### Final rollout decision
 
 Run #34 remains the canonical recoverable baseline. Merge this branch only after reviewing the complete diff. The first successful hosted sharded run is migration generation one. Keep that generation plus the previous/legacy source in Git history and Actions artifacts. A second consecutive hosted sharded success is required before treating the sharded format as fully established.
+
+
+## 10. Branch validation and isolated pull-request CI
+
+The staged branch now includes `.github/workflows/catalogue-storage-ci.yml`, which runs Python compile checks and all GRRI/storage unit tests on pull requests and on relevant pushes to main. It is intentionally separate from the discovery workflow: PR validation does **not** run a GitHub repository scan or write catalogue data.
+
+The local 11-test storage suite passed, and the complete Run #34 baseline migration preserved all 16,913 records and the exact 1,484-candidate shortlist, README accounting and repository-type distribution. The 128-shard implementation is staged; GitHub Actions PR validation is still pending. Main remains on the legacy format until the PR is merged and a hosted sharded scan succeeds.
