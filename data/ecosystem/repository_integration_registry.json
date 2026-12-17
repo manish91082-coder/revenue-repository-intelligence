@@ -916,7 +916,8 @@
         "razorpay_webhook_blob_sha": "ef423eaba473f71e7ff3a877bc108c2d50072692",
         "inbound_webhook_repository_blob_sha": "99adcaa1285865b46ff6b1ee20425f33eb28ac7b",
         "webhook_dedup_tests_blob_sha": "2479ab1d998b308b7dff68b9aa859711ca88f822",
-        "gstr1_export_does_not_filter_currency": true
+        "gstr1_export_does_not_filter_currency": true,
+        "gstr1_export_pg_test_blob_sha": "b0cfae5ebfe28faca0ff46f5d2acca0c7bdad443"
       },
       "risks": [
         "GSTR-1/GSTR-3B government export does not enforce/filter INR even though it maps minor units with /100; non-INR documents require conversion or exclusion.",
@@ -1072,7 +1073,13 @@
         "production_credentials_used": false,
         "production_approved": false,
         "actual_revenue_verified": false,
-        "net_profit_verified": false
+        "net_profit_verified": false,
+        "test_coverage_gaps": [
+          "GSTR-1 PostgreSQL export integration test seeds INR-only invoices/credit notes and has no non-INR negative fixture; it skips unless TEST_DATABASE_URL is configured.",
+          "GSTR-1 service unit test explicitly asserts unregistered-credit-note exclusion; CDNUR is a documented feature gap.",
+          "E-invoice cancellation unit test uses a mock GSP that returns nil and aligns CreatedAt with AckDate, so it does not detect a real NIC no-op or the wrong 24-hour time base.",
+          "Webhook dedup tests cover sequential duplicate delivery, not simultaneous concurrent deliveries or Razorpay event-ID header mutation."
+        ]
       }
     },
     {
