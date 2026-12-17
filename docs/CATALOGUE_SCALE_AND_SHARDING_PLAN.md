@@ -159,4 +159,14 @@ The local 11-test storage suite passed. PR CI Run #3 and main CI Run #4 each pas
 - PR CI Run #3 and main CI Run #4 each passed 62/62 tests; compile checks passed.
 - First hosted sharded scan: [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732), SUCCESS. Manifest, all shards, gzip export, identity preservation and main-tree publication passed independent reconciliation.
 - Run #35 catalogue: 17,804 records, 2,754 rankable candidates; 5,819 hashes verified, 11,792 pending and 193 unavailable. All 16,913 Run #34 IDs were preserved and 891 new IDs added.
-- Manifest and all 128 shard files are on main; legacy monolith is absent. Run #36 is the required second consecutive-success stability gate.
+- Manifest and all 128 shard files are on main; legacy monolith is absent. Run #36 passed the second consecutive-success stability gate; subsequent scans remain subject to integrity monitoring.
+
+
+## 12. Second hosted generation and stability acceptance — Run #36
+
+- [Run #36](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50074550088) completed SUCCESS; PR #9 merged with three added storage regressions.
+- PR CI #6 and main CI #7 each passed 65/65 total tests; storage suite contains 14 test cases.
+- Artifact 17126848271 SHA-256 `767691d93a9b8a09ae6841bf9f54dfd01a6f6481fa2ec8c8190a96853d4796a7` independently verified.
+- 18,844 records; all 128 shard digests, bytes and row counts verified; aggregate SHA-256 `88c4dfb71e44559fbb8c54cce324c28ea004e15bef80a39e4b0e2e9b92078654`; gzip SHA-256 `fc8a677463e969bc3c272841eca4314f526ede3afa4fcb6f2dc2ac43fecdc9d1`; full 18,844-record equivalence passed.
+- Run #35 prior generation retained (129 files); monolithic JSONL absent. Two-consecutive-hosted-success gate accepted. Continue integrity monitoring on later scans.
+- Full evidence: [RUN36_SHARDED_SCAN_AUDIT.md](RUN36_SHARDED_SCAN_AUDIT.md).
