@@ -135,6 +135,30 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(merged["business_model_candidates"], [])
         self.assertFalse(scanner.is_rankable_candidate(merged))
 
+    def test_repository_name_reuse_supersedes_older_identity(self):
+        records = {
+            "old-id": {
+                "repository_id": "old-id", "full_name": "example/reused-name",
+                "created_at": "2026-12-01T00:00:00Z",
+                "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+                "revenue_relevance": "DIRECT_MONETIZATION",
+                "revenue_relevance_score": 50,
+            },
+            "new-id": {
+                "repository_id": "new-id", "full_name": "example/reused-name",
+                "created_at": "2026-12-17T00:00:00Z",
+                "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+                "revenue_relevance": "DIRECT_MONETIZATION",
+                "revenue_relevance_score": 50,
+            },
+        }
+        scanner.reconcile_repository_name_reuse(records)
+        self.assertEqual(records["old-id"]["repository_lifecycle_state"], "SUPERSEDED_NAME_REUSE")
+        self.assertEqual(records["old-id"]["superseded_by_repository_id"], "new-id")
+        self.assertEqual(records["new-id"]["repository_lifecycle_state"], "ACTIVE")
+        self.assertFalse(scanner.is_rankable_candidate(records["old-id"]))
+        self.assertTrue(scanner.is_rankable_candidate(records["new-id"]))
+
     def test_rankable_candidate_fails_closed_for_unclassified_types(self):
         for record in (
             {"revenue_relevance_score": 100, "revenue_relevance": "DIRECT_MONETIZATION"},
@@ -232,9 +256,10 @@ class PersistenceTests(unittest.TestCase):
     def test_research_catalog_contains_unique_unverified_records_with_verified_hashes(self):
         path = ROOT / "data/catalog/repositories.jsonl"
         records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        names = [row["full_name"].lower() for row in records]
+        identities = [str(row.get("repository_id") or row["full_name"].lower()) for row in records]
         self.assertGreaterEqual(len(records), 41)
-        self.assertEqual(len(names), len(set(names)))
+        # Repository ID is immutable; owner/name can legitimately be reused after deletion.
+        self.assertEqual(len(identities), len(set(identities)))
         self.assertTrue(all(row.get("actual_revenue_verified") is False for row in records))
         self.assertTrue(all(row.get("net_profit_verified", False) is False for row in records))
         verified = [row for row in records if scanner.has_valid_readme_sha256(row)]

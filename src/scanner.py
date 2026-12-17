@@ -87,7 +87,7 @@ CSV_FIELDS = [
     "repository_id", "full_name", "url", "description", "primary_language", "license_spdx",
     "license_name", "license_review", "stars", "forks", "open_issues", "created_at", "updated_at",
     "pushed_at", "default_branch", "archived", "disabled", "is_fork", "parent_full_name", "topics", "categories", "category_labels",
-    "repository_type", "repository_type_reason", "revenue_relevance", "revenue_relevance_score", "classification_confidence", "automation_level",
+    "repository_type", "repository_type_reason", "repository_lifecycle_state", "superseded_by_repository_id", "revenue_relevance", "revenue_relevance_score", "classification_confidence", "automation_level",
     "revenue_capabilities", "business_model_candidates", "evidence_status", "actual_revenue_verified", "net_profit_verified",
     "revenue_capability_summary", "research_evidence_note", "research_caveat", "actual_revenue_verified_reason",
     "revenue_claims_detected", "readme_status", "readme_url", "readme_sha256", "readme_size_bytes", "readme_analyzed_at",
@@ -200,6 +200,8 @@ def is_unclassified_repository_type(record: dict[str, Any]) -> bool:
 def is_rankable_candidate(record: dict[str, Any]) -> bool:
     """Only classified software projects may enter the revenue-candidate shortlist."""
     if record.get("repository_type") != "SOFTWARE_OR_INFRASTRUCTURE_PROJECT":
+        return False
+    if record.get("repository_lifecycle_state") == "SUPERSEDED_NAME_REUSE":
         return False
     if record.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY":
         return False
@@ -343,6 +345,7 @@ def repository_record(item: dict[str, Any], query: str, sort: str, scope: str = 
         "schema_version": "1.0",
         "repository_id": repo_id,
         "full_name": full_name,
+        "repository_lifecycle_state": "ACTIVE",
         "url": item.get("html_url") or f"https://github.com/{full_name}",
         "description": compact(item.get("description"), 1200),
         "primary_language": item.get("language"),
@@ -631,6 +634,44 @@ def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, str, int]:
     )
 
 
+def reconcile_repository_name_reuse(records: dict[str, dict[str, Any]]) -> None:
+    """Keep immutable repository IDs, but exclude older identities when an owner/name is reused."""
+    by_name: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for key, row in records.items():
+        name = str(row.get("full_name") or "").strip().lower()
+        if name:
+            by_name.setdefault(name, []).append((key, row))
+
+    for name, entries in by_name.items():
+        identities = {str(row.get("repository_id") or key) for key, row in entries}
+        if len(identities) < 2:
+            continue
+
+        def recency(pair: tuple[str, dict[str, Any]]) -> tuple[dt.datetime, dt.datetime, str]:
+            key, row = pair
+            created = parse_dt(row.get("created_at")) or dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+            updated = parse_dt(row.get("updated_at")) or parse_dt(row.get("last_seen_at")) or created
+            return (created, updated, str(row.get("repository_id") or key))
+
+        active_key, active = max(entries, key=recency)
+        active_id = str(active.get("repository_id") or active_key)
+        active["repository_lifecycle_state"] = "ACTIVE"
+        active.pop("superseded_by_repository_id", None)
+        for key, row in entries:
+            if key == active_key:
+                continue
+            row["repository_lifecycle_state"] = "SUPERSEDED_NAME_REUSE"
+            row["superseded_by_repository_id"] = active_id
+            note = (
+                f"GitHub owner/name {name} was recreated under repository ID {active_id}; "
+                "this older repository identity is retained for history but excluded from current candidate ranking."
+            )
+            gaps = list(row.get("verification_gaps") or [])
+            if note not in gaps:
+                gaps.append(note)
+            row["verification_gaps"] = gaps
+
+
 def analyze_readme(record: dict[str, Any]) -> dict[str, Any]:
     text, url, _filename, digest, size_bytes = fetch_raw_readme(record["full_name"], record.get("default_branch") or "main")
     result = dict(record)
@@ -783,6 +824,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "excluded_reference_records": sum(1 for r in rows if r.get("repository_type") in EXCLUDED_REFERENCE_TYPES or r.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY"),
         "unclassified_repository_type_records": sum(1 for r in rows if is_unclassified_repository_type(r)),
         "unclassified_above_threshold_records": sum(1 for r in rows if is_unclassified_repository_type(r) and int(r.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])),
+        "superseded_name_reuse_records": sum(1 for r in rows if r.get("repository_lifecycle_state") == "SUPERSEDED_NAME_REUSE"),
         "readme_analyzed_records": readme_hash_verified,
         "readme_hash_verified_records": readme_hash_verified,
         "readme_research_reviewed_records": readme_research_reviewed,
@@ -823,6 +865,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- Excluded reference/resource records: {summary['excluded_reference_records']}",
         f"- Unclassified repository types held for review: {summary['unclassified_repository_type_records']}",
         f"- Unclassified records above the score threshold, held out of shortlist: {summary['unclassified_above_threshold_records']}",
+        f"- Older repository identities superseded by owner/name reuse: {summary['superseded_name_reuse_records']}",
         f"- README SHA-256 backlog: {summary['readme_backlog_records']}",
         f"- Hashed README records pending repository-type review: {summary['repository_type_review_backlog_records']}",
         f"- Combined README/type analysis queue: {summary['readme_analysis_queue_records']}",
@@ -942,6 +985,8 @@ def main() -> int:
         stats["unique_repositories_seen"] = len(seen_this_run)
         for key, new_row in seen_this_run.items():
             records[key] = merge_record(records[key], new_row) if key in records else new_row
+
+        reconcile_repository_name_reuse(records)
 
         # Work the oldest README-analysis backlog first so repeated scans do not starve smaller projects.
         backlog = []
