@@ -442,17 +442,23 @@
     {
       "id": "GRRI-PHASE-2B-033-AIMEOS-LOCKED-DEPENDENCY-RELEASE",
       "priority": "P1",
-      "status": "PIN_INVENTORY_RECORDED_TAG_PROVENANCE_AND_COMPOSING_APP_LOCK_PENDING",
+      "status": "STABLE_2026_10_RELEASE_GRAPH_VERIFIED_CONSUMING_APP_LOCK_LICENCE_SBOM_PENDING",
       "action": "Pin 10 internal dev-master dependencies, commit composer.lock, create SBOM and run locked CI.",
       "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
-      "report": "docs/AIMEOS_DOKAN_DELTA_AUDIT.md",
+      "report": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
       "direct_mutable_dependencies": 10,
       "transitive_mutable_dependencies": 1,
       "total_observed_mutable_dependencies": 11,
       "pin_manifest": "data/ecosystem/aimeos_dependency_pins.json",
       "plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
       "lockfile_target": "CONSUMING_LARAVEL_APPLICATION_ROOT",
-      "next_gate": "Verify stable tags/provenance; build disposable consuming Laravel root; resolve composer.lock and SBOM."
+      "next_gate": "Create consuming Laravel app, resolve full 2026.10 dependency graph, commit root composer.lock, composer audit, SBOM and locked CI.",
+      "stable_release_family": "2026.10",
+      "stable_root_version": "2026.10.2",
+      "stable_internal_packages": 11,
+      "stable_tag_manifest": "data/ecosystem/aimeos_dependency_pins.json",
+      "stable_tag_provenance": "Tag names resolved to commit SHAs; cryptographic tag signature checks not performed.",
+      "previous_dev_branch_snapshot": "10 direct + 1 transitive dev-master refs; not the selected stable deployment graph."
     },
     {
       "id": "GRRI-PHASE-2B-034-DOKAN-STRIPE-BLOCK-CHECKOUT",
@@ -503,6 +509,43 @@
       "tests_passed": 65,
       "storage_tests_passed": 14,
       "report": "docs/RUN36_SHARDED_SCAN_AUDIT.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-039-AIMEOS-COMPONENT-LICENCE-RECONCILIATION",
+      "priority": "P1",
+      "status": "OPEN_MAINTAINER_LEGAL_CLARIFICATION_REQUIRED",
+      "action": "Reconcile Composer SPDX declarations vs LICENSE headers for ai-admin-graphql (LGPL-3.0 vs LGPL-2.1), ai-cms-grapesjs (LGPL-3.0 vs LGPL-2.1), and ai-admin-mcp (LGPL-3.0-or-later vs LGPL-2.1). Obtain maintainer clarification; complete LGPL packaging/distribution review before production.",
+      "packages": [
+        "aimeos/ai-admin-graphql@2026.10.4",
+        "aimeos/ai-cms-grapesjs@2026.10.3",
+        "aimeos/ai-admin-mcp@2026.10.2"
+      ],
+      "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-040-INDIA-PSP-ADAPTER-AND-LEDGER",
+      "priority": "P1",
+      "status": "DESIGN_AND_ADAPTER_REQUIRED_NOT_IMPLEMENTED",
+      "action": "Design modern Cashfree/Razorpay adapter for Aimeos 2026.10; raw-body signature verification, durable atomic inbox, provider-event dedupe, amount/currency validation, idempotent authorize/capture/refund, partial refunds, settlement/bank reconciliation and append-only double-entry ledger. Do not use obsolete PHP5/7 Cashfree Omnipay package unchanged.",
+      "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-041-AIMEOS-CONSUMING-APP-LOCK-SBOM",
+      "priority": "P1",
+      "status": "CONSUMING_APP_ROOT_NOT_CREATED",
+      "action": "Create disposable Laravel 13 composition root for Aimeos 2026.10.2; resolve all stable components and transitive ranges, review minimum-stability and Symfony versions, commit composer.lock, generate SBOM, composer validate/audit/check-platform-reqs, clean locked install and CI matrix.",
+      "root_package": "aimeos/aimeos-laravel:^2026.10",
+      "root_lock_required": true,
+      "code_execution_boundary": "No Aimeos dependencies/code installed or executed before this isolated, explicit acceptance environment is established.",
+      "report": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md"
+    },
+    {
+      "id": "GRRI-PHASE-2B-042-SALEOR-COMMERCE-COMPARATOR",
+      "priority": "P2",
+      "status": "STATIC_COMPARISON_COMPLETE_COMPARATOR_ONLY",
+      "action": "Saleor 3.23.51 stable release compared with Aimeos 2026.10.2. Retain as headless/API-first comparator; do not run alongside Aimeos as a second catalogue/order master. Reopen only if polyglot/headless requirements justify PostgreSQL/Valkey/Celery/separate storefront/dashboard operational burden.",
+      "version": "3.23.51",
+      "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
     }
   ],
   "scanner_target_version": "2.3-workflow-template-collection-gated",
@@ -733,7 +776,7 @@
     "completed_at": "2026-12-17T13:09:43Z",
     "artifact_digest_verified": true
   },
-  "next_primary_gate": "AIMEOS_VS_SALEOR_ARCHITECTURE_AND_DEPENDENCY_PROVENANCE_COMPARISON",
+  "next_primary_gate": "AIMEOS_2026_10_CONSUMING_APP_LOCK_AND_THREE_COMPONENT_LICENCE_RECONCILIATION",
   "storage_stability": {
     "status": "VERIFIED_TWO_CONSECUTIVE_HOSTED_SHARDED_SUCCESSES",
     "runs": [
@@ -743,5 +786,15 @@
     "current_generation": "gen-20261217T142156Z",
     "previous_generation": "gen-20261217T125604Z",
     "integrity_error_count": 0
+  },
+  "commerce_architecture_decision": {
+    "date": "2026-12-17",
+    "primary": "aimeos/aimeos-laravel 2026.10.2 conditional",
+    "comparator": "saleor/saleor 3.23.51",
+    "dokan": "alternative_watch_only",
+    "cohort_count": 15,
+    "production_approvals": 0,
+    "runtime_tests": 0,
+    "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
   }
 }
