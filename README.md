@@ -237,3 +237,12 @@ The default search plan runs the metadata search in `name,description,topics` us
 ## Initial live discovery snapshot (2026-12-16)
 
 A connector-assisted discovery snapshot executed 58 broad and category-gap queries, then fetched public GitHub REST metadata and default-branch README/README.rst for 41 selected public repositories across 26 revenue-related categories. See [`docs/INITIAL_DISCOVERY_EVIDENCE.md`](docs/INITIAL_DISCOVERY_EVIDENCE.md) and [`data/reports/initial-discovery-evidence-2026-12-16.json`](data/reports/initial-discovery-evidence-2026-12-16.json). These records are a bounded research sample, not the first hosted automated scan. All 41 candidates currently have `actual_revenue_verified=false` and `net_profit_verified=false`; no customer settlement or net-profit evidence was independently audited. The imported README excerpts have been reviewed, but all 41 imported records still require a first-hosted-run raw-byte SHA-256 capture.
+
+
+## Revenue ecosystem architecture and repository integration
+
+The discovery catalogue is now paired with a second, stricter integration register. The new [Revenue Ecosystem Blueprint](docs/ECOSYSTEM_BLUEPRINT.md) defines the modular business architecture, event/API contracts, revenue pathways, settlement ledger, economics and admission gates. The machine-readable [Repository Integration Registry](data/ecosystem/repository_integration_registry.json) records each repository's proposed role, connection points, source evidence, license and dependency risks, test status and next gate.
+
+**Important distinction:** the 1,327 catalogue candidates are README-verified relevance leads, not deployment-ready components. The integration register starts with 8 audited/held/excluded records. Production-ready integrations: 0; repository runtime tests executed: 0; independently verified revenue/net profit: 0. Current source-audit work is static only.
+
+The Phase 2.2 classifier correction is currently staged on branch [grri/phase-2-ecosystem-blueprint](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-ecosystem-blueprint). It separates third-party API profile directories from actual software products while retaining first-party API products and SDKs. Run #30 remains the latest verified scan until the branch is merged and the workflow completes successfully.
