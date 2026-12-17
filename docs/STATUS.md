@@ -281,3 +281,12 @@ The staging/merge phase is complete. PR #8 merged to main; PR CI Run #3 and main
 ## Aimeos dependency-plan correction
 
 The Aimeos library's missing `composer.lock` is not itself a downstream deployment defect. The consuming Laravel application must own the authoritative lockfile. Ten direct plus one transitive `dev-master` requirements remain mutable; stable-tag provenance, consuming-app lock, SBOM and locked CI remain open. See [AIMEOS_DEPENDENCY_PINNING_PLAN.md](AIMEOS_DEPENDENCY_PINNING_PLAN.md).
+
+
+## Commerce architecture decision — Aimeos 2026.10 vs Saleor 3.23.51
+
+- Aimeos `2026.10.2` is the **conditional primary** for Laravel-centric commerce. Its ten direct internal components and one transitive base dependency have stable 2026.10 tags resolved to source commit SHAs.
+- Three component licence metadata/header mismatches remain P1 legal/maintainer clarifications: ai-admin-graphql, ai-cms-grapesjs, ai-admin-mcp. The consuming Laravel app must own the authoritative composer.lock; full solve, SBOM, composer audit and locked CI remain pending.
+- Saleor `3.23.51` is the headless API-first comparator. It has a stable `uv.lock`, explicit payment-app idempotency/refund contract, but requires PostgreSQL, Valkey/Redis, Celery, Uvicorn and separate storefront/dashboard operations. Deferred subscription webhooks are not immutable event snapshots.
+- India Cashfree/Razorpay adapters and independent ledger/settlement reconciliation are required for either platform.
+- Full decision: [AIMEOS_SALEOR_COMMERCE_DECISION.md](AIMEOS_SALEOR_COMMERCE_DECISION.md). Cohort remains 15; production approvals 0; candidate runtime tests 0.
