@@ -276,3 +276,29 @@ Do not claim that a target such as ₹1,000/day or ₹10 crore is achieved until
 - Production-ready integrations: **0**.
 
 The machine-readable repository-by-repository register is `data/ecosystem/repository_integration_registry.json`. Update that file whenever discovery yields a new candidate or a gate changes.
+
+
+## Phase 2B expanded module audit — 2026-12-17
+
+The ecosystem register now extends beyond commerce and CRM into ERP, support/retention, orchestration and Indian payment adapters. These are candidates with static source evidence, not deployment approvals.
+
+| Domain | Candidate | Intended role | Monetization path | Decision boundary |
+|---|---|---|---|---|
+| ERP / accounting / stock | ERPNext | Finance, stock, manufacturing and purchase/sales operations | Implementation, migration, customization, managed operations/support | GPLv3; Python >=3.14 and Frappe >=17 development dependency observed; CI is MariaDB-based. Compare against Dolibarr before choosing one ERP master. |
+| SMB ERP / CRM | Dolibarr | Contacts, quotations, invoices, order and stock workflows | Implementation, migration, managed hosting/support and custom modules | GPL-3+; dependency licenses documented in COPYRIGHT; images are CC BY 4.0 and Dolibarr brand usage has separate rules. Alternative to ERPNext, not co-master. |
+| Customer support / retention | Chatwoot | Omnichannel inbox, help centre and customer conversations | Support desk setup, migration and managed support/retention services | MIT outside enterprise/; enterprise/ has a separate production subscription license. Channel provider terms must be checked individually. |
+| Workflow automation | Activepieces | Event integrations, API workflows and controlled automations | Paid implementation, recurring workflow maintenance and connector development | MIT community core; enterprise/cloud code is commercially licensed. Exclude enterprise directories unless licensed. |
+| Event/data orchestration | Kestra | Scheduled and event-driven data/AI/infrastructure workflows | Data-pipeline implementation and managed orchestration support | Apache-2.0 root; Java 25 build observed; Enterprise features/plugins need separate license audit. Alternative to Activepieces for heavier pipelines. |
+| Payment adapter | Cashfree PHP SDK | Order/payment/refund/settlement/reconciliation and webhook verification | No direct revenue; enables collection and settlement of customer revenue | Apache-2.0; generated reconciliation/order API tests inspected include TODO/incomplete tests. Merchant KYC/terms and sandbox testing remain mandatory. |
+| Payment adapter | Razorpay PHP SDK | Payment/subscription/refund and settlement reporting with HMAC signature verification | No direct revenue; enables collection and settlement | MIT; repo has signature unit tests, not run; README PHP support text appears dated (through 8.1). Current SDK/API/merchant terms need confirmation. |
+
+### Expanded integration sequence
+
+1. CRM + service catalogue + quote/invoice.
+2. One provider payment adapter in sandbox; signed webhook intake, idempotency, refunds and settlement reconciliation.
+3. One ERP system as the finance/inventory source of truth, with canonical entity mappings.
+4. One workflow orchestrator for cross-service automation, least-privilege API credentials and human approval on money-moving operations.
+5. One support platform connected by customer/account IDs and order context.
+6. A revenue ledger that reconciles provider settlement, fees, refunds, chargebacks, bank credits and ERP postings.
+
+Do not deploy both ERPNext and Dolibarr as the same general-ledger/stock master; do not select both Activepieces and Kestra for the first thin workflow; do not assume provider SDK presence means merchant eligibility or payment rail access. All seven new records remain static-audit candidates/alternatives and no runtime tests were run.
