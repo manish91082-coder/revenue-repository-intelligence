@@ -171,3 +171,11 @@
 - Run #26 failed at two assertions before discovery: the table-noise test expected a payment category found only in a table (which the new overview extractor deliberately excludes); the type-requeue test failed to set the new classification version when simulating a completed refresh.
 - Updated both test expectations. No discovery scan or catalogue publication occurred in runs #25 or #26.
 - Run #27 is the next acceptance gate.
+
+
+## 2026-12-17 — GRRI-PHASE-1-005.3 — exact final test correction and run #28
+
+- Run #27 [49989076785] failed before discovery. An earlier broad text replacement had altered a similarly worded assertion elsewhere, but left the AWS SDK overview/table-noise test assertion at line 52 unchanged.
+- Replaced the exact assertion block. The test now confirms the overview retains the SaaS category while table-only payment terms do not create a payment category.
+- Run #28 [49989234488] checked out current main commit `d3fc3a68f8557bdb6c491a803a9497e316920fdd` and passed all 43 regression tests.
+- At the current checkpoint, run #28 discovery is in progress. No artifact or generated-data commit has been observed yet; do not mark the new classifier accepted until the artifact is audited.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-005.2",
+  "checkpoint": "GRRI-PHASE-1-005.3",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 24,
@@ -75,6 +75,22 @@
       "status": "failure_before_scan",
       "reason": "Two stale tests: table-only payment category expected to survive; classifier version marker omitted in requeue fixture",
       "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988716272"
+    },
+    {
+      "run_number": 27,
+      "run_id": 49989076785,
+      "status": "failure_before_scan",
+      "reason": "One stale AWS SDK table-noise assertion remained at test line 52",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989076785"
+    },
+    {
+      "run_number": 28,
+      "run_id": 49989234488,
+      "status": "in_progress",
+      "regression_tests": "success_43_of_43",
+      "scanner": "in_progress",
+      "head_sha": "d3fc3a68f8557bdb6c491a803a9497e316920fdd",
+      "url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488"
     }
   ],
   "search_taxonomy": {
@@ -115,15 +131,15 @@
   ],
   "next_actions": [
     {
-      "id": "GRRI-PHASE-1-005.2-RUN27",
-      "action": "Validate aligned tests; then execute 33-family scan and inspect artifact",
-      "status": "AWAITING_CODE_COMMIT"
+      "id": "GRRI-PHASE-1-005.3-RUN28",
+      "action": "Verify run #28 discovery, artifact, README accounting and safe publication; audit false-positive suppression",
+      "status": "IN_PROGRESS"
     },
     {
       "id": "GRRI-PHASE-1-006-README",
       "action": "Continue classification refresh and raw-byte README hashing as separate queues",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-005.2-RUN27"
+      "depends_on": "GRRI-PHASE-1-005.3-RUN28"
     },
     {
       "id": "GRRI-PHASE-1-007-COMMERCIAL-DILIGENCE",

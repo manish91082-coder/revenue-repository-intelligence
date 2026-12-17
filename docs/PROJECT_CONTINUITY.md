@@ -2,8 +2,8 @@
 
 **Project:** GitHub Revenue Repository Intelligence (GRRI)  
 **Repository:** `manish91082-coder/revenue-repository-intelligence`  
-**Checkpoint:** `GRRI-PHASE-1-005.2`  
-**Version:** `1.3.2-test-expectation-alignment`  
+**Checkpoint:** `GRRI-PHASE-1-005.3`  
+**Version:** `1.3.3-run28-discovery-acceptance`  
 **Last updated:** 2026-12-17  
 **Execution:** GitHub Actions; public GitHub repositories only  
 **Paid dependencies:** None in default scanner path  
@@ -66,10 +66,10 @@ These IDs came through normal scanner discovery, not manual insertion.
 
 ## Exact next execution point
 
-**Run #27: pass tests, then run the 33-family scan.**
+**Run #28: tests passed; verify 33-family scan, artifact and publication.**
 
 1. Confirm the committed scanner has the version constant, overview helper, scoped classifier and hard REVIEW_REQUIRED gate.
-2. Confirm run #27 tests pass before discovery.
+2. Confirm run #28's completed test pass and discovery/publishing result.
 3. Confirm run #26 completes 132 search requests and publishes the artifact/data commit.
 4. Verify plugin and job-list exclusions and that AWS SDK Ruby is no longer classed as direct monetization solely because of service-table rows.
 5. Confirm Aimeos, Paymenter and Dokan README records are raw-byte hashed and overview-scored.
@@ -90,9 +90,26 @@ These IDs came through normal scanner discovery, not manual insertion.
 - Serialized concurrency, latest-main checkout, tests-before-scan, artifact upload and rebase-safe publication remain mandatory.
 
 
+## Run #27 and #28 acceptance
+
+- Run #27: [49989076785](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989076785) failed before discovery because the exact table-noise assertion in the AWS SDK test remained unchanged; a prior replacement altered a similar earlier assertion instead.
+- The specific method is now fixed. It asserts the retained SaaS tag and confirms that the table-only payment category is absent.
+- Run #28: [49989234488](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488) checked out the latest commit and passed all 43 regression tests. The discovery step is currently in progress. No new artifact has appeared yet, so run #24 remains the latest successful dataset.
+
 ## Run #26 test correction
 
 - Run #26: [49988716272](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49988716272) failed at regression tests before discovery.
 - Failure 1: the overview-scoped test correctly omitted a table-only payment-services row, but the assertion still expected a payment category; now it asserts that the retained SaaS overview tag survives.
 - Failure 2: the type-requeue test switched repository type to a known value but did not set `classification_version`; updated to mark the simulated reclassification complete.
 - No catalogue refresh occurred. Run #24 remains the latest successful scan.
+
+
+## Current run #28 status
+
+- Run ID: `49989234488`; source/test commit: `d3fc3a68f8557bdb6c491a803a9497e316920fdd`.
+- Checkout latest main: PASS.
+- Python setup: PASS.
+- Regression tests: PASS, 43/43.
+- Discovery: IN PROGRESS.
+- Artifact upload and generated-data publication: PENDING.
+- Last known published scan remains run #24 until run #28 finishes successfully.
