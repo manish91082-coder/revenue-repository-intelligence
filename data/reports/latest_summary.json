@@ -1,96 +1,97 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T01:50:18Z",
+  "generated_at": "2026-12-17T02:33:03Z",
   "project": "GitHub Revenue Repository Intelligence",
   "scan_stats": {
-    "scan_id": "20261217T015018Z",
-    "scan_started_at": "2026-12-17T01:50:18Z",
+    "scan_id": "20261217T023303Z",
+    "scan_started_at": "2026-12-17T02:33:03Z",
     "status": "SUCCESS",
     "queries_attempted": 116,
     "search_results_received": 7206,
-    "unique_repositories_seen": 3542,
+    "unique_repositories_seen": 3604,
     "readmes_analyzed_this_run": 1500,
     "search_errors": []
   },
-  "catalog_total_records": 7879,
-  "revenue_relevant_records": 3873,
-  "excluded_reference_records": 581,
-  "readme_analyzed_records": 4261,
-  "readme_hash_verified_records": 4261,
-  "readme_research_reviewed_records": 4261,
-  "readme_backlog_records": 3498,
+  "catalog_total_records": 8730,
+  "revenue_relevant_records": 4324,
+  "excluded_reference_records": 702,
+  "unclassified_repository_type_records": 28,
+  "unclassified_above_threshold_records": 3,
+  "superseded_name_reuse_records": 2,
+  "readme_analyzed_records": 4876,
+  "readme_hash_verified_records": 4876,
+  "readme_research_reviewed_records": 4876,
+  "readme_backlog_records": 3718,
+  "repository_type_review_backlog_records": 0,
+  "readme_analysis_queue_records": 3718,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
   "evidence_status_counts": {
-    "CAPABILITY_DOCUMENTED": 2137,
-    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 3417,
-    "CAPABILITY_SIGNAL_IN_README": 1126,
-    "REFERENCE_CONTENT_ONLY": 469,
-    "SELF_REPORTED_REVENUE_CLAIM": 730
+    "CAPABILITY_DOCUMENTED": 2440,
+    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 3632,
+    "CAPABILITY_SIGNAL_IN_README": 1283,
+    "REFERENCE_CONTENT_ONLY": 600,
+    "SELF_REPORTED_REVENUE_CLAIM": 775
   },
   "relevance_counts": {
-    "AUDIENCE_OR_DEMAND_GENERATION": 79,
-    "CUSTOMER_ACQUISITION_AND_CONVERSION": 217,
-    "DIRECT_MONETIZATION": 3429,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 522,
-    "REVENUE_ENABLING_INFRASTRUCTURE": 413,
-    "REVIEW_REQUIRED": 3107,
-    "SPECULATIVE_FINANCIAL_ACTIVITY": 112
+    "AUDIENCE_OR_DEMAND_GENERATION": 96,
+    "CUSTOMER_ACQUISITION_AND_CONVERSION": 229,
+    "DIRECT_MONETIZATION": 3844,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 659,
+    "REVENUE_ENABLING_INFRASTRUCTURE": 496,
+    "REVIEW_REQUIRED": 3289,
+    "SPECULATIVE_FINANCIAL_ACTIVITY": 117
   },
   "repository_type_counts": {
-    "OPPORTUNITY_DIRECTORY": 12,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 555,
-    "SECURITY_RESEARCH_COLLECTION": 14,
-    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 6290,
-    "UNKNOWN": 1008
+    "OPPORTUNITY_DIRECTORY": 16,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 670,
+    "SECURITY_RESEARCH_COLLECTION": 16,
+    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 8000,
+    "UNKNOWN": 28
   },
   "category_counts": {
-    "ai_agents_automation": 1392,
-    "saas_billing": 1306,
-    "usage_based_billing": 149,
-    "payment_infrastructure": 1684,
-    "affiliate_referral": 968,
-    "lead_generation_sales": 575,
-    "marketing_automation": 316,
-    "content_automation": 348,
-    "content_monetization": 255,
-    "creator_membership": 425,
-    "ecommerce_marketplace": 1634,
+    "ai_agents_automation": 1481,
+    "saas_billing": 1440,
+    "usage_based_billing": 151,
+    "payment_infrastructure": 1907,
+    "affiliate_referral": 1077,
+    "lead_generation_sales": 616,
+    "marketing_automation": 320,
+    "content_automation": 357,
+    "content_monetization": 286,
+    "creator_membership": 454,
+    "ecommerce_marketplace": 1800,
     "print_on_demand": 130,
-    "digital_products": 119,
-    "api_developer_monetization": 71,
-    "data_services": 171,
-    "trading_quant": 348,
-    "defi_finance": 370,
-    "donations_fundraising": 308,
-    "booking_on_demand": 822,
-    "education_training": 73,
-    "hosting_infrastructure": 98,
-    "business_automation": 809,
-    "games_ad_monetization": 32,
-    "freelance_services": 192,
-    "open_source_funding": 687,
-    "bounty_rewards": 89
+    "digital_products": 132,
+    "api_developer_monetization": 67,
+    "data_services": 168,
+    "trading_quant": 353,
+    "defi_finance": 382,
+    "donations_fundraising": 325,
+    "booking_on_demand": 938,
+    "education_training": 81,
+    "hosting_infrastructure": 100,
+    "business_automation": 863,
+    "games_ad_monetization": 33,
+    "freelance_services": 200,
+    "open_source_funding": 785,
+    "bounty_rewards": 84
   },
   "top_candidates": [
     {
-      "full_name": "ripienaar/free-for-dev",
-      "url": "https://github.com/ripienaar/free-for-dev",
+      "full_name": "nexu-io/open-design",
+      "url": "https://github.com/nexu-io/open-design",
       "score": 100,
       "categories": [
+        "affiliate_referral",
         "ai_agents_automation",
-        "api_developer_monetization",
-        "business_automation",
-        "content_monetization",
-        "creator_membership",
-        "data_services",
         "ecommerce_marketplace",
-        "hosting_infrastructure",
         "marketing_automation",
+        "open_source_funding",
         "payment_infrastructure",
         "saas_billing"
       ],
-      "evidence_status": "SELF_REPORTED_REVENUE_CLAIM",
+      "evidence_status": "CAPABILITY_SIGNAL_IN_README",
       "actual_revenue_verified": false
     },
     {
@@ -415,23 +416,6 @@
       "actual_revenue_verified": false
     },
     {
-      "full_name": "wesbos/awesome-uses",
-      "url": "https://github.com/wesbos/awesome-uses",
-      "score": 100,
-      "categories": [
-        "ai_agents_automation",
-        "booking_on_demand",
-        "digital_products",
-        "ecommerce_marketplace",
-        "hosting_infrastructure",
-        "lead_generation_sales",
-        "payment_infrastructure",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_SIGNAL_IN_README",
-      "actual_revenue_verified": false
-    },
-    {
       "full_name": "eracle/OpenOutreach",
       "url": "https://github.com/eracle/OpenOutreach",
       "score": 100,
@@ -466,6 +450,22 @@
       "actual_revenue_verified": false
     },
     {
+      "full_name": "vanshb03/New-Grad-2027",
+      "url": "https://github.com/vanshb03/New-Grad-2027",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "booking_on_demand",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "hosting_infrastructure",
+        "lead_generation_sales",
+        "open_source_funding"
+      ],
+      "evidence_status": "CAPABILITY_SIGNAL_IN_README",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "0xMassi/webclaw",
       "url": "https://github.com/0xMassi/webclaw",
       "score": 100,
@@ -477,25 +477,6 @@
         "open_source_funding",
         "payment_infrastructure",
         "usage_based_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "avinash201199/founders-kit",
-      "url": "https://github.com/avinash201199/founders-kit",
-      "score": 100,
-      "categories": [
-        "affiliate_referral",
-        "ai_agents_automation",
-        "creator_membership",
-        "donations_fundraising",
-        "education_training",
-        "lead_generation_sales",
-        "marketing_automation",
-        "open_source_funding",
-        "payment_infrastructure",
-        "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
@@ -559,6 +540,24 @@
         "business_automation",
         "ecommerce_marketplace",
         "lead_generation_sales",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "mohitagw15856/pm-claude-skills",
+      "url": "https://github.com/mohitagw15856/pm-claude-skills",
+      "score": 100,
+      "categories": [
+        "ai_agents_automation",
+        "booking_on_demand",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "marketing_automation",
+        "open_source_funding",
         "payment_infrastructure",
         "saas_billing"
       ],
@@ -694,6 +693,22 @@
       "actual_revenue_verified": false
     },
     {
+      "full_name": "nexu-io/opendesign-tv",
+      "url": "https://github.com/nexu-io/opendesign-tv",
+      "score": 100,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "content_automation",
+        "content_monetization",
+        "ecommerce_marketplace",
+        "saas_billing",
+        "trading_quant"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "marcusquinn/aidevops",
       "url": "https://github.com/marcusquinn/aidevops",
       "score": 100,
@@ -706,22 +721,6 @@
         "lead_generation_sales",
         "payment_infrastructure",
         "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "nexu-io/opendesign-tv",
-      "url": "https://github.com/nexu-io/opendesign-tv",
-      "score": 100,
-      "categories": [
-        "affiliate_referral",
-        "ai_agents_automation",
-        "content_automation",
-        "content_monetization",
-        "ecommerce_marketplace",
-        "saas_billing",
-        "trading_quant"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
