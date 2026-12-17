@@ -188,6 +188,49 @@ The official AWS SDK for Ruby helps developers integrate with AWS services.
         self.assertIn("marketing_automation", result["categories"])
 
 
+    def test_api_evangelist_third_party_api_profiles_are_not_products(self):
+        text = """# Octane
+<!-- API-EVANGELIST-PROVENANCE:BEGIN -->
+**This is not our API.** This repository is an independent, third-party profile of a company's
+publicly available API surface. We profile this API; we do not operate it.
+<!-- API-EVANGELIST-PROVENANCE:END -->
+Usage-based pricing and monetization platform with a REST API for managing meters,
+pricing plans, customer entitlements, and real-time usage tracking for SaaS products.
+"""
+        result = scanner.apply_repository_type(scanner.classify_text(text), text, "api-evangelist/octane")
+        self.assertEqual(result["repository_type"], "THIRD_PARTY_API_PROFILE")
+        self.assertIn("third-party API profile", result["repository_type_reason"])
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertEqual(result["business_model_candidates"], [])
+        self.assertFalse(scanner.is_metadata_candidate_eligible(result))
+
+    def test_related_api_evangelist_profiles_are_excluded(self):
+        provenance = """API-EVANGELIST-PROVENANCE:BEGIN
+This is not our API. This repository is an independent, third-party profile of a company's
+publicly available API surface. We profile this API; we do not operate it.
+API-EVANGELIST-PROVENANCE:END"""
+        for full_name in ("api-evangelist/spod", "api-evangelist/polar-sh"):
+            result = scanner.apply_repository_type(scanner.classify_text(provenance), provenance, full_name)
+            self.assertEqual(result["repository_type"], "THIRD_PARTY_API_PROFILE")
+            self.assertFalse(scanner.is_metadata_candidate_eligible(result))
+
+    def test_genuine_api_product_and_sdk_are_not_filtered_as_profiles(self):
+        api_product = """A first-party hosted API product operated by this company.
+        Developers create API keys, consume metered endpoints, and subscribe to usage-based plans."""
+        product = scanner.apply_repository_type(
+            scanner.classify_text(api_product), api_product, "acme/hosted-api"
+        )
+        self.assertEqual(product["repository_type"], "SOFTWARE_OR_INFRASTRUCTURE_PROJECT")
+        self.assertEqual(product["revenue_relevance"], "DIRECT_MONETIZATION")
+
+        sdk_text = """Official Python SDK for Acme's API. This software authenticates and calls
+        our own hosted API product; it is maintained by the API operator."""
+        sdk = scanner.apply_repository_type(
+            scanner.classify_text(sdk_text), sdk_text, "acme/python-sdk"
+        )
+        self.assertEqual(sdk["repository_type"], "SOFTWARE_OR_INFRASTRUCTURE_PROJECT")
+
+
 class PersistenceTests(unittest.TestCase):
     def test_merge_cannot_reinflate_filtered_reference_score(self):
         old = {
