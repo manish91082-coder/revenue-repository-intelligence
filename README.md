@@ -129,7 +129,8 @@ See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONO
 │   └── settings.json
 ├── data/
 │   ├── catalog/
-│   │   ├── repositories.jsonl       # canonical deduplicated record store
+│   │   ├── CATALOG_MANIFEST.json    # checksummed pointer to current generation
+│   │   ├── shards/generations/      # deterministic 128-bucket JSONL generations
 │   │   ├── repositories.csv         # spreadsheet export
 │   │   └── CATALOG_BY_CATEGORY.md   # human-readable directory
 │   ├── reports/
@@ -162,7 +163,7 @@ See [Data model](docs/DATA_DICTIONARY.md), [Taxonomy](docs/CLASSIFICATION_TAXONO
 
 | Format | Location | Purpose | Why |
 |---|---|---|---|
-| JSONL | `data/catalog/repositories.jsonl` | Canonical master catalog, one repository per line | Append/merge friendly, diffable and suitable for large datasets |
+| Manifest + shards | `data/catalog/CATALOG_MANIFEST.json` and `data/catalog/shards/generations/<generation>/*.jsonl` | Canonical catalogue with 128 deterministic immutable-ID buckets and per-shard checksums | Avoids the monolithic 50 MB file; reads fail closed on manifest/shard mismatch |\n| Gzip JSONL | `data/catalog/shards/generations/<generation>/repositories.jsonl.gz` | Deterministic portable export of the full logical catalogue | One compressed artifact per generation; retained with its shard generation |
 | CSV | `data/catalog/repositories.csv` | Excel / Google Sheets review | Easy filtering, pivoting and manual triage |
 | Markdown | `data/catalog/CATALOG_BY_CATEGORY.md` | Human-readable public index | Browsable on GitHub without a database |
 | JSON | `data/reports/latest_summary.json` | Latest scan metrics | Machine-readable dashboard input |
@@ -193,7 +194,7 @@ To actually query GitHub locally, set `GITHUB_TOKEN` to a token with public read
 4. Open **Actions → Revenue Repository Intelligence Scan → Run workflow** for the first scan. Scheduled execution is daily at 02:20 UTC (07:50 IST).
 5. Review the run summary, commit and `data/catalog/` outputs.
 
-The workflow commits generated catalog files only when they change. Manual inputs: `pages_per_query` (1–10) and `readme_limit` (0–1500). Start with defaults; increase gradually after observing API quota and runtime.
+The scanner reads a valid manifest-backed shard generation. On the first migration only, when no manifest exists, it reads `repositories.jsonl`, publishes and verifies the 128-shard generation, then removes the legacy monolith. A present but corrupt manifest fails closed rather than silently falling back. The workflow commits generated catalog files only when they change. Manual inputs: `pages_per_query` (1–10) and `readme_limit` (0–1500). Start with defaults; increase gradually after observing API quota and runtime.
 
 ## 8. Evidence status and decision discipline
 
