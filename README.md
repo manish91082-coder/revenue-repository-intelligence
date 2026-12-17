@@ -4,7 +4,7 @@
 
 Repository owner target: `manish91082-coder`  
 Project slug: `revenue-repository-intelligence`  
-Project status: **LIVE. Run #24 succeeded with 11,136 catalogue records, 7,313 raw-byte README hashes and a 33-family / 132-pass discovery plan. Run #28 has passed all 43 regression tests and is executing the 33-family scan with overview-scoped scoring, a strict REVIEW_REQUIRED exclusion, job/plugin-directory filters and versioned README reclassification.**
+Project status: **LIVE. Run #28 succeeded with 12,635 catalogue records and 6,668 raw-byte README hashes. The v2.1 candidate gate now requires current-version classification and a valid README hash; metadata-only leads remain separate. Sponsor badges are excluded from funding signals, and category pages use overview-scoped revenue signals. Run #29 is the acceptance gate.**  
 Current checkpoint: `GRRI-PHASE-1-005.3`  
 Last updated: 2026-12-17
 

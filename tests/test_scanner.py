@@ -33,6 +33,26 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
         self.assertEqual(result["classification_confidence"], "INSUFFICIENT_SIGNAL")
 
+    def test_sponsor_badges_do_not_count_as_funding_evidence(self):
+        readme = """# OAuth2 client
+A Ruby wrapper for the OAuth 2.0 and OpenID Connect authorization frameworks.
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink)](https://github.com/sponsors/example)
+<a href="https://github.com/sponsors/example"><img src="https://img.shields.io/badge/sponsor-support-pink" alt="Sponsor"></a>
+"""
+        overview = scanner.extract_readme_signal_text(readme)
+        result = scanner.classify_text(readme, signal_text="example/oauth2 " + overview)
+        self.assertNotIn("Sponsor", overview)
+        self.assertNotIn("open_source_funding", result["revenue_signal_categories"])
+        self.assertEqual(result["revenue_relevance"], "REVIEW_REQUIRED")
+
+    def test_substantive_funding_section_remains_a_valid_signal(self):
+        readme = "# Maintainer funding\n\nWe accept recurring support through GitHub Sponsors and open-source grants."
+        overview = scanner.extract_readme_signal_text(readme)
+        result = scanner.classify_text(readme, signal_text="example/project " + overview)
+        self.assertIn("open_source_funding", result["revenue_signal_categories"])
+        self.assertEqual(result["revenue_relevance"], "DIRECT_MONETIZATION")
+
     def test_full_readme_tables_do_not_inflate_revenue_score(self):
         full_readme = """# AWS SDK for Ruby
 
@@ -68,7 +88,15 @@ The official AWS SDK for Ruby helps developers integrate with AWS services.
         self.assertEqual(b["repository_type"], "OPPORTUNITY_DIRECTORY")
 
     def test_review_required_records_never_enter_candidate_ranking(self):
-        row = {"repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT", "repository_lifecycle_state": "ACTIVE", "revenue_relevance": "REVIEW_REQUIRED", "revenue_relevance_score": 95}
+        row = {
+            "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "repository_lifecycle_state": "ACTIVE",
+            "revenue_relevance": "REVIEW_REQUIRED",
+            "revenue_relevance_score": 95,
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "a" * 64,
+            "classification_version": scanner.CLASSIFICATION_VERSION,
+        }
         self.assertFalse(scanner.is_rankable_candidate(row))
         row["revenue_relevance"] = "DIRECT_MONETIZATION"
         self.assertTrue(scanner.is_rankable_candidate(row))
@@ -216,17 +244,41 @@ class PersistenceTests(unittest.TestCase):
         self.assertTrue(scanner.is_rankable_candidate(records["new-id"]))
 
     def test_rankable_candidate_fails_closed_for_unclassified_types(self):
+        verified = {
+            "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "repository_lifecycle_state": "ACTIVE",
+            "revenue_relevance": "DIRECT_MONETIZATION",
+            "revenue_relevance_score": 42,
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "a" * 64,
+            "classification_version": scanner.CLASSIFICATION_VERSION,
+        }
         for record in (
             {"revenue_relevance_score": 100, "revenue_relevance": "DIRECT_MONETIZATION"},
             {"repository_type": None, "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 100},
             {"repository_type": "UNKNOWN", "revenue_relevance": "DIRECT_MONETIZATION", "revenue_relevance_score": 100},
         ):
             self.assertFalse(scanner.is_rankable_candidate(record))
-        self.assertTrue(scanner.is_rankable_candidate({
+        self.assertTrue(scanner.is_rankable_candidate(verified))
+
+    def test_metadata_only_lead_cannot_enter_verified_shortlist(self):
+        row = {
             "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "repository_lifecycle_state": "ACTIVE",
             "revenue_relevance": "DIRECT_MONETIZATION",
-            "revenue_relevance_score": 42,
-        }))
+            "revenue_relevance_score": 90,
+            "readme_status": "NOT_ATTEMPTED",
+        }
+        self.assertTrue(scanner.is_metadata_candidate_eligible(row))
+        self.assertFalse(scanner.is_rankable_candidate(row))
+        row.update({
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "a" * 64,
+            "classification_version": "2.0-overview-scoped",
+        })
+        self.assertFalse(scanner.is_rankable_candidate(row))
+        row["classification_version"] = scanner.CLASSIFICATION_VERSION
+        self.assertTrue(scanner.is_rankable_candidate(row))
 
     def test_rankable_candidate_excludes_reference_types_even_when_score_is_high(self):
         for repo_type in ("REFERENCE_OR_RESOURCE_DIRECTORY", "OPPORTUNITY_DIRECTORY", "SECURITY_RESEARCH_COLLECTION"):
@@ -237,8 +289,12 @@ class PersistenceTests(unittest.TestCase):
             }))
         self.assertTrue(scanner.is_rankable_candidate({
             "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "repository_lifecycle_state": "ACTIVE",
             "revenue_relevance": "DIRECT_MONETIZATION",
             "revenue_relevance_score": 42,
+            "readme_status": "FETCHED_AND_ANALYZED",
+            "readme_sha256": "b" * 64,
+            "classification_version": scanner.CLASSIFICATION_VERSION,
         }))
 
     def test_verified_readme_with_unknown_repository_type_is_requeued(self):

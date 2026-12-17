@@ -179,3 +179,15 @@
 - Replaced the exact assertion block. The test now confirms the overview retains the SaaS category while table-only payment terms do not create a payment category.
 - Run #28 [49989234488] checked out current main commit `d3fc3a68f8557bdb6c491a803a9497e316920fdd` and passed all 43 regression tests.
 - At the current checkpoint, run #28 discovery is in progress. No artifact or generated-data commit has been observed yet; do not mark the new classifier accepted until the artifact is audited.
+
+
+## 2026-12-17 — GRRI-PHASE-1-006 — README-integrity admission and badge precision
+
+- Run #28 completed successfully: 43 tests passed; 132 search requests; 8,806 results; 4,735 unique repositories seen; 12,635 catalogue records.
+- README partition: 6,668 verified + 5,801 pending + 166 unavailable = 12,635. 5,172 hashed rows still require v2.0 refresh.
+- The 6,134 historical score-qualified rows are not a vetted shortlist; metadata-only and stale-classification entries must be held out.
+- v2.1 candidate admission requires software type, non-superseded identity, positive non-review relevance, threshold score, raw-byte README hash, current classifier version and matching repository revision.
+- Sponsor-only Markdown/HTML badges are removed from README signal extraction; substantive funding prose remains eligible.
+- Candidate category pages use overview-scoped revenue signal categories only.
+- Metadata-eligible leads remain in the registry and a separately counted README-verification queue.
+- Actual revenue/net profit independently verified remains 0 / 0. Run #29 is the v2.1 acceptance gate.

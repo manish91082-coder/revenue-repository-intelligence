@@ -64,3 +64,12 @@
 - Only explicitly typed software with a non-REVIEW_REQUIRED relevance enters the candidate ranking.
 - `actual_revenue_verified` and `net_profit_verified` never auto-promote.
 - No discovered code is executed.
+
+
+## Phase 1 quality gate — v2.1
+
+- [ ] Require a full raw-byte README SHA-256 and current classifier version before candidate ranking.
+- [ ] Keep metadata-qualified but unverified leads in a separate queue.
+- [ ] Strip Sponsor/image badges from overview signals but retain substantive funding descriptions.
+- [ ] Use overview-scoped revenue-signal categories in category pages.
+- [ ] Validate all changes in run #29 before accepting the new candidate shortlist.

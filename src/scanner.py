@@ -36,7 +36,7 @@ STATE_PATH = STATE_DIR / "scan_state.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 NOW_ISO = NOW.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 TODAY = NOW.date().isoformat()
-CLASSIFICATION_VERSION = "2.0-overview-scoped"
+CLASSIFICATION_VERSION = "2.1-badge-and-readme-integrity-gated"
 README_SIGNAL_MAX_CHARACTERS = 8000
 
 # Categories are intentionally broad. A repository can belong to multiple categories.
@@ -214,8 +214,8 @@ def is_unclassified_repository_type(record: dict[str, Any]) -> bool:
     return record.get("repository_type") in (None, "", "UNKNOWN")
 
 
-def is_rankable_candidate(record: dict[str, Any]) -> bool:
-    """Only positively classified software projects may enter the candidate shortlist."""
+def is_metadata_candidate_eligible(record: dict[str, Any]) -> bool:
+    """Return true for a metadata/overview lead that still requires README verification."""
     if record.get("repository_type") != "SOFTWARE_OR_INFRASTRUCTURE_PROJECT":
         return False
     if record.get("repository_lifecycle_state") == "SUPERSEDED_NAME_REUSE":
@@ -223,6 +223,21 @@ def is_rankable_candidate(record: dict[str, Any]) -> bool:
     if record.get("revenue_relevance") in ("REFERENCE_OR_RESOURCE_DIRECTORY", "REVIEW_REQUIRED"):
         return False
     return int(record.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])
+
+
+def is_rankable_candidate(record: dict[str, Any]) -> bool:
+    """Only current, raw-byte-verified README classifications enter the public candidate shortlist."""
+    if not is_metadata_candidate_eligible(record):
+        return False
+    if record.get("readme_status") != "FETCHED_AND_ANALYZED":
+        return False
+    if not has_valid_readme_sha256(record):
+        return False
+    if record.get("classification_version") != CLASSIFICATION_VERSION:
+        return False
+    if record.get("pushed_at") and record.get("analyzed_pushed_at") != record.get("pushed_at"):
+        return False
+    return True
 
 
 def extract_readme_signal_text(text: str, max_characters: int = README_SIGNAL_MAX_CHARACTERS) -> str:
@@ -244,6 +259,14 @@ def extract_readme_signal_text(text: str, max_characters: int = README_SIGNAL_MA
             if re.search(r"</table>", line, flags=re.IGNORECASE):
                 in_html_table = False
             continue
+        # GitHub README badges (especially Sponsor shields) are not product capability evidence.
+        # Remove linked Markdown/HTML image badges while retaining substantive funding prose.
+        line = re.sub(r"\[!\[[^]]*\]\([^)]*\)\]\([^)]*\)", " ", line)
+        line = re.sub(r"!\[[^]]*\]\([^)]*\)", " ", line)
+        line = re.sub(r"<a\b[^>]*>\s*<img\b[^>]*>\s*</a>", " ", line, flags=re.IGNORECASE)
+        line = re.sub(r"<img\b[^>]*>", " ", line, flags=re.IGNORECASE)
+        line = re.sub(r"https?://img\.shields\.io/\S+", " ", line, flags=re.IGNORECASE)
+        line = line.strip()
         if not line:
             if output and output[-1] != "":
                 output.append("")
@@ -251,8 +274,6 @@ def extract_readme_signal_text(text: str, max_characters: int = README_SIGNAL_MA
         if line.startswith("|") or re.match(r"^[-| :]+$", line):
             continue
         if re.match(r"^!?\[[^]]*\]\([^)]*\)$", line):
-            continue
-        if re.match(r"^<img\b", line, flags=re.IGNORECASE):
             continue
         if len(line) > 1200:
             line = line[:1200]
@@ -704,7 +725,7 @@ def needs_readme_analysis(record: dict[str, Any]) -> bool:
 def readme_backlog_sort_key(record: dict[str, Any]) -> tuple[int, int, int, str, int]:
     """Prioritize unknown types, then candidate-quality refreshes, then oldest records."""
     type_priority = 0 if is_unclassified_repository_type(record) else 1
-    candidate_priority = 0 if is_rankable_candidate(record) else 1
+    candidate_priority = 0 if is_metadata_candidate_eligible(record) else 1
     return (
         type_priority,
         candidate_priority,
@@ -852,7 +873,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
     for row in rows:
         if not is_rankable_candidate(row):
             continue
-        for category in row.get("categories") or []:
+        # Use overview-scoped revenue signals, not incidental deep-README tags.
+        for category in row.get("revenue_signal_categories") or []:
             if category in by_category:
                 by_category[category].append(row)
 
@@ -861,7 +883,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "",
         f"> Auto-generated on {NOW_ISO}. Capability discovery only; this index is not proof of revenue or profitability.",
         "",
-        f"**Catalog records:** {len(rows)}  |  **Revenue-relevant records (score ≥ {CONFIG['minimum_revenue_relevance_score']}):** {sum(1 for r in rows if int(r.get('revenue_relevance_score') or 0) >= int(CONFIG['minimum_revenue_relevance_score']))}",
+        f"**Catalog records:** {len(rows)}  |  **README-verified candidate shortlist:** {sum(1 for r in rows if is_rankable_candidate(r))}",
         "",
         "## Evidence legend",
         "",
@@ -910,6 +932,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "scan_stats": stats,
         "catalog_total_records": len(rows),
         "revenue_relevant_records": sum(1 for r in rows if is_rankable_candidate(r)),
+        "metadata_candidate_leads_pending_readme_verification": sum(1 for r in rows if is_metadata_candidate_eligible(r) and not is_rankable_candidate(r)),
+        "current_classifier_readme_records": sum(1 for r in rows if r.get("readme_status") == "FETCHED_AND_ANALYZED" and has_valid_readme_sha256(r) and r.get("classification_version") == CLASSIFICATION_VERSION),
         "excluded_reference_records": sum(1 for r in rows if r.get("repository_type") in EXCLUDED_REFERENCE_TYPES or r.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY"),
         "unclassified_repository_type_records": sum(1 for r in rows if is_unclassified_repository_type(r)),
         "unclassified_above_threshold_records": sum(1 for r in rows if is_unclassified_repository_type(r) and int(r.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])),
@@ -929,13 +953,15 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "repository_type_counts": _count_by(rows, "repository_type"),
         "category_counts": categories_count,
         "top_candidates": [
-            {"full_name": r.get("full_name"), "url": r.get("url"), "score": r.get("revenue_relevance_score"), "categories": r.get("categories"), "evidence_status": r.get("evidence_status"), "actual_revenue_verified": r.get("actual_revenue_verified")}
+            {"full_name": r.get("full_name"), "url": r.get("url"), "score": r.get("revenue_relevance_score"), "categories": r.get("revenue_signal_categories"), "evidence_status": r.get("evidence_status"), "actual_revenue_verified": r.get("actual_revenue_verified")}
             for r in rows if is_rankable_candidate(r)
         ][:50],
         "limitations": [
             "GitHub Search is query-driven and capped; this is not an exhaustive scan of every public repository.",
             "Repository-authored README content is not independent proof of revenue.",
+            "Only current-version README records with a full raw-byte SHA-256 enter the candidate shortlist; metadata-only leads remain in a separate verification queue.",
             "Relevance scores and top-candidate order are keyword-based triage signals, not commercial-viability or revenue verification.",
+            "Sponsor badges alone are not substantive open-source funding evidence.",
             "No repository source code is executed or fully audited by this scanner.",
             "actual_revenue_verified remains false until a human adds independent primary evidence."
         ]
@@ -953,7 +979,9 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- README hash-verified in catalogue: {summary['readme_hash_verified_records']}",
         f"- Connector research README reviews: {summary['readme_research_reviewed_records']}",
         f"- Total catalog records: {len(rows)}",
-        f"- Revenue-relevant records (classified software only): {summary['revenue_relevant_records']}",
+        f"- README-verified candidate shortlist (current classifier only): {summary['revenue_relevant_records']}",
+        f"- Metadata candidate leads held pending README verification: {summary['metadata_candidate_leads_pending_readme_verification']}",
+        f"- READMEs classified with current version {CLASSIFICATION_VERSION}: {summary['current_classifier_readme_records']}",
         f"- Excluded reference/resource records: {summary['excluded_reference_records']}",
         f"- Unclassified repository types held for review: {summary['unclassified_repository_type_records']}",
         f"- Unclassified records above the score threshold, held out of shortlist: {summary['unclassified_above_threshold_records']}",
@@ -986,6 +1014,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "readme_backlog_records": summary["readme_backlog_records"],
         "repository_type_review_backlog_records": summary["repository_type_review_backlog_records"],
         "classification_refresh_backlog_records": summary["classification_refresh_backlog_records"],
+        "metadata_candidate_leads_pending_readme_verification": summary["metadata_candidate_leads_pending_readme_verification"],
+        "current_classifier_readme_records": summary["current_classifier_readme_records"],
         "readme_analysis_queue_records": summary["readme_analysis_queue_records"],
         "readme_hash_verified_records": summary["readme_hash_verified_records"],
         "readme_unavailable_records": summary["readme_unavailable_records"],

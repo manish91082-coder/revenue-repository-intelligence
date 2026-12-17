@@ -1,60 +1,54 @@
 # Current Project Status
 
 **As of:** 2026-12-17  
-**Checkpoint:** `GRRI-PHASE-1-005.3`  
-**Overall:** RUN #24 LATEST SUCCESSFUL CATALOGUE; RUNS #25–#27 FAILED CLOSED AT TESTS; RUN #28 TESTS PASSED AND DISCOVERY IS RUNNING
+**Checkpoint:** `GRRI-PHASE-1-006`  
+**Overall:** RUN #28 SUCCESSFUL; CLASSIFIER v2.0 VALIDATED; STRICT README-INTEGRITY CANDIDATE GATE v2.1 AWAITING ACCEPTANCE
 
 | Area | Current state | Evidence |
 |---|---|---|
-| Mission / no-drift rules | COMPLETE | `docs/PROJECT_RULES.md` |
 | Discovery taxonomy | LIVE — 33 families / 132 passes | `config/search_queries.json` |
-| Latest successful scan | RUN #24 | [Run 49965253506](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49965253506) |
-| Run #24 catalogue | 11,136 immutable repository IDs | Artifact ID `17075903642` |
-| README verified / pending / unavailable | 7,313 / 3,658 / 165 | Exact partition = 11,136 |
-| Classification refresh required | 7,313 hash-verified records | Separate from raw hash backlog |
-| Targeted leads ingested | Aimeos, Paymenter, Dokan | IDs 31541210 / 547094968 / 80500715 |
+| Latest successful scan | RUN #28 | [Run 49989234488](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488) |
+| Artifact | SUCCESS | ID `17085704677` |
+| Generated-data commit | `6d5885b03f638917f01fa0a78056aa342278428b` | Published after rebase |
+| Catalogue | 12,635 immutable IDs | Run #28 JSONL |
+| Search results / unique in run | 8,806 / 4,735 | No search errors |
+| README verified / pending / unavailable | 6,668 / 5,801 / 166 | Reconciles to 12,635 |
+| Classifier v2.0 current | 1,496 | 5,172 hashes await refresh |
+| Historical score-only candidate count | 6,134 | Not a verified shortlist |
+| Target leads discovered | Aimeos, Paymenter, Dokan | IDs 31541210 / 547094968 / 80500715 |
 | Actual revenue / net profit verified | 0 / 0 | Financial flags remain false |
-| Run #25 | FAILED at regression tests before scan | Missing helper/version constant and prior candidate gate in executed source |
-| Run #26 | FAILED before scan | Two stale test expectations |
-| Run #27 | FAILED before scan | One remaining table-noise assertion was still unchanged in committed test file |
-| Run #28 | TESTS PASS; DISCOVERY IN PROGRESS | [Run 49989234488](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/49989234488); 43 regression tests passed |
 
-## Last successful catalogue baseline
+## Run #28 quality findings
 
-Run #24 remains the latest successful published dataset:
+- Overview-scoped classifier reduced score saturation, and AWS SDK Ruby is now `REVIEW_REQUIRED`.
+- Official plugin catalogues and job/opportunity directories are excluded.
+- Sponsor badge images could still create an open-source funding signal for an otherwise unrelated repository.
+- Some high-score rows had unavailable or unprocessed READMEs and must remain discovery leads, not candidate shortlist entries.
 
-- 11,136 unique immutable repository IDs
-- README SHA-256 verified: 7,313
-- README hash pending: 3,658
-- README unavailable: 165
-- README partition: 7,313 + 3,658 + 165 = 11,136
-- Old score-qualified pool: 6,844, including 53 REVIEW_REQUIRED
-- Old score-100 rows: 863
-- Verified actual revenue / net profit: 0 / 0
+## v2.1 candidate admission contract
 
-The 6,844 historical candidate count is not a validated shortlist.
+The published shortlist now requires all of the following: explicit software type; non-superseded repository identity; relevance other than `REVIEW_REQUIRED` or reference; minimum score; `FETCHED_AND_ANALYZED` README; valid 64-character raw-byte SHA-256; current classifier version `2.1-badge-and-readme-integrity-gated`; and matching `pushed_at` / `analyzed_pushed_at` when both exist.
 
-## Precision correction now being tested
+Metadata-qualified leads that fail README/hash/version checks remain in a separate verification queue.
 
-The committed source contains:
-- `CLASSIFICATION_VERSION = 2.0-overview-scoped`
-- README overview extractor that skips tables, code fences and image-only rows
-- Relevance scoring from metadata plus concise overview, not incidental full-README table contents
-- Hard exclusion of `REVIEW_REQUIRED`
-- Filters for official plugin catalogues and job-list collections
-- Versioned reanalysis of old hashed READMEs
-- Separate counters for classification refresh and raw hash backlog
+Additional changes: sponsor-only Markdown/HTML badges are removed from the overview signal; substantive funding prose remains; candidate category pages use `revenue_signal_categories` rather than all deep-README tags.
 
-Run #28 passed all 43 tests. It has started discovery and README processing. It has not yet produced an artifact or generated-data commit, so its new catalogue metrics are not available yet.
+## Run #28 queue baseline
+
+- README hash pending: 5,801
+- Hashed v2.0 classification refresh: 5,172
+- Current v2.0 classification: 1,496
+- README unavailable: 166
+- Catalogue: 12,635
 
 ## Immediate next actions
 
-1. Verify run #28 finishes all 132 search requests and publishes artifact plus generated-data commit.
-2. Audit refreshed scores, REVIEW_REQUIRED exclusion, plugin/job directories and the AWS SDK table-noise case.
-3. Reconcile the README partition and classification-refresh backlog.
-4. Confirm Aimeos, Paymenter and Dokan README hashes.
-5. Continue remaining classification refreshes and raw README hashing as separate queues.
+1. Run #29 regression tests and the 33-family / 132-pass scan.
+2. Verify metadata-only and stale-classifier rows cannot rank.
+3. Verify Sponsor-only badges do not trigger funding signals, while a substantive Funding section does.
+4. Verify category pages use overview revenue signals only.
+5. Confirm Aimeos, Paymenter and Dokan progress through README hashing and current classification.
 
 ## Evidence boundary
 
-Stars, forks, downloads, README claims, GMV, payment volume and trading volume do not establish realized revenue or net profit. Neither financial verification flag is ever automatically promoted.
+A relevance score is a discovery signal, not an earnings prediction. Stars, forks, downloads, README claims, GMV, payment volume and trading volume do not prove revenue or profit. Discovered code is never executed.
