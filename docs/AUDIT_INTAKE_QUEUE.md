@@ -28,7 +28,7 @@ This proves discovery evidence integrity only. It does not prove source safety, 
 
 | Priority | Repository | Role | Decision |
 |---|---|---|---|
-| P0 | [recurso-dev/recurso](https://github.com/recurso-dev/recurso) | India-first SaaS billing, metering and ledger | Conditional first billing core; CA/GSTN, egress and currency gates remain |
+| P0 | [recurso-dev/recurso](https://github.com/recurso-dev/recurso) | India-first SaaS billing, metering and ledger | Conditional billing core only; P1 GST INR/CDNUR/ITC, NIC CancelIRN and functional-currency gates remain open |
 | P1 | [saleor/saleor](https://github.com/saleor/saleor) | Headless commerce and order API | Commerce alternative; heavy Python/Postgres/Valkey stack |
 | P1 | [getlago/lago](https://github.com/getlago/lago) | Usage billing and subscriptions | AGPL comparison hold; not co-selected with Recurso |
 | P2 | [polarsource/polar](https://github.com/polarsource/polar) | Hosted Merchant-of-Record provider | External provider only; India seller eligibility not confirmed |
@@ -62,10 +62,10 @@ Current source inspection confirms the following exists:
 - GSTR-1 v1 omits unregistered credit notes (CDNUR) and records an omission count.
 - GSTN Returns Offline Tool validation and independent Chartered Accountant sign-off are not evidenced.
 - Residency is documented and selected egress paths have unit tests, but network-level egress proof has not been run.
-- Single-functional-currency design and 3-decimal currency/recognition coverage need review.
-- NIC CancelIRN is described by the repository's own evidence as partial/soft no-op.
+- Current currency helper now implements 0/2/3 decimal exponents; this supersedes the old generic 3-decimal-support concern. The remaining blocker is the missing functional-currency enforcement at ledger posting and INR guard in GST exports.
+- NIC `CancelIRN` is not merely partial: current adapter returns `nil` without calling IRP, while `EInvoiceService` persists local `CANCELLED`. This is a P1 false-success issue.
 - An older India spec still says GSTR-3B is missing; current source/routes contradict that text, so documentation must be synchronized.
-- The project CI/test suite was inspected, not executed in this audit.
+- The CI workflow is configured for PostgreSQL/Redis migrations, `go test -race` and a non-skipped ledger invariant, but candidate test suites were not executed and no fresh CI pass was independently verified in this audit.
 
 ## Separate workflow-template asset lane
 
@@ -148,3 +148,23 @@ Both repositories have only eight tracked files and no test directory or CI work
 Official engineering references: [Cashfree signature verification](https://www.cashfree.com/devstudio/preview/pg/tools/webhookVerification), [Cashfree PHP integration](https://www.cashfree.com/blog/payment-gateway-integration-in-php/), [Razorpay webhook event IDs and idempotency](https://razorpay.com/blog/payment-gateway-webhooks-india/), [Razorpay security checklist](https://security.razorpay.com/security/checklist/).
 
 No candidate code or dependencies were executed or installed. No merchant credentials were used and no payment/refund was attempted.
+
+
+## Recurso: expanded Phase 2B-004 source audit
+
+The current-source review supersedes the earlier high-level note. Detailed file hashes, findings and acceptance gates are in [RECURSO_PHASE_2B_004_AUDIT.md](RECURSO_PHASE_2B_004_AUDIT.md).
+
+| Severity | Area | Current finding | Gate |
+|---|---|---|---|
+| P1 | GST INR handling | GSTR-1 query does not select/filter invoice currency; government mapper hardcodes minor-units-to-rupees at /100. Foreign currency documents are supported. | Enforce INR-only return input or translate with auditable FX provenance. |
+| P1 | GSTR-1 CDNUR | Unregistered credit/debit notes are explicitly skipped; no CDNUR output mapper. | Implement and reconcile CDNUR. |
+| P1 | GSTR-3B ITC | Purchase-side input credit is absent; ITC net fields are emitted as zero placeholders. | Model purchases and ITC eligibility. |
+| P1 | IRN cancellation | NIC adapter is a no-op returning nil; service then marks local invoice cancelled. | Implement real NIC Cancel API, e-way-bill guard and remote confirmation. |
+| P1 | Functional currency | ADR-010 says the one-currency-per-book guard is a follow-up; RecordInvoice posts invoice.Total with no currency enforcement. | Enforce or translate before posting. |
+| P2 | Webhook dedup | WasProcessed then process then MarkProcessed is not an atomic claim; concurrent duplicate failure events can repeat dunning/notification side effects. | Atomic inbox/lease and concurrency tests. |
+| P2 | IRN cancellation clock | 24-hour check uses Invoice.CreatedAt, not IRP acknowledgement/generation time. | Use AckDate with timezone-aware validation. |
+| P2 | Compliance and residency proof | Official GSTN schema/Offline Tool and CA validation not evidenced; self-host egress has unit tests but no network-level proof. | Official schema/CA and deployment egress acceptance. |
+
+**Currency correction:** the current `CurrencyExponent` helper supports 0-, 2- and 3-decimal currencies. This is not the outstanding risk. The outstanding issue is that the GST return mapper assumes INR paise and the ledger does not enforce its documented functional-currency boundary.
+
+Official references checked: [GST Portal GSTR-1 guide, including Table 9B CDNUR](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm); [GSTN FAQ, including IRN cancellation through Cancel API within 24 hours and active e-way-bill restriction](https://www.gstn.org.in/faqs-category-details).
