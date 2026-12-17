@@ -291,3 +291,6 @@ Classifier **v2.3** adds `WORKFLOW_TEMPLATE_COLLECTION` for JSON workflow portfo
 
 
 **Run #36 storage stability accepted:** 18,844 catalogue records; 128/128 verified shards; previous generation retained; 65/65 PR/main CI tests passed including 14 storage tests. [Run #36 audit](docs/RUN36_SHARDED_SCAN_AUDIT.md).
+
+
+**Aimeos 2026.10 vs Saleor 3.23.51:** Aimeos 2026.10 LTS is the conditional primary for Laravel-centric commerce; Saleor 3.23.51 is the headless/API-first comparator. Three Aimeos component licence metadata mismatches and the consuming-app lock/SBOM/India PSP gates remain open. See [architecture decision](docs/AIMEOS_SALEOR_COMMERCE_DECISION.md).
