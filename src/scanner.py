@@ -941,6 +941,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
 
     summary = {
         "schema_version": "1.0",
+        "classification_version": CLASSIFICATION_VERSION,
         "generated_at": NOW_ISO,
         "project": "GitHub Revenue Repository Intelligence",
         "scan_stats": stats,
