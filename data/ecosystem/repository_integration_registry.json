@@ -124,13 +124,25 @@
         "production_credentials_used": false
       },
       "next_gate": "PAYMENT_ADAPTER_AND_PROVISIONING_SOURCE_AUDIT",
-      "catalogue_shortlist_state": "MANUAL_README_INSPECTION_DONE; CATALOGUE_HASH_AND_CURRENT_CLASSIFICATION_PENDING",
+      "catalogue_shortlist_state": "V2_3_EXACT_PREDICATE_PASS",
       "integration_priority": 2,
       "catalogue_snapshot_run33": {
         "repository_id": "547094968",
         "score": 45,
         "readme_status": "NOT_ATTEMPTED",
         "license_spdx": "MIT"
+      },
+      "catalogue_snapshot_run34": {
+        "repository_id": "547094968",
+        "score": 67,
+        "stars": 2895,
+        "readme_status": "FETCHED_AND_ANALYZED",
+        "readme_sha256": "0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2",
+        "classification_version": "2.3-workflow-template-collection-gated",
+        "analyzed_pushed_at": "2026-12-10T19:34:32Z",
+        "pushed_at": "2026-12-10T19:34:32Z",
+        "exact_shortlist_member": true,
+        "note": "Catalogue license metadata remains null; MIT declaration is separately supported by manual LICENSE file inspection recorded in evidence."
       }
     },
     {
@@ -1128,8 +1140,8 @@
     {
       "full_name": "Redsf/n8n-workflows",
       "role": "WORKFLOW_TEMPLATE_ASSET_LIBRARY",
-      "decision": "TEMPLATE_ASSET_ONLY_RECLASSIFICATION_PENDING_V2_3",
-      "status": "STATIC_AUDIT_PARTIAL",
+      "decision": "TEMPLATE_ASSET_ONLY_NOT_DEPLOYABLE_RUNTIME",
+      "status": "WORKFLOW_TEMPLATE_COLLECTION_CONFIRMED_V2_3",
       "revenue_pathways": [
         "Use reviewed patterns in automation implementation projects",
         "Sell workflow configuration only after manual review"
@@ -1154,8 +1166,17 @@
         "static": "README, MIT license and validator description inspected; no workflows executed",
         "runtime_tests_executed": false
       },
-      "next_gate": "CLASSIFIER_V2_3_TEMPLATE_TYPE_AND_MANUAL_TEMPLATE_REVIEW",
-      "integration_priority": 14
+      "next_gate": "MANUAL_TEMPLATE_LICENSE_SECURITY_AND_CREDENTIAL_REVIEW",
+      "integration_priority": 14,
+      "catalogue_snapshot_run34": {
+        "repository_id": "1270822619",
+        "repository_type": "WORKFLOW_TEMPLATE_COLLECTION",
+        "revenue_relevance": "REFERENCE_OR_RESOURCE_DIRECTORY",
+        "score": 17,
+        "readme_sha256": "7b36c660cbc7c468c47b70d0eecf3d5c0dd66b6886f95cfefe2eb130c2a769a0",
+        "classification_version": "2.3-workflow-template-collection-gated",
+        "exact_shortlist_member": false
+      }
     }
   ],
   "pending_discovery_targets": [
@@ -1288,7 +1309,22 @@
     "latest_catalogue_classifier": "2.3-workflow-template-collection-gated",
     "current_reported_shortlist_size": 1484,
     "current_shortlist_exact_recomputation_required": true,
-    "next_priority": "Recompute exact Run #34 shortlist, then advance static audit; implement catalogue sharding before material growth."
+    "next_priority": "Recompute exact Run #34 shortlist, then advance static audit; implement catalogue sharding before material growth.",
+    "current_catalogue_run": 34,
+    "current_exact_shortlist_size": 1484,
+    "current_exact_shortlist_recomputed": true,
+    "current_software_audit_cohort_count": 14,
+    "template_asset_lane_count": 1,
+    "metadata_pending_readme_count": 2,
+    "software_audit_cohort_delta": {
+      "continuing_from_run33": 13,
+      "added": [
+        "Paymenter/Paymenter"
+      ],
+      "moved_to_asset_only": [
+        "Redsf/n8n-workflows"
+      ]
+    }
   },
   "current_execution": {
     "run_number": 34,
