@@ -301,6 +301,333 @@
         "runtime_tests_executed": false
       },
       "next_gate": "EXCLUDED_BY_CLASSIFIER_V2_2"
+    },
+    {
+      "full_name": "Dolibarr/dolibarr",
+      "role": "SMB_ERP_CRM_INVENTORY_INVOICING",
+      "decision": "CONDITIONAL_ERP_ALTERNATIVE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "ERP setup, implementation and data migration services",
+        "Managed ERP operations, updates, backups and support",
+        "Custom modules and process automation services"
+      ],
+      "proposed_connections": [
+        "Commerce/order system -> quote, invoice, order and stock movement exchange",
+        "CRM/support -> contact and customer account mapping",
+        "Payment adapter -> settled cash and invoice reconciliation",
+        "Analytics -> inventory turnover, receivables, margin and operations KPIs"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/Dolibarr/dolibarr/blob/develop/README.md",
+        "readme_blob_sha": "97017b6796ebe9e2b9e3c1f756c346ff7ad0a1c1",
+        "copying_url": "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
+        "copying_blob_sha": "e60008693e017bec1b4eb49c84be3898e26fcf2a",
+        "copyright_url": "https://github.com/Dolibarr/dolibarr/blob/develop/COPYRIGHT",
+        "copyright_blob_sha": "1a945ce108434172151c33abd1fbefc2c4f55207",
+        "license_declared": "GPL-3-or-later for Dolibarr; dependency-specific licenses are enumerated in COPYRIGHT; documentation images CC BY 4.0; Dolibarr/DoliStore trademark use governed by separate brand rules",
+        "feature_observation": "README documents contacts, quotes, invoices, orders, stock, HR, manufacturing and ERP/CRM functions. It describes partner support and third-party SaaS listings; those do not prove revenue for this project."
+      },
+      "risks": [
+        "GPL-3+ obligations require review before distributing modified/combined works; no proprietary relicensing assumption",
+        "COPYRIGHT enumerates many third-party libraries with MIT/BSD/LGPL/GPL-family licenses; preserve notices and verify complete current component inventory",
+        "Documentation images are CC BY 4.0; do not treat them as public domain",
+        "Dolibarr and DoliStore trademarks have separate usage rules",
+        "Root composer.json and phpunit.xml were not found at inspected paths; test/build inventory incomplete"
+      ],
+      "test_evidence": {
+        "static": "README, COPYING and COPYRIGHT inspected",
+        "test_suite": "Root phpunit.xml not found in inspected path; deeper test workflow inventory pending",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "COMPONENT_LICENSE_AND_MODULE_TEST_INVENTORY",
+      "integration_priority": 6
+    },
+    {
+      "full_name": "frappe/erpnext",
+      "role": "ERP_MANUFACTURING_INVENTORY_ACCOUNTING",
+      "decision": "CONDITIONAL_PRIMARY_ERP_CANDIDATE_PENDING_COMPARISON",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "ERP implementation and process-consulting fees",
+        "Manufacturing, inventory, accounting and workflow customization",
+        "Managed hosting, upgrades, backup and support retainers",
+        "Data migration and analytics/reporting projects"
+      ],
+      "proposed_connections": [
+        "Commerce -> customer, SKU, stock, sales order, purchase order and shipment events",
+        "Payment -> invoice payment status and settlement reconciliation",
+        "CRM/support -> account, contact, issue and service data",
+        "Revenue ledger -> general-ledger and cash reconciliation, without duplicating payment-provider records"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/frappe/erpnext/blob/develop/README.md",
+        "readme_blob_sha": "bb7a8bc2c33033e506dc5c15469aaacfe31ceee5",
+        "license_url": "https://github.com/frappe/erpnext/blob/develop/license.txt",
+        "license_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "manifest_url": "https://github.com/frappe/erpnext/blob/develop/pyproject.toml",
+        "manifest_blob_sha": "f844fcd6699e09c6b7e434b7cd4b1ef2e7e956c2",
+        "ci_workflow_url": "https://github.com/frappe/erpnext/blob/develop/.github/workflows/server-tests-mariadb.yml",
+        "ci_workflow_blob_sha": "a09e1665d86a0ce36635036d2ed10385d50fd312",
+        "license_declared": "GPL-3.0-or-later",
+        "runtime_observed": "Python >=3.14; Frappe framework dependency >=17.0.0-dev and <18.0.0; dependency set includes Unidecode, RapidFuzz, holidays, Google Maps, Plaid, YouTube, PDF parsing and bank statement packages",
+        "test_inventory": "A MariaDB CI workflow exists, with dedicated setup and test shards; it was inspected but not executed."
+      },
+      "risks": [
+        "Requires Frappe Framework and bench deployment architecture; runtime, DB, Redis, queue, workers and asset build need full infra sizing",
+        "Python >=3.14 and Frappe >=17 development branch are important compatibility constraints, verify release/stability before deployment",
+        "GPL obligations apply to distributed modified versions; confirm exact deployment/distribution model and all framework/dependency licenses",
+        "Complex system to operate; avoid adopting it just because features are broad",
+        "Do not run alongside Dolibarr as a competing master for finance/inventory in the same business"
+      ],
+      "test_evidence": {
+        "static": "README, GPL license, pyproject.toml and MariaDB test workflow inspected",
+        "test_suite": "Dedicated MariaDB CI setup/shards visible; tests not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "RELEASE_COMPATIBILITY_FRAMEWORK_AND_DEPENDENCY_AUDIT",
+      "integration_priority": 7
+    },
+    {
+      "full_name": "chatwoot/chatwoot",
+      "role": "CUSTOMER_SUPPORT_RETENTION_OMNICHANNEL",
+      "decision": "CONDITIONAL_SUPPORT_PLATFORM_CANDIDATE",
+      "status": "LICENSE_BOUNDARY_REVIEW_REQUIRED",
+      "revenue_pathways": [
+        "Customer support operations setup and migration services",
+        "Managed customer-success/support desk retainers",
+        "WhatsApp/email/web-chat support workflows for client businesses, subject to channel provider terms",
+        "Retention and renewal support services"
+      ],
+      "proposed_connections": [
+        "CRM -> customer identity and contact timeline",
+        "Commerce -> order and fulfilment context in support inbox",
+        "Chatwoot -> ticket/conversation, tags, SLA and escalation events",
+        "Workflow orchestrator -> notifications and approved service tasks",
+        "Analytics -> response time, resolution, repeat contact and retention metrics"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/chatwoot/chatwoot/blob/develop/README.md",
+        "readme_blob_sha": "d8b8ae7a2331ba9eb4002ea7d2911a4ae36bf297",
+        "license_url": "https://github.com/chatwoot/chatwoot/blob/develop/LICENSE",
+        "license_blob_sha": "d0425a707ab6f0cf06c9aa3c08e8edf5c64adc61",
+        "enterprise_license_url": "https://github.com/chatwoot/chatwoot/blob/develop/enterprise/LICENSE",
+        "enterprise_license_blob_sha": "3241a4ad0ed1783c35ee9569701dc9236d5ec41d",
+        "gemfile_url": "https://github.com/chatwoot/chatwoot/blob/develop/Gemfile",
+        "gemfile_blob_sha": "5945333112e8ec9c05f804d361bcc05942b61002",
+        "gemfile_lock_url": "https://github.com/chatwoot/chatwoot/blob/develop/Gemfile.lock",
+        "gemfile_lock_blob_sha": "62a461ca054111f82203eb6e5be20efb222a1cd8",
+        "package_json_url": "https://github.com/chatwoot/chatwoot/blob/develop/package.json",
+        "package_json_blob_sha": "9116c3515991963a593dd8128c118d271eb8f1fe",
+        "license_declared": "MIT outside enterprise/; enterprise/ uses separate Enterprise License requiring valid subscription/seat entitlement for production; third-party components preserve their own licenses",
+        "runtime_observed": "Ruby 3.4.13 and Rails 8.0.5.2 in Gemfile; package.json defines Vitest-based front-end test scripts; Gemfile.lock is committed"
+      },
+      "risks": [
+        "Enterprise directory and commercial feature boundaries must be excluded or licensed; MIT root license does not cover those folders",
+        "All bundled third-party gems/npm packages require SBOM and license inventory",
+        "WhatsApp, Instagram, email and other channel integrations depend on separate provider approvals, API terms and operational costs",
+        "High operational footprint: Rails, PostgreSQL, Redis, background jobs and object storage configuration",
+        "README claims and product feature list are not runtime verification"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE, enterprise/LICENSE, Gemfile, Gemfile.lock and package.json inspected",
+        "test_suite": "Vitest front-end tests and Ruby test tooling; not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "ENTERPRISE_BOUNDARY_CHANNEL_AND_SECURITY_AUDIT",
+      "integration_priority": 8
+    },
+    {
+      "full_name": "activepieces/activepieces",
+      "role": "WORKFLOW_AUTOMATION_ORCHESTRATION",
+      "decision": "PRIMARY_COMMUNITY_CORE_ORCHESTRATOR_CANDIDATE",
+      "status": "LICENSE_BOUNDARY_REVIEW_REQUIRED",
+      "revenue_pathways": [
+        "Deliver paid automation implementation projects",
+        "Monthly workflow maintenance, monitoring and integration support",
+        "Develop and maintain client-specific connector pieces",
+        "Reduce internal fulfilment and operating cost; only commercialize hosted/enterprise features when separately licensed"
+      ],
+      "proposed_connections": [
+        "CRM lead and customer events -> workflow triggers",
+        "Commerce/billing -> order, payment, refund and subscription events",
+        "ERP -> inventory, invoice and fulfilment actions",
+        "Chatwoot -> approved support and notification workflows",
+        "Ledger -> append-only event handoff only; never autonomous ledger edits without policy approval"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/activepieces/activepieces/blob/main/README.md",
+        "readme_blob_sha": "2ce4d92b36fbdb13a7ce1033d9228ceca66210a3",
+        "license_url": "https://github.com/activepieces/activepieces/blob/main/LICENSE",
+        "license_blob_sha": "73e0a2f7acf13c780655de40183b06a0a93e091b",
+        "enterprise_license_url": "https://github.com/activepieces/activepieces/blob/main/packages/ee/LICENSE",
+        "enterprise_license_blob_sha": "1c68c6b3bbc00e1a41a78b488da61a0c983faab4",
+        "license_docs_url": "https://github.com/activepieces/activepieces/blob/main/docs/about/license.mdx",
+        "license_docs_blob_sha": "8190b055254602ca74deb8382f42ba03f41ff099",
+        "package_url": "https://github.com/activepieces/activepieces/blob/main/package.json",
+        "package_blob_sha": "047504143845c84f76b5a7d71f29a30170d7fba8",
+        "lockfile_url": "https://github.com/activepieces/activepieces/blob/main/bun.lock",
+        "lockfile_blob_sha": "c8986d8da54371915a2b9b0f2c6f51233b632d77",
+        "license_declared": "MIT community core outside packages/ee and packages/server/api/src/app/ee; Enterprise/cloud portions have a separate commercial license",
+        "runtime_observed": "Bun 1.4.4 package manager; test-unit, test:e2e and test-sandbox-e2e scripts exist; lockfile is present; README describes 200+ integrations/pieces and AI features."
+      },
+      "risks": [
+        "Never treat packages/ee or server/api/src/app/ee as MIT; valid enterprise license required for those features",
+        "Piece packages and transitive dependencies need per-package license, API ToS and secrets scopes review",
+        "Code steps, NPM package use, sandbox execution and AI calls require strong tenant isolation, network egress controls, spend quotas and untrusted-code boundaries",
+        "Bun lockfile and large monorepo create supply-chain / CI complexity; no install/build/runtime validation performed",
+        "Commercially sell implementation/maintenance services over permitted core only; don't resell Enterprise features"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE, packages/ee/LICENSE, docs/about/license.mdx, package.json and bun.lock inspected",
+        "test_suite": "Unit, API and Playwright E2E scripts configured; not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "COMMUNITY_CORE_FILE_BOUNDARY_SANDBOX_AND_CONNECTOR_SECURITY_REVIEW",
+      "integration_priority": 9
+    },
+    {
+      "full_name": "kestra-io/kestra",
+      "role": "EVENT_DRIVEN_DATA_AND_INFRASTRUCTURE_ORCHESTRATION",
+      "decision": "SECONDARY_ORCHESTRATOR_ALTERNATIVE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "Automation and data pipeline implementation services",
+        "Managed orchestration monitoring and workflow operations",
+        "Reusable workflow templates and connector development, subject to component license"
+      ],
+      "proposed_connections": [
+        "Event journal -> start data and workflow pipelines",
+        "ERP/commerce/payment reconciliation -> scheduled and event-driven workflows",
+        "Analytics -> batch and streaming transformations",
+        "Security/ops -> deployment, monitoring and controlled remediation"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/kestra-io/kestra/blob/develop/README.md",
+        "readme_blob_sha": "1224678f5129d78c03c59a911b475f9a72f127bc",
+        "license_url": "https://github.com/kestra-io/kestra/blob/develop/LICENSE",
+        "license_blob_sha": "e9f40cbb437118231fbb2a4978ba04eebe9f584d",
+        "build_file_url": "https://github.com/kestra-io/kestra/blob/develop/build.gradle",
+        "build_file_blob_sha": "6e2d9e1f8c7db046304438d1e1fb2cd464fd2f6d",
+        "license_declared": "Apache-2.0 root project; README identifies Enterprise Edition features and plugin/feature entitlements that require separate review",
+        "runtime_observed": "Java 25 toolchain; Gradle multi-project build; root build declares versioned plugins and jacoco-report-aggregation."
+      },
+      "risks": [
+        "Java 25 requirement increases runtime compatibility and infrastructure demands",
+        "No Gradle dependency lock file found at inspected path; complete dependency pinning and SBOM review remains open",
+        "Enterprise features and plugins may have separate licenses; root Apache license is not a blanket license for every plugin",
+        "Potentially heavier than needed for initial B2B service workflow"
+      ],
+      "test_evidence": {
+        "static": "README, root LICENSE and build.gradle inspected",
+        "test_suite": "Gradle test/build structure not fully mapped; not run",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "PLUGIN_LICENSE_DEPENDENCY_LOCK_AND_TEST_PIPELINE_AUDIT",
+      "integration_priority": 10
+    },
+    {
+      "full_name": "cashfree/cashfree-pg-sdk-php",
+      "role": "INDIA_PAYMENT_GATEWAY_ADAPTER",
+      "decision": "PRIMARY_PAYMENT_ADAPTER_CANDIDATE_PENDING_MERCHANT_AND_TEST_VALIDATION",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "No direct revenue: enables collection and settlement of customer payments",
+        "Supports an actual paid service/product funnel after merchant onboarding and settlement reconciliation"
+      ],
+      "proposed_connections": [
+        "Order/Invoice service -> Cashfree order create/fetch",
+        "Signed webhook -> idempotent payment/refund/settlement event inbox",
+        "Cashfree settlement/reconciliation API -> finance ledger and bank statement matching",
+        "Refund service -> refund event and reversal ledger entries"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/README.md",
+        "readme_blob_sha": "96ce4d86459e6c4f6c4d4cb16df4844091e99ff9",
+        "license_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/LICENSE.md",
+        "license_blob_sha": "b09cd7856d58590578ee1a4f3ad45d1310a97f87",
+        "composer_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/composer.json",
+        "composer_blob_sha": "dedb225eca4d8be9df903813053c4545127a39d7",
+        "settlement_doc_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/docs/Settlements.md",
+        "settlement_doc_blob_sha": "dc1fd53d7f9b4a7a317dfbdb492fcf505f53acd9",
+        "reconciliation_doc_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/docs/Reconciliation.md",
+        "reconciliation_doc_blob_sha": "20a8d64686d94b4efddca825e0c6bfbb0b2e6b9c",
+        "webhook_doc_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/docs/Webhook.md",
+        "webhook_doc_blob_sha": "eaed09d1e93e69ef39927bf10fb8c23cd9f9c749",
+        "test_sample_url": "https://github.com/cashfree/cashfree-pg-sdk-php/blob/master/test/Api/PGReconciliationApiTest.php",
+        "test_sample_blob_sha": "3b70dda8247a959c0756f190c3d7a49f0b686a68",
+        "license_declared": "Apache-2.0",
+        "runtime_observed": "Composer package 6.0.8; PHP ^7.2 || ^8.0; Guzzle 7; SDK documentation includes settlement API, reconciliation API and webhook signature verification."
+      },
+      "risks": [
+        "README has a wording mismatch claiming 'server-side Go applications' for this PHP SDK; verify generated SDK/docs against source and official API specification",
+        "Several generated API test files are marked TODO / incomplete, including order and reconciliation API tests; tests existing on disk do not imply coverage",
+        "No production credentials or sandbox API requests used; webhook replay, event ordering, retries and duplicate settlement handling remain to be tested",
+        "Merchant eligibility, KYC, provider commercial terms, transaction fees, refund charges, payout timelines, UPI/card/netbanking availability and support SLA not reviewed"
+      ],
+      "test_evidence": {
+        "static": "README, LICENSE.md, composer.json, settlement/reconciliation/webhook docs and generated PHPUnit test file inspected",
+        "test_suite": "PHPUnit test sources exist; inspected reconciliation API test explicitly marks test incomplete",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "SDK_TEST_GAP_AND_OFFICIAL_MERCHANT_TERMS_SANDBOX_AUDIT",
+      "integration_priority": 11
+    },
+    {
+      "full_name": "razorpay/razorpay-php",
+      "role": "INDIA_PAYMENT_GATEWAY_ADAPTER_ALTERNATIVE",
+      "decision": "SECONDARY_PAYMENT_ADAPTER_CANDIDATE",
+      "status": "STATIC_AUDIT_PARTIAL",
+      "revenue_pathways": [
+        "No direct revenue: provides payment processing adapter for paid customer offers",
+        "Supports payments, subscriptions, refunds and settlement reconciliation when approved merchant account is active"
+      ],
+      "proposed_connections": [
+        "Order/Invoice service -> payment/order/subscription APIs",
+        "Webhook endpoint -> HMAC signature verification and idempotent event intake",
+        "Settlement reporting -> finance ledger with fees, taxes, UTR and settlement state",
+        "Refund API -> refund status and cash reversal reconciliation"
+      ],
+      "evidence": {
+        "readme_url": "https://github.com/razorpay/razorpay-php/blob/master/README.md",
+        "readme_blob_sha": "2aaafd22feb3a401fc0b7a353a0bbe722affdbad",
+        "license_url": "https://github.com/razorpay/razorpay-php/blob/master/LICENSE",
+        "license_blob_sha": "8932b46ee3adfbd54399a2c61383f756aeda12da",
+        "composer_url": "https://github.com/razorpay/razorpay-php/blob/master/composer.json",
+        "composer_blob_sha": "2ce0f7dd384755325ea5f837b878fc178f79d888",
+        "signature_source_url": "https://github.com/razorpay/razorpay-php/blob/master/src/Utility.php",
+        "signature_source_blob_sha": "6f45f67ae3ad0b1c34b89eef393af31f509304ea",
+        "signature_test_url": "https://github.com/razorpay/razorpay-php/blob/master/tests/UtilityTest.php",
+        "signature_test_blob_sha": "5a9c10634932a1c6e0e1244d544d0513e7d46751",
+        "settlement_doc_url": "https://github.com/razorpay/razorpay-php/blob/master/documents/settlement.md",
+        "settlement_doc_blob_sha": "0e59559ca242882f789472e94c493c5860265302",
+        "refund_doc_url": "https://github.com/razorpay/razorpay-php/blob/master/documents/refund.md",
+        "refund_doc_blob_sha": "8008e8c9f2f2769601e778316af1b98cd6835c36",
+        "webhook_doc_url": "https://github.com/razorpay/razorpay-php/blob/master/documents/webhook.md",
+        "webhook_doc_blob_sha": "d9855c14b723096f47ddc8f41c945388f4fef6c8",
+        "license_declared": "MIT",
+        "runtime_observed": "Composer requires PHP >=7.3, rmccue/requests ^2.0 and ext-json; PHPUnit ^9 dev dependency. README still describes PHP 7.3 through 8.1, so compatibility needs confirmation."
+      },
+      "risks": [
+        "README version support statement is dated and says PHP only through 8.1; validate maintained release and supported PHP versions",
+        "SDK API and docs may not reflect latest provider features/requirements; inspect official docs and release cadence",
+        "Only provider's successful settlement data plus bank reconciliation should set a payment to settled",
+        "Merchant onboarding, KYC, current charges, payout schedules, refunds/disputes and service availability not reviewed"
+      ],
+      "test_evidence": {
+        "static": "README, MIT license, composer.json, signature implementation/test and settlement/refund/webhook docs inspected",
+        "test_suite": "PHPUnit tests include signature verification cases; not executed",
+        "runtime_tests_executed": false,
+        "production_credentials_used": false
+      },
+      "next_gate": "CURRENT_SDK_RELEASE_API_TERMS_AND_SANDBOX_AUDIT",
+      "integration_priority": 12
     }
   ],
   "pending_discovery_targets": [
@@ -323,6 +650,22 @@
     {
       "capability": "Analytics and event collection",
       "reason": "Needed to measure conversion, revenue attribution, retention and funnel economics"
+    },
+    {
+      "capability": "Customer-support and retention workflows",
+      "reason": "Chatwoot candidate static audit started; complete channel security, enterprise file boundary, APIs and cost review."
+    },
+    {
+      "capability": "ERP and inventory single system of record",
+      "reason": "Compare ERPNext and Dolibarr; do not co-deploy both as competing general-ledger/inventory masters."
+    },
+    {
+      "capability": "Workflow orchestration commercial boundaries",
+      "reason": "Activepieces Community and Kestra are candidates; enterprise components/plugins require separate review."
+    },
+    {
+      "capability": "India payment provider eligibility and settlement evidence",
+      "reason": "Cashfree and Razorpay SDKs inspected; official merchant eligibility, KYC, fees, refund/dispute cost and payout policy remain unverified."
     }
   ],
   "audit_limits": {
@@ -364,5 +707,35 @@
     "actual_revenue_verified": 0,
     "net_profit_verified": 0,
     "note": "Run 31 predates the v2.2 classifier patch; Run 32 or later must verify the new profile filter."
+  },
+  "audit_expansion": {
+    "updated_at": "2026-12-17",
+    "added_repository_records": [
+      "Dolibarr/dolibarr",
+      "frappe/erpnext",
+      "chatwoot/chatwoot",
+      "activepieces/activepieces",
+      "kestra-io/kestra",
+      "cashfree/cashfree-pg-sdk-php",
+      "razorpay/razorpay-php"
+    ],
+    "total_registry_records": 15,
+    "product_or_operational_candidates": 12,
+    "explicit_profile_exclusions": 3,
+    "source_execution_performed": false,
+    "runtime_test_suites_executed": 0,
+    "production_ready_integrations": 0,
+    "key_decision": "Select one orchestrator, one ERP/inventory master, one storefront/order master and initially one gateway. Candidates are adapters with distinct domain boundaries, not a plan to deploy every repository."
+  },
+  "current_execution": {
+    "run_number": 33,
+    "workflow_run_id": 50037618256,
+    "workflow_url": "https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50037618256",
+    "status": "IN_PROGRESS",
+    "regression_test_step": "SUCCESS",
+    "discovery_step": "IN_PROGRESS",
+    "artifact_published": false,
+    "catalogue_commit_published": false,
+    "note": "Wait for final run conclusion and artifact before updating latest catalogue metrics. This run is intended to validate classifier v2.2 and the 49-test suite."
   }
 }
