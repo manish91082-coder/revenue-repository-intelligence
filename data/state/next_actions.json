@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "github-revenue-repository-intelligence",
-  "checkpoint": "GRRI-PHASE-1-007.2",
+  "checkpoint": "GRRI-PHASE-2-001",
   "updated_at": "2026-12-17",
   "latest_verified_scan": {
     "run_number": 30,
@@ -63,7 +63,7 @@
     "repository_id": "1268470776",
     "issue": "Third-party profile of another company's API is still ranked as DIRECT_MONETIZATION.",
     "source_disclosure": "README states this is not its API and is an independent third-party profile.",
-    "next_action": "Add profile/provenance exclusion and regression tests; audit related API Evangelist repositories."
+    "next_action": "Classifier v2.2 on feature branch adds THIRD_PARTY_API_PROFILE type and regression tests; merge and verify next scan."
   },
   "queues": {
     "raw_readme_hash_pending": 6850,
@@ -76,26 +76,89 @@
   "next_actions": [
     {
       "id": "GRRI-PHASE-1-007.3-API-PROFILE",
-      "action": "Filter third-party API profiles such as api-evangelist/octane; keep genuine API products and SDKs eligible",
-      "status": "NEXT"
+      "action": "Merge and verify classifier v2.2 profile provenance filter; keep genuine first-party APIs/SDKs eligible",
+      "status": "PATCH_STAGED_TESTS_PENDING"
     },
     {
       "id": "GRRI-PHASE-1-008-README",
-      "action": "Continue raw README hashing and v2.1 refresh as independent queues; prioritize metadata candidates and Aimeos/Paymenter/Dokan",
-      "status": "PENDING",
+      "action": "Continue raw README hashing, v2.2 classification refresh and metadata-candidate queue; prioritize Aimeos/Paymenter/Dokan",
+      "status": "PENDING_NEXT_SCAN",
       "depends_on": "GRRI-PHASE-1-007.3-API-PROFILE"
     },
     {
-      "id": "GRRI-PHASE-1-009-DILIGENCE",
-      "action": "Audit license, dependencies, architecture, maintenance, security, deployment costs, buyers, settlement and net unit economics",
-      "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-008-README"
+      "id": "GRRI-PHASE-2B-001-ECOSYSTEM-BLUEPRINT",
+      "action": "Publish modular ecosystem blueprint and interoperability contracts",
+      "status": "DESIGN_COMPLETE"
     },
     {
-      "id": "GRRI-PHASE-2-001-NEXUS",
-      "action": "Create evidence-led Mission AI / Nexus integration shortlist after commercial diligence",
+      "id": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT",
+      "action": "Deep static audit licenses, source architecture, manifests, CI, tests, maintenance, security and dependency reproducibility for register repositories",
+      "status": "IN_PROGRESS",
+      "depends_on": "GRRI-PHASE-2B-001-ECOSYSTEM-BLUEPRINT"
+    },
+    {
+      "id": "GRRI-PHASE-2B-003-ORCHESTRATION-PAYMENTS",
+      "action": "Discover and audit commercially compatible workflow orchestration and India-compatible payment adapters",
       "status": "PENDING",
-      "depends_on": "GRRI-PHASE-1-009-DILIGENCE"
+      "depends_on": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT"
+    },
+    {
+      "id": "GRRI-PHASE-2B-004-FIRST-OFFER",
+      "action": "Select first B2B productized service using real buyer, pricing and fulfillment evidence",
+      "status": "PENDING",
+      "depends_on": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT"
+    },
+    {
+      "id": "GRRI-PHASE-2B-005-ISOLATED-TESTS",
+      "action": "Execute project test suites only after static/license/dependency/security gates in disposable sandbox with synthetic data",
+      "status": "BLOCKED_BY_GATES",
+      "depends_on": "GRRI-PHASE-2B-002-REPOSITORY-AUDIT"
+    },
+    {
+      "id": "GRRI-PHASE-2B-006-VERTICAL-SLICE",
+      "action": "Build and contract-test lead/CRM -> offer/quote -> payment -> fulfilment -> ledger thin vertical slice",
+      "status": "PENDING",
+      "depends_on": "GRRI-PHASE-2B-003-ORCHESTRATION-PAYMENTS"
+    },
+    {
+      "id": "GRRI-PHASE-1-009-DILIGENCE",
+      "action": "Validate buyer demand, provider settlement, refunds, tax, full cost and positive contribution economics",
+      "status": "PENDING",
+      "depends_on": "GRRI-PHASE-2B-006-VERTICAL-SLICE"
     }
-  ]
+  ],
+  "scanner_target_version": "2.2-third-party-api-profile-gated",
+  "parallel_ecosystem_stream": {
+    "status": "DESIGN_COMPLETE_STATIC_AUDIT_IN_PROGRESS",
+    "feature_branch": "grri/phase-2-ecosystem-blueprint",
+    "branch_commits": {
+      "scanner": "8edbfbf644961ea8a2b0d42d11fdd644726777d2",
+      "tests": "03d49f36026a49d49e12fc1bf8dc5ae3618a02e2",
+      "blueprint": "dd94116af0ce29dbca9b4754255e09cd96656a99",
+      "repository_registry": "2316d1a0e5930905cf256f333e6c98d50de95b66"
+    },
+    "blueprint_path": "docs/ECOSYSTEM_BLUEPRINT.md",
+    "registry_path": "data/ecosystem/repository_integration_registry.json",
+    "initial_registry_records": 8,
+    "production_ready_integrations": 0,
+    "repository_runtime_tests_executed": 0,
+    "source_execution_performed": false,
+    "license_cleared_count": 0,
+    "first_revenue_path": "Productized B2B implementation/automation service; lead/CRM -> offer/quote -> invoice/payment adapter -> fulfilment -> settlement ledger",
+    "decisions": {
+      "aimeos/aimeos-laravel": "CONDITIONAL_PRIMARY_COMMERCE_CANDIDATE; composer dev-master dependencies and missing inspected root composer.lock require reproducibility review",
+      "Paymenter/Paymenter": "SPECIALIZED_HOSTING_BILLING_CANDIDATE",
+      "getdokan/dokan": "ALTERNATIVE_WORDPRESS_WOOCOMMERCE_MARKETPLACE; do not co-select with Aimeos for same order domain",
+      "twentyhq/twenty": "CRM_CANDIDATE; AGPL/file-level license boundary review required",
+      "n8n-io/n8n": "HOLD_FOR_COMMERCIAL_USE_LICENSE; investigate compatible alternatives",
+      "api-evangelist/* profiles": "EXCLUDE_FROM_PRODUCT_INTEGRATION"
+    },
+    "audit_limits": {
+      "source_execution": false,
+      "dependencies_installed": false,
+      "runtime_tests": false,
+      "production_credentials_used": false,
+      "production_approval": false
+    }
+  }
 }
