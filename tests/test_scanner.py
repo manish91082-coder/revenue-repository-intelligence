@@ -455,7 +455,7 @@ class PersistenceTests(unittest.TestCase):
 
     def test_research_catalog_contains_unique_unverified_records_with_verified_hashes(self):
         path = ROOT / "data/catalog/repositories.jsonl"
-        records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        records = scanner.load_catalogue_rows(scanner.CATALOG_DIR, scanner.JSONL_PATH)
         identities = [str(row.get("repository_id") or row["full_name"].lower()) for row in records]
         self.assertGreaterEqual(len(records), 41)
         # Repository ID is immutable; owner/name can legitimately be reused after deletion.
