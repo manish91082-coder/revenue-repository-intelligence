@@ -170,14 +170,25 @@ These are catalogue classification counts, not deployable products or evidence o
 **Current truth:** discovery is operational on v2.2; integration design and repository static audits are active; production integrations and independently verified revenue remain zero.
 
 
-## Phase 2B-003 — Prioritized audit intake and classifier v2.3
+## Historical Phase 2B-003 — Run #33 prioritized audit intake and staged classifier v2.3
 
-- Exact Run #33 v2.2 shortlist independently reproduced: **1,464**.
-- Curated static-audit intake: **14 repositories**; three metadata-qualified leads are held separately pending README/hash verification.
+- Historical Run #33 v2.2 shortlist independently reproduced: **1,464**; superseded by Run #34/v2.3.
+- Run #33's 14-row audit cohort is retained as historical baseline.
 - Human queue: [`docs/AUDIT_INTAKE_QUEUE.md`](AUDIT_INTAKE_QUEUE.md).
 - Machine queue: [`data/ecosystem/repository_audit_intake.json`](../data/ecosystem/repository_audit_intake.json).
 - Integration registry expanded to **28 rows**: 24 software/component candidates, 1 template-only asset, 3 third-party API-profile exclusions.
 - Recurso is P0 conditional billing core. GSTR-1/GSTR-3B source builders, government JSON mappers, authenticated routes and a PostgreSQL ledger invariant CI harness were inspected. ITC, CDNUR, GSTN/CA sign-off, external egress proof, currency and NIC CancelIRN remain open.
 - Scanner target v2.3: `2.3-workflow-template-collection-gated`. Two tests separate Redsf's workflow-template portfolio from actual n8n runtime.
-- v2.3 is staged on [`grri/phase-2-audit-intake-v2.3`](https://github.com/manish91082-coder/revenue-repository-intelligence/tree/grri/phase-2-audit-intake-v2.3); Run #33 v2.2 remains latest verified until a new Actions run succeeds.
+- v2.3 was merged to main and validated by Run #34; it is no longer merely staged.
 - Candidate source/tests executed: **0**. Production-ready integrations: **0**. Independently verified revenue/net profit: **0 / 0**.
+
+
+## Run #34 exact shortlist and audit-intake reconciliation
+
+- Independently downloaded and parsed the Run #34 raw catalogue artifact; the exact eight-condition v2.3 admission predicate returns **1,484**, matching the published summary.
+- Current software audit cohort: **14** (13 continuing verified software candidates from Run #33 + Paymenter newly admitted at score 67).
+- `Redsf/n8n-workflows` is now in a separate template-asset lane and is not a deployable integration candidate.
+- `Paymenter/Paymenter` has a SHA-256 verified, current-classifier README and passes the exact shortlist. It remains P2 specialist hosting subscription billing; the payment/provisioning source audit is active.
+- `aimeos/aimeos-laravel` and `getdokan/dokan` remain README/hash pending and are not promoted.
+- The machine-readable audit intake and human queue have been updated. Candidate project runtime tests remain 0; production approvals 0; verified revenue/profit 0/0.
+- Next execution gate: deterministic 128-shard catalogue migration and integrity tests; continue Recurso P0 and Paymenter specialist source diligence.
