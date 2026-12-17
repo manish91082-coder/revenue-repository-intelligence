@@ -18,6 +18,6 @@
   "readme_unavailable_records": 179,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
-  "next_action": "Recompute the exact Run #34 v2.3 README-verified shortlist and refresh the 14-row audit intake; implement deterministic catalogue sharding before materially larger runs. Then continue P0 Recurso and P1 source/license audits.",
+  "next_action": "Implement and CI-verify deterministic 128-shard catalogue storage with manifest and lossless Run #34 migration tests before material catalogue growth; continue Recurso P0 and Paymenter specialist source audits in parallel.",
   "last_report": "data/reports/2026-12-17-summary.md"
 }
