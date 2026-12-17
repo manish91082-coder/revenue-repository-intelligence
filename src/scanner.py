@@ -700,7 +700,7 @@ def read_catalog() -> dict[str, dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
     # A manifest-backed catalogue is authoritative and fully integrity-checked.
     # Only when no manifest exists do we read the one-time legacy JSONL source.
-    for row in load_catalogue_rows(CATALOG_DIR, JSONL_PATH):
+    for row in load_catalogue_rows(JSONL_PATH.parent, JSONL_PATH):
         # Backfill explicit conservative verification fields for records created
         # before the schema carried net-profit status.
         row.setdefault("actual_revenue_verified", False)
