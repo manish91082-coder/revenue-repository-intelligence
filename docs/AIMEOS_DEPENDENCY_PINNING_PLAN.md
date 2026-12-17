@@ -1,44 +1,78 @@
-# Aimeos Dependency Reproducibility Plan
+# Aimeos Dependency Reproducibility and Release Plan
 
 **Audit date:** 17 December 2026  
-**Upstream:** `aimeos/aimeos-laravel@883e939684f099f646484ce5c79053aac7519e11`  
-**Status:** 10 direct and 1 transitive mutable package refs inventoried; consuming-app lock, SBOM and locked CI pending.
+**Selected release family:** `aimeos/aimeos-laravel 2026.10.2` (2026.10 LTS)  
+**Decision:** STABLE COMPONENT TAG GRAPH VERIFIED; CONSUMING-APP LOCK, SECURITY AND LICENCE GATES OPEN
 
-## Composer lockfile semantics
+## Corrected finding
 
-Aimeos is a Composer **library**. A lockfile in a library stabilises its maintainer's own development/CI but does not constrain downstream projects. The consuming Laravel application/composition root must own the authoritative deployment `composer.lock`. Therefore absence of a library lockfile alone is not a downstream production defect. The risks are mutable `dev-master` constraints and upstream CI using `composer update`.
+The earlier 10-direct + 1-transitive `dev-master` inventory described the development branch, not the deployment release family. The official Aimeos root release `2026.10.2` requires its ten direct components at `2026.10.*`; `aimeos-core 2026.10.6` requires `aimeos-base 2026.10.*`. All 11 internal package requirements have now been resolved to stable 2026.10 tags and source commit SHAs in this audit.
 
-Official Composer guidance: [Libraries and lock files](https://getcomposer.org/doc/02-libraries.md), [explicit commit references](https://getcomposer.org/doc/04-schema.md#package-links), [locked installs](https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies).
+The root package declares MIT, while the component graph includes LGPL components. Three Composer SPDX declarations are inconsistent with the actual LICENSE header and require maintainer/legal clarification; details below.
 
-## Mutable Aimeos packages
+## Stable package/tag inventory
 
-| Package | Source | Current master commit | Commit date UTC |
+| Package | Version | Source commit (short) | Composer licence |
+|---|---:|---|---|
+| `aimeos/aimeos-laravel` | 2026.10.2 | `b64ffddd87b0` | MIT |
+| `aimeos/aimeos-core` | 2026.10.6 | `1d42d32ac5f2` | LGPL-3.0-or-later |
+| `aimeos/ai-laravel` | 2026.10.1 | `a1b1db0169a7` | LGPL-3.0-or-later |
+| `aimeos/ai-admin-graphql` | 2026.10.4 | `adf4924d415f` | LGPL-3.0 |
+| `aimeos/ai-admin-jqadm` | 2026.10.3 | `18d95fb2adf2` | LGPL-3.0-or-later |
+| `aimeos/ai-admin-mcp` | 2026.10.2 | `e44730b09837` | LGPL-3.0-or-later |
+| `aimeos/ai-client-html` | 2026.10.3 | `3e0e67384613` | LGPL-3.0-or-later |
+| `aimeos/ai-client-jsonapi` | 2026.10.2 | `2a7b90b5ade3` | LGPL-3.0-or-later |
+| `aimeos/ai-cms-grapesjs` | 2026.10.3 | `41c540f888f7` | LGPL-3.0 |
+| `aimeos/ai-controller-jobs` | 2026.10.3 | `3f25f3099015` | LGPL-3.0-or-later |
+| `aimeos/ai-controller-frontend` | 2026.10.2 | `323c614ebadd` | LGPL-3.0-or-later |
+| `aimeos/aimeos-base` (transitive via core) | 2026.10.2 | `cda94bc21565` | LGPL-3.0-or-later |
+
+All tag names were resolved to Git source commits and matching component `composer.json` manifests. Commit SHAs and manifest blob SHAs are in [`aimeos_dependency_pins.json`](../data/ecosystem/aimeos_dependency_pins.json). Cryptographic tag-signature validation was not performed.
+
+Other internal packages remain constrained by semantic ranges: `sanitizer ~0.4`, `upscheme ~1.0`, `macro ~1.0`, `map ~4.0`, `prisma ~0.7`. The root consuming-app lock must resolve exact versions.
+
+## Composer lockfile semantics and root policy
+
+Aimeos is a Composer library. Its own missing lockfile does not constrain downstream projects. The deployed Laravel app/composition root must own the authoritative `composer.lock`.
+
+The 2026.10 root package sets `minimum-stability=dev` and `prefer-stable=true`, but its Aimeos component constraints use stable `2026.10.*` ranges. In the consuming application:
+1. Require `aimeos/aimeos-laravel:^2026.10` (or a narrower approved `2026.10.*` range).
+2. Keep the application root's minimum-stability at `stable` unless another essential application dependency demonstrably needs lower stability.
+3. Run the Composer solver with the chosen Laravel/PHP version; commit the resulting root `composer.lock`.
+4. Deploy using `composer install --no-interaction --prefer-dist --no-progress`, never `composer update` in the release job.
+5. Run `composer validate --strict`, `composer audit`, `composer check-platform-reqs`, SBOM generation and PHP/Laravel/MySQL integration matrix.
+
+For Laravel 13, `ai-laravel 2026.10.1` accepts Symfony Mailer `^6||^7`; Laravel 13 accepts `^7.4||^8`, so `^7.4` is a valid intersection. The actual application graph still needs a clean locked solve.
+
+## Security advisory interpretation
+
+Packagist lists security advisories for Aimeos components. Do not judge risk by the raw advisory count. The reviewed Aimeos Core affected ranges with upper bounds before or at `2026.10.6` exclude the selected Core release; the reviewed HTML-client advisory ranges exclude `2026.10.3`. This is a version-specific source review, **not** a clean security certificate. Run `composer audit` against the full consuming-app lock, since transitive dependencies and other components have independent advisories.
+
+## Licence discrepancies (P1)
+
+| Package | Composer SPDX | Actual LICENSE header | Status |
 |---|---|---|---|
-| `aimeos/aimeos-core` | Direct dev-master | `6a8429c05258208a41f1190e5e7b32ef325a6647` | 2026-12-15 12:44:56 |
-| `aimeos/ai-laravel` | Direct dev-master | `9870e95ef6e8a29013dfca12c773cc7dad633926` | 2026-12-15 14:57:47 |
-| `aimeos/ai-admin-graphql` | Direct dev-master | `b2cafb26b8045b0f51cfff6335507930d05e0f16` | 2026-12-15 11:21:43 |
-| `aimeos/ai-admin-jqadm` | Direct dev-master | `a035c22507b5ae08bafda151bd90dba5c2c42c60` | 2026-12-15 12:45:09 |
-| `aimeos/ai-client-html` | Direct dev-master | `4464f95bf759cbcc004c4c87d980b174576a0bc7` | 2026-12-15 12:45:03 |
-| `aimeos/ai-client-jsonapi` | Direct dev-master | `2c335a822ce0f63f5646a0932194c8b95c78ac0d` | 2026-11-23 11:17:57 |
-| `aimeos/ai-cms-grapesjs` | Direct dev-master | `21c5adc66279b8504f11e4307d007fd32fcd0241` | 2026-12-15 12:45:03 |
-| `aimeos/ai-controller-jobs` | Direct dev-master | `97817238c0ed76032b83f804aed80b93935e314c` | 2026-12-15 12:45:03 |
-| `aimeos/ai-controller-frontend` | Direct dev-master | `011eff283fec974e938c8e227970fd312222d067` | 2026-12-01 08:01:40 |
-| `aimeos/ai-admin-mcp` | Direct dev-master | `ef0f3bfd4b9bf0dcdbd2ff1cea202d58922ad9ab` | 2026-12-15 11:21:44 |
-| `aimeos/aimeos-base` | Transitive via core | `9633e00473caa4cbc6744d4bbedb94d75d31b4d5` | 2026-12-02 10:39:50 |
+| `ai-admin-graphql 2026.10.4` | LGPL-3.0 | LGPL 2.1 | Mismatch |
+| `ai-cms-grapesjs 2026.10.3` | LGPL-3.0 | LGPL 2.1 | Mismatch |
+| `ai-admin-mcp 2026.10.2` | LGPL-3.0-or-later | LGPL 2.1 | Mismatch |
 
-Other internal packages use semantic ranges: sanitizer ~0.4, upscheme ~1.0, macro ~1.0, map ~4.0 and prisma ~0.7. The root lockfile must resolve them to exact versions. Release-tag provenance has not yet been verified.
+The root `aimeos-laravel` is MIT, but the entire package family is not simply MIT. Obtain a maintainer/legal clarification on the three mismatches and assess LGPL notices, modifications, combined distribution and any bundled frontend/editor assets before production distribution. No legal determination is made here.
 
-## Release plan
+## Release gates
 
-1. Verify upstream stable tags and provenance for the ten direct packages and transitive aimeos-base.
-2. Prefer upstream stable tags. Otherwise use controlled immutable forks/mirrors with reviewed commits and protected release tags.
-3. Create a consuming Laravel composition root and resolve the whole dependency graph in isolated CI.
-4. Commit that root's authoritative composer.lock.
-5. Use composer install for releases/deployments; restrict composer update to reviewed dependency-refresh PRs.
-6. Generate SBOM; audit transitive licences/vulnerabilities; run Composer validation, audit and platform checks, full tests and PHP8.2–8.5/MySQL8 CI; repeat a clean install.
+| Gate | State |
+|---|---|
+| Stable root tag | Verified: 2026.10.2 |
+| Ten direct component tags | Verified in 2026.10 family |
+| Transitive aimeos-base tag | Verified: 2026.10.2 |
+| Component source commit SHAs | Recorded |
+| Cryptographic tag signatures | Not verified |
+| Consuming Laravel composition root | Not created |
+| Root `composer.lock` | Not generated |
+| `composer validate` / `composer audit` | Not run |
+| SBOM / transitive licence inventory | Not generated |
+| Runtime/install tests | Not run |
+| Candidate code/dependencies executed | **0** |
+| Production approval | **0** |
 
-Composer's `dev-branch#SHA` syntax is root-only and has solver metadata/source-dist limitations. Temporary audit use only; not a production-grade pin.
-
-**Current gate:** release-tag audit pending; consuming Laravel root not created; root lock not generated; SBOM not generated; locked CI not run. Candidate dependencies executed: **0**. Production approval: **0**.
-
-Machine snapshot: [`aimeos_dependency_pins.json`](../data/ecosystem/aimeos_dependency_pins.json).
+**Next gate:** create an isolated consuming Laravel application; solve the exact 2026.10 graph; reconcile the 3 licence mismatches; run locked CI, Composer audit and SBOM review. Do not run or install candidate packages in the GRRI scanner itself.
