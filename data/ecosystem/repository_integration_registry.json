@@ -80,8 +80,8 @@
     {
       "full_name": "Paymenter/Paymenter",
       "role": "HOSTING_SUBSCRIPTION_BILLING",
-      "decision": "SPECIALIZED_CANDIDATE",
-      "status": "STATIC_AUDIT_PARTIAL",
+      "decision": "CONDITIONAL_HOSTING_BILLING_COMPONENT_ONLY_NOT_GENERAL_INDIA_BILLING_CORE",
+      "status": "STATIC_AUDIT_PARTIAL_HIGH_RISK_GATES_OPEN",
       "revenue_pathways": [
         "Monthly hosting subscriptions",
         "Provisioned software service subscriptions",
@@ -123,7 +123,7 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "PAYMENT_ADAPTER_AND_PROVISIONING_SOURCE_AUDIT",
+      "next_gate": "CUSTOM_GATEWAY_INDIA_PROVIDER_AND_REFUND_EVENT_CONTRACT_AUDIT; DEPENDENCY_SBOM_SECURITY_REVIEW; ISOLATED_TESTS_ONLY_AFTER_GATES",
       "catalogue_shortlist_state": "V2_3_EXACT_PREDICATE_PASS",
       "integration_priority": 2,
       "catalogue_snapshot_run33": {
@@ -141,8 +141,109 @@
         "classification_version": "2.3-workflow-template-collection-gated",
         "analyzed_pushed_at": "2026-12-10T19:34:32Z",
         "pushed_at": "2026-12-10T19:34:32Z",
-        "exact_shortlist_member": true,
-        "note": "Catalogue license metadata remains null; MIT declaration is separately supported by manual LICENSE file inspection recorded in evidence."
+        "exact_shortlist_member": true
+      },
+      "audit_phase_2b_004": {
+        "status": "STATIC_SOURCE_REVIEW_PARTIAL",
+        "audited_repository": "Paymenter/Paymenter",
+        "audited_branch": "master",
+        "audited_head_commit": "e36ffddff4a713a9a3a9b7cfddf0eb924a275791",
+        "catalogue_readme_sha256": "0c3f4c016f24dec7c4fae50fd37bcf12b01e7fd68a8bc8f2cf542c275d4554c2",
+        "declared_license": "MIT",
+        "license_file": "LICENSE",
+        "runtime": "PHP ^8.3 || ^8.4; Laravel ^13.0; MariaDB/MySQL or SQLite test profile",
+        "specialization": "Hosting subscriptions, invoices, service provisioning and managed hosting operations",
+        "decision": "CONDITIONAL_HOSTING_BILLING_COMPONENT_ONLY_NOT_GENERAL_INDIA_BILLING_CORE",
+        "source_evidence": {
+          "composer_json_sha": "2ce1fa56ce4af0d1886da024004279e2d0ea3aa4",
+          "test_workflow_sha": "abba54ca3988d14dcad098c80b3afb905b857df1",
+          "gateway_contract_sha": "45b2d156ccce84730dee8f69580edc2660b04673",
+          "extension_helper_sha": "f230359e3c49d47bae29519d8fd5a59d072fc3db",
+          "invoice_model_sha": "802d604a7a132a6a414a8a834319cec3c8e54896",
+          "invoice_transaction_model_sha": "cce31c5e3f3620d7190ce3c18a181650b9da8dd9",
+          "paid_invoice_service_sha": "3ded969aab6e59039f470ccce3ec0f0174f10430",
+          "renewal_service_sha": "54b7e8b6227ab321ba93b4e46274074e89b8706c",
+          "stripe_gateway_sha": "a78cfca07d486218dfe96d2356e1235d7f039414",
+          "paypal_gateway_sha": "19566f27f47b5ab6e671fca6ba2965100b8af504",
+          "mollie_gateway_sha": "aa1cec5b2678644aae94f5ba27b6703f0839491b",
+          "invoice_payment_tests_sha": "87a990a878f15fc93d76ca04c378de1ab3690dc5",
+          "revenue_tests_sha": "6ef7bc978eb7249da0ab6da4b436fb7b3f3eed3e",
+          "create_job_sha": "5127adfc26ef824688f2209ed5855b6979c3b603",
+          "unsuspend_job_sha": "e55e2da82f37c950eee9eaa8d3e0a919c0f4fc"
+        },
+        "positive_findings": [
+          "MIT license declared in composer.json and GitHub; LICENSE file separately inspected.",
+          "Composer and npm lockfiles exist; exact transitive SBOM/license/security review remains open.",
+          "Invoice transaction model stores amount, refunded_amount and fee as decimal:2; invoice_transactions amount/fee schema uses decimal(17,2).",
+          "Invoice settlement uses a row lock for payment recording; addPayment uses updateOrCreate by transaction_id within the invoice relationship, mitigating repeated payment notifications for the same provider transaction and invoice.",
+          "Stripe verifies a signed HMAC webhook using hash_equals; PayPal calls PayPal's verify-webhook-signature endpoint; Mollie fetches payment status from Mollie API using the merchant API key.",
+          "Built-in provider refund adapters exist for Stripe, PayPal and Mollie.",
+          "Successful invoice settlement triggers service fulfilment/renewal workflows; extension contract supports custom gateway and server adapters.",
+          "CI test workflow defines PHP 8.3/8.4 with SQLite plus MariaDB 11/12 matrices."
+        ],
+        "findings": [
+          {
+            "severity": "P1",
+            "area": "India payment-provider fit",
+            "finding": "Built-in Stripe, PayPal and Mollie integrations do not establish a viable India domestic collection path. Stripe accounts in India are invite-only and local UPI/netbanking/BNPL/EMI methods are not supported; PayPal India merchant accounts cannot receive domestic payments; Mollie onboarding is limited to EEA/Switzerland/UK companies requiring IBAN or UK bank account.",
+            "implication": "Do not select Paymenter as the domestic INR billing or payment core. A Cashfree/Razorpay custom gateway must be separately implemented and source/contract/sandbox tested."
+          },
+          {
+            "severity": "P1",
+            "area": "Refund atomicity and idempotency",
+            "finding": "ExtensionHelper::refund holds a database transaction and row lock while calling the external provider refund API, then immediately records refunded_amount and a credit adjustment. The inspected Stripe/PayPal/Mollie refund requests do not pass an explicit provider idempotency key; provider refund objects/statuses are not retained or reconciled in the inspected adapter path.",
+            "implication": "A provider success followed by timeout or local DB rollback can leave external and local state divergent; retry may submit another refund. Provider API acceptance is not the same as final refund settlement."
+          },
+          {
+            "severity": "P1",
+            "area": "Webhook event replay/freshness",
+            "finding": "Stripe signature verification checks HMAC and constant-time equality but no timestamp tolerance/freshness window or durable provider event-ID receipt ledger was found in the inspected flow. Payment transaction upsert offers limited transaction-level idempotency, not event-level dedup for subscription/setup/finalization side effects.",
+            "implication": "Add bounded timestamp validation, event receipt persistence, idempotent handlers and replay tests before live money."
+          },
+          {
+            "severity": "P1",
+            "area": "Mollie payment-to-invoice validation",
+            "finding": "Mollie webhook retrieves the provider payment and checks status == paid, then records metadata.invoice_id and amount. The inspected handler does not explicitly reload and compare the local invoice amount and currency against the provider payment before recording it.",
+            "implication": "Add local invoice existence/status, currency, exact amount/remaining balance, merchant-account and metadata validation before ledger mutation."
+          },
+          {
+            "severity": "P2",
+            "area": "Fee/settlement completeness",
+            "finding": "Stripe obtains a fee from charge.updated balance transaction; PayPal paths use transaction fee fields; Mollie path does not record provider fee in the inspected webhook. No authoritative provider payout/bank reconciliation path was identified in this focused source review.",
+            "implication": "Do not use Paymenter dashboard revenue as reconciled net proceeds without a separate settlement/fee/refund ledger."
+          },
+          {
+            "severity": "P2",
+            "area": "Provisioning state consistency",
+            "finding": "Paid invoice handling dispatches CreateJob/UnsuspendJob asynchronously and RenewServiceService immediately sets the service status active and advances expires_at. CreateJob and UnsuspendJob declare tries=1 and timeout=120 seconds.",
+            "implication": "Provisioning can fail after local service is shown active. Add provisioning state machine, retry/dead-letter handling and provider/server reconciliation before managed-hosting SLA."
+          },
+          {
+            "severity": "P2",
+            "area": "Test evidence gap",
+            "finding": "Inspected payment-processing tests cover payment totals, partial/full/overpayment and local refund scenarios; provider refund/replay/reconciliation coverage was not found in inspected test files. CI declares PHP 8.3/8.4 and SQLite/MariaDB 11/12 matrices, but candidate tests were not run in this audit.",
+            "implication": "Add gateway HTTP fakes/contract tests for signatures, duplicate events, amount/currency mismatch, partial refunds, ambiguous timeouts, refund webhooks and provisioning retries."
+          }
+        ],
+        "test_inventory": {
+          "invoice_payment_processing_test_functions": 16,
+          "dashboard_revenue_tests": 3,
+          "provider_refund_api_tests_found_in_inspected_files": 0,
+          "runtime_tests_executed_by_this_audit": 0,
+          "ci_matrix": "PHP 8.3/8.4 x SQLite and MariaDB 11/12",
+          "latest_workflow_caveat": "Recent observed Test failures were pull-request runs on feat/improve-checkout-config-options, not a verified default-branch regression; no candidate test execution is claimed."
+        },
+        "india_provider_policy_sources": [
+          "https://support.stripe.com/questions/stripe-accounts-are-invite-only-in-india?locale=en-GB",
+          "https://support.stripe.com/questions/supported-payment-methods-currencies-and-businesses-for-stripe-accounts-in-india?locale=en-GB",
+          "https://securepayments.paypal.com/in/cshelp/article/can-i-use-paypal-to-receive-payments-from-indian-customers-help1049",
+          "https://help.mollie.com/hc/en-gb/articles/115002116105-Can-I-use-Mollie-s-services-in-my-country"
+        ],
+        "next_gate": "CUSTOM_GATEWAY_INDIA_PROVIDER_AND_REFUND_EVENT_CONTRACT_AUDIT; DEPENDENCY_SBOM_SECURITY_REVIEW; ISOLATED_TESTS_ONLY_AFTER_GATES",
+        "runtime_tests_executed": false,
+        "dependencies_installed": false,
+        "production_credentials_used": false,
+        "production_approved": false
       }
     },
     {
