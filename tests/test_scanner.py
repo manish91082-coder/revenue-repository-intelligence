@@ -231,6 +231,35 @@ API-EVANGELIST-PROVENANCE:END"""
         self.assertEqual(sdk["repository_type"], "SOFTWARE_OR_INFRASTRUCTURE_PROJECT")
 
 
+    def test_n8n_workflow_template_portfolio_is_not_deployable_software(self):
+        text = """# n8n Workflow Portfolio
+A collection of 115 production-style n8n automations covering AI agents, RAG systems,
+e-commerce operations, real estate and HR document processing. Each workflow lives in its
+own folder as a ready-to-import JSON file with a README explaining setup.
+In n8n, go to Workflows -> Import from File and select the JSON.
+The workflows are templates and require the user's connected credentials.
+"""
+        result = scanner.apply_repository_type(
+            scanner.classify_text(text), text, "Redsf/n8n-workflows"
+        )
+        self.assertEqual(result["repository_type"], "WORKFLOW_TEMPLATE_COLLECTION")
+        self.assertIn("workflow templates", result["repository_type_reason"])
+        self.assertEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertEqual(result["business_model_candidates"], [])
+        self.assertFalse(scanner.is_metadata_candidate_eligible(result))
+        self.assertFalse(scanner.is_rankable_candidate(result))
+
+    def test_actual_n8n_workflow_engine_remains_software(self):
+        text = """n8n is a source-available workflow automation platform.
+        Create, execute, monitor and manage workflows, credentials, triggers,
+        webhooks and integrations in a self-hosted automation runtime."""
+        result = scanner.apply_repository_type(
+            scanner.classify_text(text), text, "n8n-io/n8n"
+        )
+        self.assertEqual(result["repository_type"], "SOFTWARE_OR_INFRASTRUCTURE_PROJECT")
+        self.assertNotEqual(result["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+
+
 class PersistenceTests(unittest.TestCase):
     def test_merge_cannot_reinflate_filtered_reference_score(self):
         old = {
