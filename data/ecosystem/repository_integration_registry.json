@@ -29,7 +29,7 @@
       "full_name": "aimeos/aimeos-laravel",
       "role": "COMMERCE_AND_MARKETPLACE_CORE",
       "decision": "CONDITIONAL_PRIMARY_CANDIDATE",
-      "status": "DEPENDENCY_PIN_INVENTORY_RECORDED_TAG_PROVENANCE_AND_CONSUMING_APP_LOCK_PENDING",
+      "status": "STABLE_2026_10_RELEASE_GRAPH_VERIFIED_LICENSE_AND_INDIA_PSP_GATES_OPEN",
       "revenue_pathways": [
         "Marketplace implementation fees",
         "Merchant SaaS subscription after a service is operated",
@@ -75,13 +75,37 @@
           "lockfile_semantics": "Aimeos is a Composer library. Its own lockfile does not constrain downstream consumers; the consuming Laravel app must own the authoritative composer.lock.",
           "composer_inline_reference_warning": "Temporary root-only dev-branch#SHA references have solver-metadata limitations; not a production pinning substitute.",
           "stable_tag_provenance": "not verified"
+        },
+        "stable_release_family": "2026.10 LTS",
+        "stable_root_version": "2026.10.2",
+        "stable_root_tag_commit": "b64ffddd87b0dc534b335f6fc615640a5f961d60",
+        "stable_root_composer_blob": "b8124c2b8f1f191f7d1ea0abb56dfc050c4b9dba",
+        "stable_internal_tag_count": 11,
+        "stable_tag_manifest": "data/ecosystem/aimeos_dependency_pins.json",
+        "stable_release_plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
+        "lockfile_semantics": "Aimeos is a Composer library. The consuming Laravel app must own the deployment composer.lock.",
+        "root_minimum_stability": "dev",
+        "root_prefer_stable": true,
+        "licence_discrepancies": [
+          "ai-admin-graphql Composer LGPL-3.0 vs LICENSE LGPL-2.1",
+          "ai-cms-grapesjs Composer LGPL-3.0 vs LICENSE LGPL-2.1",
+          "ai-admin-mcp Composer LGPL-3.0-or-later vs LICENSE LGPL-2.1"
+        ],
+        "security_review": "Version-specific reviewed advisories for selected core 2026.10.6 and HTML client 2026.10.3 exclude those selected versions; complete composer audit not run.",
+        "india_psp": "No first-party Cashfree/Razorpay integration verified; custom/current provider SDK adapter required.",
+        "development_branch_snapshot": {
+          "source_revision": "883e939684f099f646484ce5c79053aac7519e11",
+          "direct_dev_master": 10,
+          "transitive_dev_master": 1,
+          "selected_for_deployment": false
         }
       },
       "risks": [
-        "CI resolves mutable tree via composer update",
-        "Four CircleCI PHP8.2-8.5/MySQL8 contexts passed; Scrutinizer errored",
-        "India payments/refunds/payouts/settlement not audited",
-        "10 direct plus one transitive internal Aimeos dev-master refs remain mutable; consuming-app lock and SBOM not yet generated."
+        "Three component licence metadata/LICENSE header mismatches require legal/maintainer clarification.",
+        "Consuming Laravel root lockfile and complete Composer solve not generated or verified.",
+        "Root package minimum-stability=dev and prefer-stable=true should be reviewed in the consuming app.",
+        "India PSP adapter (Cashfree/Razorpay), signed webhook inbox, refunds, settlement and statutory ledger remain unimplemented/unverified.",
+        "Complete dependency SBOM and composer audit are pending."
       ],
       "test_evidence": {
         "static": "README, LICENSE and composer.json inspected",
@@ -89,7 +113,7 @@
         "runtime_tests_executed": false,
         "production_credentials_used": false
       },
-      "next_gate": "VERIFY_STABLE_TAG_PROVENANCE_CREATE_CONSUMING_APP_LOCK_AND_SBOM_RUN_LOCKED_CI",
+      "next_gate": "CREATE_CONSUMING_LARAVEL_LOCK_SBOM_RECONCILE_3_COMPONENT_LICENCES_AND_RUN_LOCKED_CI",
       "catalogue_shortlist_state": "RUN35_EXACT_PREDICATE_SHORTLIST_QUALIFIED_README_HASH_V2_3",
       "integration_priority": 1,
       "catalogue_snapshot_run33": {
@@ -1134,8 +1158,8 @@
     {
       "full_name": "saleor/saleor",
       "role": "HEADLESS_COMMERCE_AND_ORDER_API",
-      "decision": "CONDITIONAL_COMMERCE_ALTERNATIVE",
-      "status": "STATIC_AUDIT_PARTIAL",
+      "decision": "COMPARATOR_NOT_PRIMARY",
+      "status": "STABLE_3_23_51_STATIC_COMPARISON_COMPLETE_COMPARATOR_ONLY",
       "revenue_pathways": [
         "Commerce platform implementation and migration services",
         "Managed headless storefront and API operations"
@@ -1155,19 +1179,30 @@
         "uv_lock_blob_sha": "8498243b24d52bd3530b0ddb782a70394a1516ed",
         "tests_workflow_blob_sha": "81e4601c32a701ebb54aba2039f1093138d075a5",
         "contributing_blob_sha": "8e4945554a0a107d20913f05abe483b7ab4baaf2",
-        "license_declared": "BSD-3-Clause"
+        "license_declared": "BSD-3-Clause",
+        "stable_version": "3.23.51",
+        "stable_release_tag_verified": true,
+        "release_tag_signature_status": "GitHub release marked immutable and verified; source package files inspected at tag.",
+        "python_requirement": ">=3.12,<3.13",
+        "stable_pyproject_blob": "034d61f82db0fae4c66234b6530ceaf5dad0b91b",
+        "stable_uv_lock_blob": "34f542e5959ceef0207125774ce29b736007b6e0",
+        "stable_dockerfile_blob": "0502fc8c22a3bafc4d071bc4d7b8e156eb3f8a0e",
+        "payment_transaction_contract": "TransactionInitialize carries idempotencyKey; transaction item/event unique constraints and HANDLE_PAYMENTS app permission; refund via granted-refund and transaction refund mutations.",
+        "webhook_semantics": "Some subscription webhook payloads are deferred and reflect state at generation time, not trigger time; not an immutable event ledger.",
+        "operational_stack": "PostgreSQL, Valkey/Redis, Celery, Uvicorn; Dashboard and storefront separate projects.",
+        "decision_report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
       },
       "risks": [
-        "Python >=3.12,<3.13 plus Django/PostgreSQL/Valkey footprint",
-        "full dependency and plugin license inventory pending",
-        "contributor policy explicitly prohibits autonomous AI-generated contributions/maintainer communications",
-        "one of Saleor/Aimeos/Dokan only"
+        "Headless API-only design requires separately deployed storefront/dashboard and PostgreSQL/Valkey/Celery/Uvicorn operations.",
+        "India Cashfree/Razorpay payment apps not implemented or verified in this pass.",
+        "Deferred subscription webhook payloads can represent generation-time state; an independent immutable accounting event ledger is required.",
+        "Full runtime test suite was not run in this audit; stable uv.lock and CI workflow inspected."
       ],
       "test_evidence": {
         "static": "README, BSD license, pyproject, uv.lock, tests workflow and contribution policy inspected",
         "runtime_tests_executed": false
       },
-      "next_gate": "DEPENDENCY_SBOM_TEST_CI_AND_DEPLOYMENT_COST_AUDIT",
+      "next_gate": "RETAIN_AS_COMPARATOR_UNLESS_HEADLESS_POLYGLOT_REQUIREMENTS_OUTWEIGH_ADDITIONAL_OPERATIONS",
       "integration_priority": 2
     },
     {
@@ -1836,5 +1871,18 @@
     "current_generation": "gen-20261217T142156Z",
     "previous_generation": "gen-20261217T125604Z",
     "integrity_errors": 0
+  },
+  "commerce_architecture_decision": {
+    "date": "2026-12-17",
+    "primary_candidate": "aimeos/aimeos-laravel",
+    "primary_release": "2026.10.2",
+    "comparator": "saleor/saleor",
+    "comparator_release": "3.23.51",
+    "dokan": "alternative_watch_only",
+    "active_audit_cohort_count": 15,
+    "decision": "CONDITIONAL_AIMEOS_PRIMARY_FOR_LARAVEL_CENTRIC_COMMERCE; SALEOR_HEADLESS_COMPARATOR",
+    "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md",
+    "production_approvals": 0,
+    "runtime_tests_executed": 0
   }
 }
