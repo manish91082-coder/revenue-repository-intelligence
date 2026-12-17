@@ -73,3 +73,13 @@
 - Verified repository ID `1499401743`, admin/push permissions, and initial commit `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`.
 - The initial commit contains only a placeholder `README.md`; no Actions runs exist yet.
 - Next publication must preserve this initial commit and add the complete source tree as a fast-forward child.
+
+
+## 2026-12-17 — GRRI-PHASE-1-002 — ranking integrity and shortlist eligibility
+
+- Audited the first hosted run (#13) and downloaded its generated catalogue artifact.
+- Found a score-reinflation defect: same-revision metadata merges preserved explicit non-product repository-type exclusions but subsequently restored high relevance scores using the maximum old/new score.
+- The run-13 catalogue contained 98 reference/resource directories and 4 security-research collections with scores still above the candidate threshold.
+- Added a hard exclusion precedence and score clamp; introduced one eligibility predicate for the summary, top-candidate shortlist and category index.
+- Added two regression tests. The new GitHub Actions run is the acceptance gate; do not mark the fix complete until tests and generated outputs are inspected.
+- Run #13 remains the latest verified successful hosted scan: 6,244 records; 3,186 valid README hashes; 2,952 pending; 106 unavailable; zero independently verified revenue/profit.

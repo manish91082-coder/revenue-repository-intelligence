@@ -192,6 +192,17 @@ def apply_repository_type(classification: dict[str, Any], text: str, full_name: 
     return result
 
 
+def is_rankable_candidate(record: dict[str, Any]) -> bool:
+    """Return true only for revenue-capable software, not reference/resource collections."""
+    excluded = EXCLUDED_REFERENCE_TYPES | {"REFERENCE_OR_RESOURCE_DIRECTORY"}
+    if record.get("repository_type") in excluded:
+        return False
+    if record.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY":
+        return False
+    return int(record.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])
+
+
+
 def classify_text(text: str) -> dict[str, Any]:
     lowered = text.lower()
     category_matches: dict[str, list[str]] = {}
@@ -387,26 +398,39 @@ def merge_record(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
         if value not in (None, "", [], {}):
             merged[key] = value
 
-    # Classification is additive: a metadata-only search result must not erase a better README analysis.
+    # Classification is additive, except that an explicit non-product type exclusion is a hard gate.
     if same_pushed_revision:
-        # Preserve a stronger README-derived type exclusion when fresh metadata alone is ambiguous.
-        if old.get("repository_type") in EXCLUDED_REFERENCE_TYPES:
-            for field in ("repository_type", "repository_type_reason", "revenue_relevance",
-                          "revenue_relevance_score", "classification_confidence", "business_model_candidates"):
-                merged[field] = old.get(field)
-        old_score = int(old.get("revenue_relevance_score") or 0)
-        new_score = int(new.get("revenue_relevance_score") or 0)
+        old_excluded = old.get("repository_type") in EXCLUDED_REFERENCE_TYPES
+        new_excluded = new.get("repository_type") in EXCLUDED_REFERENCE_TYPES
+
         merged["categories"] = sorted(set(old.get("categories", [])) | set(new.get("categories", [])))
         merged["category_labels"] = sorted(set(old.get("category_labels", [])) | set(new.get("category_labels", [])))
         merged["revenue_capabilities"] = sorted(set(old.get("revenue_capabilities", [])) | set(new.get("revenue_capabilities", [])))
-        merged["business_model_candidates"] = sorted(set(old.get("business_model_candidates", [])) | set(new.get("business_model_candidates", [])))
         merged["revenue_claims_detected"] = sorted(set(old.get("revenue_claims_detected", [])) | set(new.get("revenue_claims_detected", [])))
-        merged["revenue_relevance_score"] = max(old_score, new_score)
-        if old_score >= new_score:
-            for key in ("revenue_relevance", "classification_confidence", "automation_level"):
-                merged[key] = old.get(key) or new.get(key)
         merged["category_match_terms"] = {**old.get("category_match_terms", {}), **new.get("category_match_terms", {})}
 
+        if old_excluded or new_excluded:
+            # Preserve a README-confirmed exclusion, or accept a new metadata-level exclusion.
+            exclusion_source = old if old_excluded else new
+            merged["repository_type"] = exclusion_source.get("repository_type")
+            merged["repository_type_reason"] = exclusion_source.get("repository_type_reason")
+            merged["revenue_relevance"] = "REFERENCE_OR_RESOURCE_DIRECTORY"
+            merged["revenue_relevance_score"] = min(
+                int(exclusion_source.get("revenue_relevance_score") or 0),
+                int(CONFIG["minimum_revenue_relevance_score"]) - 1
+            )
+            merged["classification_confidence"] = "TYPE_FILTERED_REFERENCE_COLLECTION"
+            merged["business_model_candidates"] = []
+            if new_excluded and not old_excluded and new.get("evidence_status"):
+                merged["evidence_status"] = new["evidence_status"]
+        else:
+            old_score = int(old.get("revenue_relevance_score") or 0)
+            new_score = int(new.get("revenue_relevance_score") or 0)
+            merged["revenue_relevance_score"] = max(old_score, new_score)
+            merged["business_model_candidates"] = sorted(set(old.get("business_model_candidates", [])) | set(new.get("business_model_candidates", [])))
+            if old_score >= new_score:
+                for key in ("revenue_relevance", "classification_confidence", "automation_level"):
+                    merged[key] = old.get(key) or new.get(key)
     merged["first_discovered_at"] = old.get("first_discovered_at") or new.get("first_discovered_at")
     merged["search_discovery_queries"] = sorted(set((old.get("search_discovery_queries") or []) + (new.get("search_discovery_queries") or [])))[:100]
     merged["last_seen_at"] = NOW_ISO
@@ -677,7 +701,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
 
     by_category: dict[str, list[dict[str, Any]]] = {k: [] for k in CATEGORY_RULES}
     for row in rows:
-        if int(row.get("revenue_relevance_score") or 0) < int(CONFIG["minimum_revenue_relevance_score"]):
+        if not is_rankable_candidate(row):
             continue
         for category in row.get("categories") or []:
             if category in by_category:
@@ -735,7 +759,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "project": "GitHub Revenue Repository Intelligence",
         "scan_stats": stats,
         "catalog_total_records": len(rows),
-        "revenue_relevant_records": sum(1 for r in rows if int(r.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])),
+        "revenue_relevant_records": sum(1 for r in rows if is_rankable_candidate(r)),
+        "excluded_reference_records": sum(1 for r in rows if r.get("repository_type") in EXCLUDED_REFERENCE_TYPES or r.get("revenue_relevance") == "REFERENCE_OR_RESOURCE_DIRECTORY"),
         "readme_analyzed_records": readme_hash_verified,
         "readme_hash_verified_records": readme_hash_verified,
         "readme_research_reviewed_records": readme_research_reviewed,
@@ -748,7 +773,7 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         "category_counts": categories_count,
         "top_candidates": [
             {"full_name": r.get("full_name"), "url": r.get("url"), "score": r.get("revenue_relevance_score"), "categories": r.get("categories"), "evidence_status": r.get("evidence_status"), "actual_revenue_verified": r.get("actual_revenue_verified")}
-            for r in rows if int(r.get("revenue_relevance_score") or 0) >= int(CONFIG["minimum_revenue_relevance_score"])
+            for r in rows if is_rankable_candidate(r)
         ][:50],
         "limitations": [
             "GitHub Search is query-driven and capped; this is not an exhaustive scan of every public repository.",
@@ -770,7 +795,8 @@ def build_outputs(records: dict[str, dict[str, Any]], stats: dict[str, Any]) -> 
         f"- README hash-verified in catalogue: {summary['readme_hash_verified_records']}",
         f"- Connector research README reviews: {summary['readme_research_reviewed_records']}",
         f"- Total catalog records: {len(rows)}",
-        f"- Revenue-relevant records: {summary['revenue_relevant_records']}",
+        f"- Revenue-relevant records (after type exclusions): {summary['revenue_relevant_records']}",
+        f"- Excluded reference/resource records: {summary['excluded_reference_records']}",
         f"- README backlog: {summary['readme_backlog_records']}",
         f"- Independently verified actual revenue records: {summary['actual_revenue_verified_records']}",
         f"- Independently verified net-profit records: {summary['net_profit_verified_records']}",

@@ -105,6 +105,49 @@ class ClassifierTests(unittest.TestCase):
 
 
 class PersistenceTests(unittest.TestCase):
+    def test_merge_cannot_reinflate_filtered_reference_score(self):
+        old = {
+            "repository_id": "ref-1", "full_name": "example/awesome-tools",
+            "pushed_at": "2026-12-16T00:00:00Z",
+            "repository_type": "REFERENCE_OR_RESOURCE_DIRECTORY",
+            "repository_type_reason": "Curated resource directory",
+            "revenue_relevance": "REFERENCE_OR_RESOURCE_DIRECTORY",
+            "revenue_relevance_score": 100,
+            "classification_confidence": "TYPE_FILTERED_REFERENCE_COLLECTION",
+            "business_model_candidates": [],
+            "evidence_status": "REFERENCE_CONTENT_ONLY",
+            "categories": ["payment_infrastructure"],
+        }
+        new = {
+            "repository_id": "ref-1", "full_name": "example/awesome-tools",
+            "pushed_at": "2026-12-16T00:00:00Z",
+            "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "revenue_relevance": "DIRECT_MONETIZATION",
+            "revenue_relevance_score": 100,
+            "classification_confidence": "HIGH_RULE_SIGNAL",
+            "business_model_candidates": ["subscription"],
+            "categories": ["saas_billing"],
+        }
+        merged = scanner.merge_record(old, new)
+        self.assertEqual(merged["repository_type"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertEqual(merged["revenue_relevance"], "REFERENCE_OR_RESOURCE_DIRECTORY")
+        self.assertLess(merged["revenue_relevance_score"], scanner.CONFIG["minimum_revenue_relevance_score"])
+        self.assertEqual(merged["business_model_candidates"], [])
+        self.assertFalse(scanner.is_rankable_candidate(merged))
+
+    def test_rankable_candidate_excludes_reference_types_even_when_score_is_high(self):
+        for repo_type in ("REFERENCE_OR_RESOURCE_DIRECTORY", "OPPORTUNITY_DIRECTORY", "SECURITY_RESEARCH_COLLECTION"):
+            self.assertFalse(scanner.is_rankable_candidate({
+                "repository_type": repo_type,
+                "revenue_relevance": "DIRECT_MONETIZATION",
+                "revenue_relevance_score": 100,
+            }))
+        self.assertTrue(scanner.is_rankable_candidate({
+            "repository_type": "SOFTWARE_OR_INFRASTRUCTURE_PROJECT",
+            "revenue_relevance": "DIRECT_MONETIZATION",
+            "revenue_relevance_score": 42,
+        }))
+
     def test_merge_preserves_first_discovered_and_never_verifies_revenue(self):
         old = {
             "repository_id": "1", "full_name": "a/b", "first_discovered_at": "2026-01-01T00:00:00Z",

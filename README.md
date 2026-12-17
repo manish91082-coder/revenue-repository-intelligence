@@ -56,7 +56,7 @@ The long-term objective is to identify reusable, maintained, legally usable and 
 | Search taxonomy | Prepared | Multiple commercial and revenue-enabling categories |
 | GitHub Actions workflow | Prepared | Daily schedule + manual dispatch |
 | Tests | PASS | 20 unit tests passed locally; workflow YAML and JSON configs parsed successfully |
-| Local dry-run | PASS | Export generation verified; zero network queries by design; catalogue remains 41 |
+| Latest hosted scan | PASS — run #13 | 116 queries; 7,199 results; 3,628 unique repositories seen; 1,500 README analyses in the run |
 | GitHub repository creation | **COMPLETE** | Public repository verified: `https://github.com/manish91082-coder/revenue-repository-intelligence`; default branch `main`; admin/push access confirmed. |
 | Initial repository commit | VERIFIED | `05b5eb3063ac0b3395f266d5d1b87d7fd906dc1a`; current remote tree contains the initial README only. |
 | Source/catalogue publication | **IN PROGRESS** | Complete source tree is packaged; first publish commit is the immediate next step. |
@@ -227,7 +227,7 @@ Do not confuse gross merchandise value, payment volume, order value, subscribers
 
 ---
 
-**Current operational truth:** the public GitHub repository exists and its `main` branch is confirmed. The complete source tree and catalogue are locally validated but have not yet been published to that remote. The hosted scanner is not live until a successful Actions run and generated scan outputs are inspected and recorded in `docs/PROJECT_CONTINUITY.md` and `docs/STATUS.md`.
+**Current operational truth (2026-12-17):** the public repository, full source tree and daily/manual Actions workflow are live on `main`. Run #13 completed successfully and produced a 6,244-record catalogue with 3,186 valid full-byte README SHA-256 digests, 2,952 pending README fetches and 106 unavailable README files. An audit found 102 explicitly filtered reference/security-research records still counted as revenue-relevant because a metadata merge could restore their old high score. The next patch clamps those exclusions and applies one rankability predicate consistently to the category index and summary; its Actions validation is pending.
 
 ### Search coverage note
 
