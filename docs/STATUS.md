@@ -192,3 +192,10 @@ These are catalogue classification counts, not deployable products or evidence o
 - `aimeos/aimeos-laravel` and `getdokan/dokan` remain README/hash pending and are not promoted.
 - The machine-readable audit intake and human queue have been updated. Candidate project runtime tests remain 0; production approvals 0; verified revenue/profit 0/0.
 - Next execution gate: deterministic 128-shard catalogue migration and integrity tests; continue Recurso P0 and Paymenter specialist source diligence.
+
+
+## Paymenter source-audit checkpoint — partial, gates open
+
+Paymenter is now admitted to the 14-row software audit cohort, but the focused static review supports only a **conditional hosting-billing component** decision. Its built-in Stripe/PayPal/Mollie adapters do not establish domestic India collection; four P1 findings remain around India provider eligibility, refund idempotency/atomicity, Stripe event replay and Mollie invoice matching. Three P2 findings remain around fees/settlement, provisioning state and provider-specific test coverage. The full evidence and source SHAs are recorded in the registry and [audit queue](AUDIT_INTAKE_QUEUE.md).
+
+No candidate project runtime tests were executed and production approval remains 0. Next: audit custom Cashfree/Razorpay gateway feasibility and the refund/webhook contracts, while catalogue sharding remains the next repository engineering gate.
