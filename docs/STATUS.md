@@ -216,3 +216,11 @@ Two Paymenter-specific community repositories were found and statically inspecte
 - Local storage-specific suite: **11/11 passed**. Full Run #34 baseline: **16,913/16,913 records** reloaded identically; exact 1,484 shortlist and README accounting remain unchanged.
 - A separate PR CI workflow runs scanner and storage tests without running discovery on pull requests.
 - Current `main` still uses Run #34's legacy monolithic JSONL. Do not mark sharding complete until PR CI passes, the merge lands and the first hosted sharded scan publishes a valid manifest plus all shards.
+
+
+## Catalogue sharding — merged; first hosted migration in progress
+
+- PR [#8](https://github.com/manish91082-coder/revenue-repository-intelligence/pull/8) merged to `main` as `9054324f42f58bb202ce0dfffe1a5387edcf2980`.
+- Separate PR CI: Run #3 passed **62/62** tests; main push CI: Run #4 passed **62/62** tests. Python compilation passed on both.
+- First hosted catalogue migration: [Run #35](https://github.com/manish91082-coder/revenue-repository-intelligence/actions/runs/50057862732), currently in progress at the catalogue discovery step; its pre-scan GRRI test step passed.
+- Run #34 remains the latest verified catalogue data until Run #35's artifact, manifest, all 128 shard checksums, exact shortlist and README accounting are reconciled. The migration is not yet complete.
