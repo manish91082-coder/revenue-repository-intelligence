@@ -177,3 +177,13 @@ Every repository must record immutable source revision, README and license prove
 - Official India provider restrictions checked: Stripe invite-only with local UPI/netbanking/BNPL/EMI unavailable; PayPal domestic receipt unavailable for India accounts; Mollie merchant onboarding restricted to EEA/Switzerland/UK. A custom India-compatible gateway is a separate required audit.
 - Candidate code/dependencies/tests were not executed; no production credentials or payments used.
 - Machine registry: `data/ecosystem/repository_integration_registry.json`; detailed human findings: `docs/AUDIT_INTAKE_QUEUE.md`.
+
+
+## India gateway references and rebuild decision — 17 December 2026
+
+- Two existing Paymenter community adapters were located: [Cashfree-Paymenter](https://github.com/sarthakjainxyz/Cashfree-Paymenter) and [Razorpay-Paymenter](https://github.com/sarthakjainxyz/Razorpay-Paymenter).
+- Both declare MIT; both were last pushed in April 2025, have 4/2 and 2/1 stars/forks, claim Paymenter v1.x compatibility, and contain no test directory/CI workflow in their small eight-file trees.
+- Static review found missing `encrypted => true` for API/webhook secrets, absent explicit CSRF middleware bypass relative to first-party Paymenter Stripe/Mollie routes, no refund support, no durable webhook event deduplication, and gaps in invoice amount/currency reconciliation. Razorpay does not persist its `x-razorpay-event-id`; Cashfree records order ID/order amount rather than payment identity/captured payment amount.
+- Decision: both are **reference-only / rebuild required**. Do not deploy unchanged.
+- Hardened acceptance specification created: [INDIA_GATEWAY_ADAPTER_SPEC.md](INDIA_GATEWAY_ADAPTER_SPEC.md). It defines secure secrets, webhook inbox, amount/currency validation, monotonic state, refund operation idempotency, settlement and provisioning controls.
+- No candidate code, dependencies or tests executed; no merchant credentials used.
