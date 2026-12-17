@@ -661,7 +661,15 @@
     "aimeos_pin_plan": "docs/AIMEOS_DEPENDENCY_PINNING_PLAN.md",
     "aimeos_direct_mutable_refs": 10,
     "aimeos_transitive_mutable_refs": 1,
-    "lockfile_target": "consuming Laravel application root"
+    "lockfile_target": "consuming Laravel application root",
+    "commerce_architecture_decision": "CONDITIONAL_AIMEOS_2026_10_PRIMARY; SALEOR_3_23_51_COMPARATOR; DOKAN_WATCH_ONLY",
+    "commerce_architecture_report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md",
+    "aimeos_stable_release_family": "2026.10",
+    "aimeos_stable_internal_package_count": 11,
+    "aimeos_license_mismatch_count": 3,
+    "aimeos_consuming_app_lock_pending": true,
+    "saleor_stable_release": "3.23.51",
+    "saleor_comparator_only": true
   },
   "historical_source_run33": {
     "run": 33,
@@ -1282,6 +1290,14 @@
     "metadata_candidate_leads_pending_readme": 1038,
     "sharded_storage_verified": true,
     "sharded_generation": "gen-20261217T142156Z",
-    "active_audit_cohort_count": 15
+    "active_audit_cohort_count": 15,
+    "commerce_architecture_decision": {
+      "primary": "aimeos/aimeos-laravel 2026.10.2 conditional",
+      "comparator": "saleor/saleor 3.23.51",
+      "alternative_watch_only": "getdokan/dokan",
+      "cohort_count": 15,
+      "production_approvals": 0,
+      "report": "docs/AIMEOS_SALEOR_COMMERCE_DECISION.md"
+    }
   }
 }
