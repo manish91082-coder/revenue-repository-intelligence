@@ -1,103 +1,103 @@
 {
   "schema_version": "1.0",
   "classification_version": "2.3-workflow-template-collection-gated",
-  "generated_at": "2026-12-24T09:00:25Z",
+  "generated_at": "2026-12-25T09:14:21Z",
   "project": "GitHub Revenue Repository Intelligence",
   "scan_stats": {
-    "scan_id": "20261224T090025Z",
-    "scan_started_at": "2026-12-24T09:00:25Z",
+    "scan_id": "20261225T091421Z",
+    "scan_started_at": "2026-12-25T09:14:21Z",
     "status": "SUCCESS",
     "queries_attempted": 132,
-    "search_results_received": 8826,
-    "unique_repositories_seen": 4669,
+    "search_results_received": 8836,
+    "unique_repositories_seen": 4582,
     "readmes_analyzed_this_run": 1500,
     "search_errors": []
   },
-  "catalog_total_records": 29647,
-  "revenue_relevant_records": 8425,
-  "metadata_candidate_leads_pending_readme_verification": 284,
-  "current_classifier_readme_records": 11683,
-  "excluded_reference_records": 2569,
+  "catalog_total_records": 31063,
+  "revenue_relevant_records": 9037,
+  "metadata_candidate_leads_pending_readme_verification": 293,
+  "current_classifier_readme_records": 12596,
+  "excluded_reference_records": 2696,
   "unclassified_repository_type_records": 27,
   "unclassified_above_threshold_records": 3,
-  "superseded_name_reuse_records": 17,
-  "readme_analyzed_records": 11775,
-  "readme_hash_verified_records": 11775,
-  "readme_research_reviewed_records": 11775,
-  "readme_unavailable_records": 500,
-  "readme_backlog_records": 17372,
+  "superseded_name_reuse_records": 19,
+  "readme_analyzed_records": 12686,
+  "readme_hash_verified_records": 12686,
+  "readme_research_reviewed_records": 12686,
+  "readme_unavailable_records": 529,
+  "readme_backlog_records": 17848,
   "repository_type_review_backlog_records": 0,
-  "classification_refresh_backlog_records": 92,
-  "readme_analysis_queue_records": 17464,
+  "classification_refresh_backlog_records": 90,
+  "readme_analysis_queue_records": 17938,
   "actual_revenue_verified_records": 0,
   "net_profit_verified_records": 0,
   "evidence_status_counts": {
-    "CAPABILITY_DOCUMENTED": 6224,
-    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 16706,
-    "CAPABILITY_SIGNAL_IN_README": 4394,
-    "REFERENCE_CONTENT_ONLY": 2199,
-    "SELF_REPORTED_REVENUE_CLAIM": 124
+    "CAPABILITY_DOCUMENTED": 6701,
+    "CAPABILITY_DOCUMENTED_METADATA_ONLY": 17155,
+    "CAPABILITY_SIGNAL_IN_README": 4751,
+    "REFERENCE_CONTENT_ONLY": 2321,
+    "SELF_REPORTED_REVENUE_CLAIM": 135
   },
   "relevance_counts": {
-    "AUDIENCE_OR_DEMAND_GENERATION": 146,
-    "CUSTOMER_ACQUISITION_AND_CONVERSION": 420,
-    "DIRECT_MONETIZATION": 7819,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 2568,
-    "REVENUE_ENABLING_INFRASTRUCTURE": 1230,
-    "REVIEW_REQUIRED": 17268,
-    "SPECULATIVE_FINANCIAL_ACTIVITY": 196
+    "AUDIENCE_OR_DEMAND_GENERATION": 160,
+    "CUSTOMER_ACQUISITION_AND_CONVERSION": 438,
+    "DIRECT_MONETIZATION": 8384,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 2695,
+    "REVENUE_ENABLING_INFRASTRUCTURE": 1334,
+    "REVIEW_REQUIRED": 17842,
+    "SPECULATIVE_FINANCIAL_ACTIVITY": 210
   },
   "repository_type_counts": {
     "OPPORTUNITY_DIRECTORY": 95,
-    "REFERENCE_OR_RESOURCE_DIRECTORY": 2423,
-    "SECURITY_RESEARCH_COLLECTION": 25,
-    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 27051,
+    "REFERENCE_OR_RESOURCE_DIRECTORY": 2541,
+    "SECURITY_RESEARCH_COLLECTION": 33,
+    "SOFTWARE_OR_INFRASTRUCTURE_PROJECT": 28340,
     "THIRD_PARTY_API_PROFILE": 23,
     "UNKNOWN": 27,
-    "WORKFLOW_TEMPLATE_COLLECTION": 3
+    "WORKFLOW_TEMPLATE_COLLECTION": 4
   },
   "category_counts": {
-    "ai_agents_automation": 2479,
-    "saas_billing": 2454,
-    "usage_based_billing": 179,
-    "payment_infrastructure": 3787,
-    "affiliate_referral": 1440,
-    "lead_generation_sales": 881,
-    "marketing_automation": 314,
-    "content_automation": 320,
-    "content_monetization": 380,
-    "creator_membership": 426,
-    "ecommerce_marketplace": 3310,
-    "print_on_demand": 130,
-    "digital_products": 245,
-    "api_developer_monetization": 99,
-    "data_services": 173,
-    "trading_quant": 362,
-    "defi_finance": 683,
-    "donations_fundraising": 335,
-    "booking_on_demand": 852,
-    "education_training": 89,
-    "hosting_infrastructure": 98,
-    "business_automation": 1103,
-    "games_ad_monetization": 35,
-    "freelance_services": 323,
-    "open_source_funding": 854,
-    "bounty_rewards": 134
+    "ai_agents_automation": 2666,
+    "saas_billing": 2623,
+    "usage_based_billing": 192,
+    "payment_infrastructure": 4090,
+    "affiliate_referral": 1532,
+    "lead_generation_sales": 929,
+    "marketing_automation": 328,
+    "content_automation": 341,
+    "content_monetization": 396,
+    "creator_membership": 454,
+    "ecommerce_marketplace": 3540,
+    "print_on_demand": 134,
+    "digital_products": 255,
+    "api_developer_monetization": 104,
+    "data_services": 174,
+    "trading_quant": 385,
+    "defi_finance": 705,
+    "donations_fundraising": 351,
+    "booking_on_demand": 922,
+    "education_training": 93,
+    "hosting_infrastructure": 108,
+    "business_automation": 1175,
+    "games_ad_monetization": 37,
+    "freelance_services": 333,
+    "open_source_funding": 956,
+    "bounty_rewards": 137
   },
   "catalogue_storage": {
     "layout": "deterministic-sharded-jsonl",
     "partition_algorithm": "sha256-repository-id-prefix32-mod-bucket-count-v1",
-    "generation_dir": "gen-20261224T090025Z",
+    "generation_dir": "gen-20261225T091421Z",
     "bucket_count": 128,
     "shard_count": 128,
-    "total_records": 29647,
-    "unique_repository_id_count": 29647,
+    "total_records": 31063,
+    "unique_repository_id_count": 31063,
     "fallback_identity_count": 0,
-    "aggregate_shards_sha256": "ac04b6b6d891b309bcfa2e85ee93bebc89014f52e88054fe4948f006cd7012bb",
+    "aggregate_shards_sha256": "8bccd4a12c78905c46fc265145ecb105e4a4d51b867d12918cb2d096f0d096db",
     "compressed_export": {
-      "path": "shards/generations/gen-20261224T090025Z/repositories.jsonl.gz",
-      "byte_count": 13391432,
-      "sha256": "2ee4e5db202c47e7b306ce0572d059ef7b087d40add762cd9770ac5cc9806453"
+      "path": "shards/generations/gen-20261225T091421Z/repositories.jsonl.gz",
+      "byte_count": 14264462,
+      "sha256": "fc4fcaf926b310ea7f2a041e191675decafa9e8aeb89c723fc4bfca3aebe804b"
     }
   },
   "top_candidates": [
@@ -163,6 +163,22 @@
         "marketing_automation",
         "open_source_funding",
         "payment_infrastructure"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "fintechees/Expert-Advisor-Studio",
+      "url": "https://github.com/fintechees/Expert-Advisor-Studio",
+      "score": 95,
+      "categories": [
+        "defi_finance",
+        "digital_products",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "open_source_funding",
+        "payment_infrastructure",
+        "trading_quant"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
       "actual_revenue_verified": false
@@ -330,6 +346,23 @@
       "actual_revenue_verified": false
     },
     {
+      "full_name": "Traviseric/arxmint",
+      "url": "https://github.com/Traviseric/arxmint",
+      "score": 95,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "creator_membership",
+        "defi_finance",
+        "ecommerce_marketplace",
+        "marketing_automation",
+        "open_source_funding",
+        "payment_infrastructure"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "openprim/openprim",
       "url": "https://github.com/openprim/openprim",
       "score": 95,
@@ -390,6 +423,22 @@
         "digital_products",
         "ecommerce_marketplace",
         "lead_generation_sales",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
+      "full_name": "alexeyalexandrov2026-tech/amarkal-platform",
+      "url": "https://github.com/alexeyalexandrov2026-tech/amarkal-platform",
+      "score": 95,
+      "categories": [
+        "affiliate_referral",
+        "ai_agents_automation",
+        "business_automation",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "payment_infrastructure",
         "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
@@ -622,6 +671,24 @@
       "actual_revenue_verified": false
     },
     {
+      "full_name": "rovzyl94/fourthwall-ko-fi-comparison",
+      "url": "https://github.com/rovzyl94/fourthwall-ko-fi-comparison",
+      "score": 95,
+      "categories": [
+        "affiliate_referral",
+        "booking_on_demand",
+        "creator_membership",
+        "digital_products",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "payment_infrastructure",
+        "print_on_demand",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "sid77ai/marketingskills",
       "url": "https://github.com/sid77ai/marketingskills",
       "score": 95,
@@ -735,6 +802,24 @@
       "actual_revenue_verified": false
     },
     {
+      "full_name": "xlcwcc/buttondown-ghost-newsletter-comparison",
+      "url": "https://github.com/xlcwcc/buttondown-ghost-newsletter-comparison",
+      "score": 95,
+      "categories": [
+        "affiliate_referral",
+        "content_monetization",
+        "creator_membership",
+        "donations_fundraising",
+        "ecommerce_marketplace",
+        "lead_generation_sales",
+        "open_source_funding",
+        "payment_infrastructure",
+        "saas_billing"
+      ],
+      "evidence_status": "CAPABILITY_DOCUMENTED",
+      "actual_revenue_verified": false
+    },
+    {
       "full_name": "yrmbm218/funnelish-clickfunnels-checkout-comparison",
       "url": "https://github.com/yrmbm218/funnelish-clickfunnels-checkout-comparison",
       "score": 95,
@@ -825,83 +910,6 @@
         "lead_generation_sales",
         "marketing_automation",
         "open_source_funding",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "autopilotever/autopilotever-n8n-templates",
-      "url": "https://github.com/autopilotever/autopilotever-n8n-templates",
-      "score": 95,
-      "categories": [
-        "ai_agents_automation",
-        "business_automation",
-        "content_automation",
-        "data_services",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "payment_infrastructure"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "BBTB2/marketingskills",
-      "url": "https://github.com/BBTB2/marketingskills",
-      "score": 95,
-      "categories": [
-        "ai_agents_automation",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "marketing_automation",
-        "open_source_funding",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "bobby-wa/marketingskills",
-      "url": "https://github.com/bobby-wa/marketingskills",
-      "score": 95,
-      "categories": [
-        "ai_agents_automation",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "marketing_automation",
-        "open_source_funding",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "carlos-olivera/oliveratech-platform",
-      "url": "https://github.com/carlos-olivera/oliveratech-platform",
-      "score": 95,
-      "categories": [
-        "ai_agents_automation",
-        "digital_products",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "open_source_funding",
-        "payment_infrastructure",
-        "saas_billing"
-      ],
-      "evidence_status": "CAPABILITY_DOCUMENTED",
-      "actual_revenue_verified": false
-    },
-    {
-      "full_name": "coreenactsolutions-design/saleshub",
-      "url": "https://github.com/coreenactsolutions-design/saleshub",
-      "score": 95,
-      "categories": [
-        "affiliate_referral",
-        "creator_membership",
-        "ecommerce_marketplace",
-        "lead_generation_sales",
-        "payment_infrastructure",
         "saas_billing"
       ],
       "evidence_status": "CAPABILITY_DOCUMENTED",
